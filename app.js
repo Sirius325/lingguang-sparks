@@ -894,6 +894,8 @@ async function ensureDaily(force) {
 function renderDaily() {
   const box = $("dailyBody"); if (!box) return;
   const change = $("dailyChange");
+  $("dailyTitle").textContent = t("dailyTitle");
+  change.textContent = t("dailyChange");
   if (!aiConfigured()) {
     change.hidden = true;
     box.innerHTML = `<p class="muted">${escapeHtml(t("dailyLocked"))}</p>
