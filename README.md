@@ -10,6 +10,9 @@
 
 > 无账号、无服务器：打开链接就能用，数据只存在你自己的浏览器里。
 > No account, no server: open the link and use it — your data stays in your own browser.
+>
+> 🔑 **想用真 AI（自动分类评判、真碰撞），最好准备一个你自己的 API Key**（DeepSeek / Kimi / 通义千问 / OpenAI / OpenRouter 任选其一，设置里只填 Key 即可）。没有 Key 也能先用：本地碰撞草稿，或复制提示词到任意 AI 对话。
+> 🔑 **For real AI (auto classification, judgement, and collisions), bring your own API key** (DeepSeek / Kimi / Qwen / OpenAI / OpenRouter — paste just the key in Settings). No key yet? Start with local collision drafts or copy-prompt mode.
 
 ---
 
@@ -24,7 +27,7 @@
 - **繁衍**：火花可以存为新灵光并记录血缘，你能看见自己的想法如何一代代长出来。
 - **落地**：每条想法有状态流转（灵光一闪 → 待探索 → 进行中 → 已落地 / 已放弃），从一闪念到可验证的下一步。
 
-适合：点子很多但总沉底的人、写作者、独立开发者、产品经理、研究者——任何靠想法吃饭、又怕想法过期的人。免注册、免下载，打开链接 30 秒就能试一次碰撞；数据只存在你自己的浏览器里。
+适合：点子很多但总沉底的人、写作者、独立开发者、产品经理、研究者——任何靠想法吃饭、又怕想法过期的人。免注册、免下载，打开链接 30 秒就能试一次碰撞；数据只存在你自己的浏览器里。**完整体验最好配一个你自己的 API Key**（见下「普通用户怎么用」第 4 步），没有 Key 也能先试。
 
 - **记录**：随手记一条想法，分类默认自动判断（你手动改过的不会被覆盖），带标签和状态流转（灵光一闪 → 待探索 → 进行中 → 已落地 / 已放弃）。
 - **重温**：每天浮现一条旧想法，或随机抽一条，让它和今天的你相遇。
@@ -97,7 +100,7 @@ Lingguang fixes that: **ideas shouldn't gather dust. They should meet again, col
 - **Reproduce**: save a spark as a new idea with its lineage recorded, and watch your thinking grow generations.
 - **Land it**: every idea has a status flow (fresh spark → exploring → in progress → landed / dropped), from a flash to a testable next step.
 
-For writers, indie hackers, product people, researchers — anyone whose ideas expire in a notes app. No sign-up, no download: open the link and try a collision in 30 seconds. Your data never leaves your browser.
+For writers, indie hackers, product people, researchers — anyone whose ideas expire in a notes app. No sign-up, no download: open the link and try a collision in 30 seconds. Your data never leaves your browser. **For the full experience, bring your own API key** (step 4 below); you can try it first without one.
 
 - **Capture** ideas in one line. Categories are auto-detected by default (anything you set by hand is never overwritten), with tags and a status flow (fresh spark → exploring → in progress → landed / dropped).
 - **Resurface** one old idea a day, or draw a random one, and let it meet who you are today.
