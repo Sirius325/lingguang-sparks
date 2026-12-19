@@ -37,7 +37,7 @@
 1. 打开[演示链接](https://sirius325.github.io/lingguang-sparks/)，点开就能用，**不用注册、不用 GitHub 账号、不用下载**。
 2. **装到手机上**：安卓 Chrome 点右上角菜单 ⋮ →「安装应用」或「添加到主屏幕」；iPhone/iPad 用 Safari 点分享 →「添加到主屏幕」；电脑 Chrome/Edge 点地址栏的安装图标。装好后点图标打开，还能离线记录。应用内设置（⚙）里也有同样的引导。
 3. 直接记录、重温、碰撞。你的数据只存在你自己的浏览器里，不经过任何服务器。
-4. 想用 AI 自动分类、评判和碰撞：在设置（⚙）里填你自己的 API Key（任意 OpenAI 兼容接口）。Key 只存在你的浏览器里，导出数据时不会带走。
+4. 想用真 AI：设置（⚙）里选模型服务（DeepSeek / Kimi / 通义千问 / OpenAI / OpenRouter），**只填你的 API Key**，接口地址和模型名自动填好，点「测试连接」确认。之后记录想法自动分类评判、碰撞用真 AI。Key 只存在你的浏览器里，导出数据时不会带走。
 5. **没有 Key 也能用 AI**：点「复制 AI 提示词」，粘到任意 AI 对话（ChatGPT、Claude、Kimi……），再把结果粘贴回灵光即可。
 6. 换设备前在设置里「导出 JSON」备份，新设备上「导入 JSON」即可。
 
@@ -110,7 +110,7 @@ For writers, indie hackers, product people, researchers — anyone whose ideas e
 1. Open the [live demo](https://sirius325.github.io/lingguang-sparks/). **No account, no GitHub login, no download.**
 2. **Install it**: Android Chrome — menu ⋮ → "Install app" / "Add to Home screen"; iPhone/iPad Safari — Share → "Add to Home Screen"; desktop Chrome/Edge — the install icon in the address bar. Then open it from the icon, offline included. The same steps live in Settings (⚙) inside the app.
 3. Capture, resurface, and collide right away. Your data lives only in your own browser — there is no server.
-4. Want AI classification, judgement, and collisions? Add your own API key (any OpenAI-compatible API) in Settings (⚙). The key stays in your browser and is never included in exports.
+4. Want real AI? In Settings (⚙) pick a provider (DeepSeek / Kimi / Qwen / OpenAI / OpenRouter) and paste **only your API key** — base URL and model are auto-filled; tap Test connection. Capture then auto-classifies and judges, and collisions use real AI. The key stays in your browser and is never included in exports.
 5. **No key? You can still use AI**: tap "Copy AI prompt", paste it into any AI chat (ChatGPT, Claude, Kimi…), then paste the result back into Lingguang.
 6. Before switching devices, use "Export JSON" in Settings; "Import JSON" on the new device restores everything.
 

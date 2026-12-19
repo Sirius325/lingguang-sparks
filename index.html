@@ -156,15 +156,30 @@
 
     <h3 id="aiSettingsTitle"></h3>
     <p id="aiSettingsHelp" class="muted small"></p>
-    <label class="field-label" for="apiBase" id="apiBaseLabel"></label>
-    <input id="apiBase" type="url" placeholder="https://api.openai.com/v1" autocomplete="off">
-    <label class="field-label" for="apiModel" id="apiModelLabel"></label>
-    <input id="apiModel" type="text" placeholder="gpt-4o-mini" autocomplete="off">
+    <label class="field-label" for="aiProvider" id="aiProviderLabel"></label>
+    <select id="aiProvider">
+      <option value="deepseek">DeepSeek</option>
+      <option value="kimi">Kimi（月之暗面）</option>
+      <option value="qwen">通义千问 Qwen</option>
+      <option value="openai">OpenAI</option>
+      <option value="openrouter">OpenRouter</option>
+      <option value="custom">自定义 / Custom</option>
+    </select>
     <label class="field-label" for="apiKey" id="apiKeyLabel"></label>
-    <input id="apiKey" type="password" autocomplete="off">
+    <input id="apiKey" type="password" autocomplete="off" placeholder="sk-…">
+    <p class="muted small"><a id="getKeyLink" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener"></a></p>
+    <details id="aiAdvanced">
+      <summary id="aiAdvancedSummary" class="muted small"></summary>
+      <label class="field-label" for="apiBase" id="apiBaseLabel"></label>
+      <input id="apiBase" type="url" placeholder="https://api.deepseek.com" autocomplete="off">
+      <label class="field-label" for="apiModel" id="apiModelLabel"></label>
+      <input id="apiModel" type="text" placeholder="deepseek-chat" autocomplete="off">
+    </details>
     <p id="apiKeyWarning" class="warning small"></p>
+    <p id="aiTestResult" class="muted small" role="status"></p>
     <div class="button-row">
       <button type="button" id="saveAiSettings" class="btn btn-primary btn-small"></button>
+      <button type="button" id="testAiSettings" class="btn btn-small"></button>
       <button type="button" id="clearApiKey" class="btn btn-small"></button>
     </div>
 

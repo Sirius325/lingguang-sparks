@@ -108,7 +108,16 @@ const I18N = {
     changesSaved: "已保存",
     settingsTitle: "设置",
     aiSettings: "AI 设置（可选）",
-    aiSettingsHelp: "填入任意 OpenAI 兼容接口。没有 Key 也能用：复制提示词到任意 AI 对话，再把结果粘贴回来。",
+    aiSettingsHelp: "选一个模型服务、只填你的 API Key，记录时自动分类评判、碰撞时用真 AI——和随身助手一样。没有 Key 也能用：复制提示词到任意 AI 对话，再把结果粘贴回来。",
+    aiProvider: "模型服务",
+    getKey: "还没有 Key？去这里申请（通常几分钟，充少量额度即可）",
+    aiAdvanced: "高级：接口地址与模型名（已按所选服务自动填好）",
+    testAi: "测试连接",
+    aiTesting: "正在测试连接…",
+    aiTestOk: "连接成功，AI 已就绪：记录自动分类评判，碰撞用真 AI。",
+    aiTestFail: "连接失败：{msg}。有些服务不允许浏览器直连，这种情况请用复制提示词，或换一个服务试试。",
+    aiAutoJudged: "已保存，AI 已分类评判",
+    aiAutoFailed: "已保存（AI 评判失败，先用本地分类）",
     apiBase: "接口地址（Base URL）",
     apiModel: "模型名",
     apiKey: "API Key",
@@ -289,7 +298,16 @@ const I18N = {
     changesSaved: "Saved",
     settingsTitle: "Settings",
     aiSettings: "AI settings (optional)",
-    aiSettingsHelp: "Use any OpenAI-compatible API. No key? Copy a prompt into any AI chat and paste the result back.",
+    aiSettingsHelp: "Pick a model provider and paste only your API key: capture auto-classifies and judges, collisions use real AI. No key? Copy a prompt into any AI chat and paste the result back.",
+    aiProvider: "Model provider",
+    getKey: "No key yet? Get one here (a few minutes, small top-up is enough)",
+    aiAdvanced: "Advanced: base URL and model (auto-filled for the chosen provider)",
+    testAi: "Test connection",
+    aiTesting: "Testing connection…",
+    aiTestOk: "Connected. AI is ready: capture auto-classifies and judges, collisions use real AI.",
+    aiTestFail: "Connection failed: {msg}. Some providers block browser-direct calls; use copy-prompt mode or try another provider.",
+    aiAutoJudged: "Saved — AI classified and judged it",
+    aiAutoFailed: "Saved (AI judgement failed; local classification kept)",
     apiBase: "Base URL",
     apiModel: "Model",
     apiKey: "API key",
@@ -431,7 +449,7 @@ function defaultState() {
     tab: "ideas",
     ideas: seed.ideas,
     sparks: seed.sparks,
-    settings: { base: "", model: "" },
+    settings: { base: "", model: "", provider: "deepseek" },
     firstRunDismissed: false
   };
 }
@@ -540,6 +558,20 @@ function setApiKey(k) {
 }
 function aiConfigured() {
   return Boolean(state.settings.base && state.settings.model && getApiKey());
+}
+const AI_PROVIDERS = {
+  deepseek: { base: "https://api.deepseek.com", model: "deepseek-chat", keyUrl: "https://platform.deepseek.com/api_keys" },
+  kimi: { base: "https://api.moonshot.cn/v1", model: "moonshot-v1-8k", keyUrl: "https://platform.moonshot.cn/console/api-keys" },
+  qwen: { base: "https://dashscope.aliyuncs.com/compatible-mode/v1", model: "qwen-plus", keyUrl: "https://bailian.console.aliyun.com/?apiKey=1" },
+  openai: { base: "https://api.openai.com/v1", model: "gpt-4o-mini", keyUrl: "https://platform.openai.com/api-keys" },
+  openrouter: { base: "https://openrouter.ai/api/v1", model: "openai/gpt-4o-mini", keyUrl: "https://openrouter.ai/keys" },
+  custom: { base: "", model: "", keyUrl: "" }
+};
+function applyProviderPreset(name) {
+  const p = AI_PROVIDERS[name] || AI_PROVIDERS.custom;
+  if (name !== "custom") { $("apiBase").value = p.base; $("apiModel").value = p.model; }
+  const link = $("getKeyLink");
+  link.href = p.keyUrl || "#"; link.hidden = !p.keyUrl;
 }
 
 /* Local keyword heuristic for auto-classification (manual choice is never overwritten). */
@@ -650,6 +682,10 @@ function applyStaticI18n() {
   $("settingsTitle").textContent = t("settingsTitle");
   $("aiSettingsTitle").textContent = t("aiSettings");
   $("aiSettingsHelp").textContent = t("aiSettingsHelp");
+  $("aiProviderLabel").textContent = t("aiProvider");
+  $("getKeyLink").textContent = t("getKey");
+  $("aiAdvancedSummary").textContent = t("aiAdvanced");
+  $("testAiSettings").textContent = t("testAi");
   $("apiBaseLabel").textContent = t("apiBase");
   $("apiModelLabel").textContent = t("apiModel");
   $("apiKeyLabel").textContent = t("apiKey");
@@ -1274,6 +1310,14 @@ function init() {
     $("captureTags").value = "";
     $("captureCategory").value = "auto";
     saveState(); renderAll(); toast(t("ideaSaved"));
+    if (aiConfigured()) {
+      callAi(judgePrompt(idea)).then(parsed => {
+        const judgement = judgementFromParsed(parsed);
+        if (!judgement) throw new Error(t("aiBadJson"));
+        applyJudgement(idea, judgement);
+        saveState(); renderAll(); toast(t("aiAutoJudged"));
+      }).catch(() => toast(t("aiAutoFailed")));
+    }
   });
 
   $("randomResurface").addEventListener("click", () => {
@@ -1356,20 +1400,38 @@ function init() {
   });
 
   $("openSettings").addEventListener("click", () => {
+    const provider = (state.settings && state.settings.provider) || "deepseek";
+    $("aiProvider").value = AI_PROVIDERS[provider] ? provider : "custom";
     $("apiBase").value = state.settings.base || "";
     $("apiModel").value = state.settings.model || "";
+    if (!$("apiBase").value && provider !== "custom") applyProviderPreset(provider);
+    else { const link = $("getKeyLink"); const pr = AI_PROVIDERS[provider]; link.href = (pr && pr.keyUrl) || "#"; link.hidden = !(pr && pr.keyUrl); }
     $("apiKey").value = getApiKey();
+    $("aiTestResult").textContent = "";
     $("settingsOverlay").hidden = false;
   });
+  $("aiProvider").addEventListener("change", e => applyProviderPreset(e.target.value));
   $("closeSettings").addEventListener("click", () => { $("settingsOverlay").hidden = true; });
   $("settingsOverlay").addEventListener("click", e => {
     if (e.target === $("settingsOverlay")) $("settingsOverlay").hidden = true;
   });
-  $("saveAiSettings").addEventListener("click", () => {
+  function persistAiSettings() {
+    state.settings.provider = $("aiProvider").value;
     state.settings.base = $("apiBase").value.trim();
     state.settings.model = $("apiModel").value.trim();
     setApiKey($("apiKey").value.trim());
-    saveState(); applyStaticI18n(); toast(t("aiSaved"));
+    saveState(); applyStaticI18n();
+  }
+  $("saveAiSettings").addEventListener("click", () => { persistAiSettings(); toast(t("aiSaved")); });
+  $("testAiSettings").addEventListener("click", async () => {
+    persistAiSettings();
+    const out = $("aiTestResult"); out.textContent = t("aiTesting");
+    try {
+      await callAi('Reply with exactly this JSON: {"ok":true}');
+      out.textContent = t("aiTestOk"); toast(t("aiTestOk"));
+    } catch (e) {
+      out.textContent = t("aiTestFail", { msg: e.message });
+    }
   });
   $("clearApiKey").addEventListener("click", () => {
     setApiKey(""); $("apiKey").value = "";
