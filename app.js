@@ -170,9 +170,9 @@ const I18N = {
     localThreadCategories: "一条属于「{a}」，另一条属于「{b}」。把 {a} 的做法搬到 {b} 的场景里，可能长出新东西。",
     localThreadSame: "它们都在谈「{a}」，但角度不同：一个偏想法，一个偏行动。合起来也许正好是一个完整的闭环。",
     localReasoning: "「{a}」提供了出发点，「{b}」提供了另一个支点。两者之间缺的不是更多想法，而是一个能同时满足两边的最小实验。",
-    localQuestion1: "如果只能用一个周末验证这两条想法共同指向的那件事，你会做什么？",
+    localQuestion1: "如果只能用一个周末验证这几条想法共同指向的那件事，你会做什么？",
     localQuestion2: "把「{a}」的方法用在「{b}」的问题上，第一步是什么？",
-    localQuestion3: "这两条想法里，哪一条是另一条一直缺的那个条件？",
+    localQuestion3: "这几条想法里，哪一条是其他几条一直缺的那个条件？",
     promptWithIdea1: "「{s}」——它今天想和哪条旧想法见面？",
     promptWithIdea2: "如果「{s}」是对的，接下来会发生什么？",
     promptWithIdea3: "把「{s}」再往前推一步，会变成什么？",
@@ -353,7 +353,7 @@ const I18N = {
     localReasoning: "“{a}” gives a starting point and “{b}” gives another foothold. What's missing isn't more ideas, but one small experiment that satisfies both.",
     localQuestion1: "If you had one weekend to test what these ideas point to together, what would you do?",
     localQuestion2: "Apply the method of “{a}” to the problem in “{b}” — what's the first step?",
-    localQuestion3: "Which of these ideas is the missing condition the other one has been waiting for?",
+    localQuestion3: "Which of these ideas is the missing condition the others have been waiting for?",
     promptWithIdea1: "“{s}” — which old idea should it meet today?",
     promptWithIdea2: "If “{s}” is right, what happens next?",
     promptWithIdea3: "Push “{s}” one step further — what does it become?",
@@ -481,7 +481,7 @@ const sessionPrompt = {};
 
 function t(key, vars) {
   let s = (I18N[state.lang] && I18N[state.lang][key]) || I18N.zh[key] || key;
-  if (vars) for (const k of Object.keys(vars)) s = s.replace("{" + k + "}", String(vars[k]));
+  if (vars) for (const k of Object.keys(vars)) s = s.split("{" + k + "}").join(String(vars[k]));
   return s;
 }
 function uid() { return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); }
@@ -894,6 +894,21 @@ function hashCode(s) {
   return Math.abs(h);
 }
 function localCollide(ideas) {
+  const cur = state.lang;
+  const zh = localCollideIn(ideas, "zh");
+  const en = localCollideIn(ideas, "en");
+  state.lang = cur;
+  const mine = cur === "zh" ? zh : en;
+  return {
+    id: uid(), parentIds: ideas.map(i => i.id),
+    type: mine.type, thread: mine.thread, reasoning: mine.reasoning, question: mine.question,
+    typeZh: zh.type, typeEn: en.type, threadZh: zh.thread, threadEn: en.thread,
+    reasoningZh: zh.reasoning, reasoningEn: en.reasoning, questionZh: zh.question, questionEn: en.question,
+    ratings: mine.ratings, feedback: null, source: "local", savedIdeaId: null, createdAt: Date.now()
+  };
+}
+function localCollideIn(ideas, lang) {
+  state.lang = lang;
   const [a, b] = ideas;
   const tagsA = ideaTags(a), tagsB = ideaTags(b);
   const overlap = tagsA.filter(x => tagsB.map(y => y.toLowerCase()).includes(x.toLowerCase()));
@@ -913,11 +928,7 @@ function localCollide(ideas) {
   const active = ideas.some(i => i.status === "progress" || i.status === "exploring");
   const feasibility = active ? "high" : "med";
   const excitement = levels[hashCode(question + ideas.length) % 3];
-  return {
-    id: uid(), parentIds: ideas.map(i => i.id), type, thread, reasoning, question,
-    ratings: { novelty, feasibility, excitement },
-    feedback: null, source: "local", savedIdeaId: null, createdAt: Date.now()
-  };
+  return { type, thread, reasoning, question, ratings: { novelty, feasibility, excitement } };
 }
 
 /* ---------- AI prompts & calls ---------- */

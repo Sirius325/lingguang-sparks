@@ -79,7 +79,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .notice {
   max-width: 760px; margin: 14px auto 0; padding: 12px 16px;
-  display: flex; gap: 12px; align-items: center; justify-content: space-between;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
   background: var(--accent-soft); border: 1px solid var(--border); border-radius: var(--radius);
   width: calc(100% - 32px);
 }
@@ -230,9 +230,12 @@ textarea::placeholder { color: var(--muted); font-style: italic; }
 }
 .toast[hidden] { display: none; }
 
-.notice-body { flex: 1; min-width: 220px; }
+.notice-body { flex: 1 1 240px; min-width: 0; }
 .notice-install { margin-top: 6px !important; font-size: 0.85rem; color: var(--muted); }
-.notice-actions { display: flex; gap: 8px; flex-wrap: wrap; flex: none; }
+.notice-actions { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 auto; }
+.notice-actions .btn { white-space: nowrap; }
+html, body { overflow-x: hidden; }
+.tab-btn { min-width: 0; }
 #apiKeyWarning {
   background: var(--danger-soft); border-radius: 12px; padding: 10px 12px;
   line-height: 1.5;
