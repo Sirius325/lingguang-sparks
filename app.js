@@ -438,7 +438,7 @@ function defaultState() {
     sparks: seed.sparks,
     settings: { base: "", model: "", provider: "deepseek" },
     firstRunDismissed: false,
-    daily: null, bgLine: null, relation: null, seedVersion: 2
+    daily: null, bgLine: null, relation: null, relationSeen: true, seedVersion: 2
   };
 }
 
@@ -991,11 +991,12 @@ function autoJudge(idea) {
       ? { newId: idea.id, relatedId: parsed.related.id, reason: String(parsed.related.reason || "") } : null;
     const dup = parsed.duplicateOf && state.ideas.some(i => i.id === parsed.duplicateOf)
       ? { newId: idea.id, relatedId: parsed.duplicateOf, reason: "", duplicate: true } : null;
-    if (dup || rel) state.relation = dup || rel;
+    if (dup || rel) { state.relation = dup || rel; state.relationSeen = false; }
     saveState(); renderAll();
   }).catch(() => { /* silent: idea already saved */ });
 }
 function renderRelation() {
+  const dot = $("sparkDot"); if (dot) dot.hidden = !(state.relation && !state.relationSeen);
   const box = $("relationCard"); if (!box) return;
   const r = state.relation;
   const newIdea = r && state.ideas.find(i => i.id === r.newId);
@@ -1059,6 +1060,7 @@ function switchTab(tab, persist = true) {
   $("tabSparks").classList.toggle("active", state.tab === "sparks");
   $("tabIdeas").setAttribute("aria-pressed", String(state.tab === "ideas"));
   $("tabSparks").setAttribute("aria-pressed", String(state.tab === "sparks"));
+  if (state.tab === "sparks" && state.relation && !state.relationSeen) { state.relationSeen = true; const dot = $("sparkDot"); if (dot) dot.hidden = true; }
   if (persist) saveState();
 }
 
@@ -1396,7 +1398,7 @@ function init() {
           ? { newId: idea.id, relatedId: parsed.related.id, reason: String(parsed.related.reason || "") } : null;
         const dup = parsed.duplicateOf && state.ideas.some(i => i.id === parsed.duplicateOf)
           ? { newId: idea.id, relatedId: parsed.duplicateOf, reason: "", duplicate: true } : null;
-        state.relation = dup || rel;
+        state.relation = dup || rel; if (dup || rel) state.relationSeen = false;
         saveState(); renderAll(); toast(t("aiAutoJudged"));
       }).catch(() => toast(t("aiAutoFailed")));
     }
