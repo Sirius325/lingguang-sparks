@@ -11,8 +11,8 @@
 > 无账号、无服务器：打开链接就能用，数据只存在你自己的浏览器里。
 > No account, no server: open the link and use it — your data stays in your own browser.
 >
-> 🔑 **灵光是纯 AI 工具，需要你自己的 API Key**（DeepSeek / Kimi / 通义千问 / OpenAI / OpenRouter 任选其一，设置里只填 Key 即可）。没填 Key 时可以先看示例、记想法；碰撞、评判、每日一问都由真 AI 完成，没有本地草稿凑数。
-> 🔑 **Lingguang is pure AI and needs your own API key** (DeepSeek / Kimi / Qwen / OpenAI / OpenRouter — paste just the key in Settings). Without a key you can browse examples and capture ideas; collisions, judgement, and the daily question are all real AI — no local drafts faking it.
+> 🔑 **灵光是纯 AI 工具，需要你自己的 API Key**（DeepSeek / Kimi / 通义千问 / OpenAI / OpenRouter 任选其一，设置里只填 Key 即可）。没填 Key 时可以先看示例、记想法；碰撞、评判、每日一问都由 AI 完成。
+> 🔑 **Lingguang is pure AI and needs your own API key** (DeepSeek / Kimi / Qwen / OpenAI / OpenRouter — paste just the key in Settings). Without a key you can browse examples and capture ideas; collisions, judgement, and the daily question are all done by AI.
 
 ---
 
@@ -43,7 +43,7 @@
 1. 打开[演示链接](https://sirius325.github.io/lingguang-sparks/)，点开就能用，**不用注册、不用 GitHub 账号、不用下载**。
 2. **装到手机上**：安卓 Chrome 点右上角菜单 ⋮ →「安装应用」或「添加到主屏幕」；iPhone/iPad 用 Safari 点分享 →「添加到主屏幕」；电脑 Chrome/Edge 点地址栏的安装图标。装好后点图标打开，还能离线记录。应用内设置（⚙）里也有同样的引导。
 3. 直接记录、重温、碰撞。你的数据只存在你自己的浏览器里，不经过任何服务器。
-4. 想用真 AI：设置（⚙）里选模型服务（DeepSeek / Kimi / 通义千问 / OpenAI / OpenRouter），**只填你的 API Key**，接口地址和模型名自动填好，点「测试连接」确认。之后记录想法自动分类评判、碰撞用真 AI。Key 只存在你的浏览器里，导出数据时不会带走。
+4. 开启 AI：设置（⚙）里选模型服务（DeepSeek / Kimi / 通义千问 / OpenAI / OpenRouter），**只填你的 API Key**，接口地址和模型名自动填好，点「测试连接」确认。之后记录想法自动分类评判、碰撞用 AI。Key 只存在你的浏览器里，导出数据时不会带走。
 6. 换设备前在设置里「导出 JSON」备份，新设备上「导入 JSON」即可。
 
 > 注意：API Key 和聊天会员不是一回事，需要去模型平台单独申请、按量付费。Key 只保存在你浏览器的 localStorage 里，不会随导出文件带走，也只会发往你填写的接口。浏览器直连意味着 Key 存在本机：请使用**低额度、可随时吊销**的 Key，**不要分享给任何人**，不要在公用电脑上保存。部分模型接口不允许浏览器直连（CORS），那种情况请换一个支持浏览器调用的服务（如 OpenRouter）。
@@ -115,7 +115,7 @@ For writers, indie hackers, product people, researchers — anyone whose ideas e
 1. Open the [live demo](https://sirius325.github.io/lingguang-sparks/). **No account, no GitHub login, no download.**
 2. **Install it**: Android Chrome — menu ⋮ → "Install app" / "Add to Home screen"; iPhone/iPad Safari — Share → "Add to Home Screen"; desktop Chrome/Edge — the install icon in the address bar. Then open it from the icon, offline included. The same steps live in Settings (⚙) inside the app.
 3. Capture, resurface, and collide right away. Your data lives only in your own browser — there is no server.
-4. Want real AI? In Settings (⚙) pick a provider (DeepSeek / Kimi / Qwen / OpenAI / OpenRouter) and paste **only your API key** — base URL and model are auto-filled; tap Test connection. Capture then auto-classifies and judges, and collisions use real AI. The key stays in your browser and is never included in exports.
+4. Enable AI: In Settings (⚙) pick a provider (DeepSeek / Kimi / Qwen / OpenAI / OpenRouter) and paste **only your API key** — base URL and model are auto-filled; tap Test connection. Capture then auto-classifies and judges, and collisions use AI. The key stays in your browser and is never included in exports.
 5. **No key? You can still use AI**: tap "Copy AI prompt", paste it into any AI chat (ChatGPT, Claude, Kimi…), then paste the result back into Lingguang.
 6. Before switching devices, use "Export JSON" in Settings; "Import JSON" on the new device restores everything.
 
