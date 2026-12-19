@@ -238,7 +238,7 @@ textarea::placeholder { color: var(--muted); font-style: italic; }
 .notice-install { margin-top: 6px !important; font-size: 0.85rem; color: var(--muted); }
 .notice-actions { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 auto; }
 .notice-actions .btn { white-space: nowrap; }
-html, body { overflow-x: hidden; }
+html, body { overflow-x: clip; }
 .tab-btn { min-width: 0; }
 #apiKeyWarning {
   background: var(--danger-soft); border-radius: 12px; padding: 10px 12px;
