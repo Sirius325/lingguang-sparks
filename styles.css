@@ -200,7 +200,8 @@ textarea::placeholder { color: var(--muted); font-style: italic; }
   padding: 10px 0 12px; display: flex; flex-direction: column; align-items: center; gap: 2px;
   color: var(--muted); font-size: 0.88rem;
 }
-.tab-btn .tab-icon { font-size: 1.25rem; line-height: 1; }
+.tab-btn .tab-icon { display:inline-flex; line-height:1; }
+.tab-btn .tab-icon svg { width:1.35rem; height:1.35rem; display:block; }
 .tab-btn.active { color: var(--accent-strong); font-weight: 700; }
 
 .overlay {
@@ -253,10 +254,14 @@ html, body { overflow-x: hidden; }
 
 /* Dual color system: ideas = amber gold (the flash), sparks = electric violet (the collision) */
 #viewSparks { --accent: #6d4fc2; --accent-strong: #5b3fb8; --accent-soft: #efeaff; --on-accent: #ffffff; }
+#tabIdeas { color: #c9a24d; }
+#tabSparks { color: #9b8ac9; }
 #tabIdeas.active { color: #b87700; }
 #tabSparks.active { color: #5b3fb8; }
 @media (prefers-color-scheme: dark) {
   #viewSparks { --accent: #7c5cd6; --accent-strong: #bda6ff; --accent-soft: #2c2145; --on-accent: #ffffff; }
+  #tabIdeas { color: #8a6d2a; }
+  #tabSparks { color: #6a5a99; }
   #tabIdeas.active { color: #f5c04a; }
   #tabSparks.active { color: #bda6ff; }
 }
