@@ -3,9 +3,10 @@
 
 const I18N = {
   zh: {
-    tagline: "让想法相遇，碰撞出火花",
+    tagline: "AI 驱动 · 让想法相遇，碰撞出火花",
     settings: "设置",
-    firstRun: "想法记完就沉底？灵光让旧想法每天和你重逢，还能选几条撞出新火花。下面是示例想法（可删），点「试一次碰撞」30 秒感受一下。你的数据只存在这个浏览器里，不上传、无账号；清除浏览器数据会删掉它们，请定期导出备份。",
+    firstRun: "灵光是 AI 驱动的想法工具：想法记完就沉底？它让旧想法每天和你重逢，还能选几条撞出新火花。完整体验需要你自己的 API Key（DeepSeek / Kimi / 通义千问 / OpenAI 等任选，点下面按钮只填 Key 即可），之后记录自动分类评判、碰撞用真 AI。没有 Key 也能先试本地碰撞。下面是示例想法（可删）。数据只存在这个浏览器里，不上传、无账号；请定期导出备份。",
+    setupAi: "🔑 填 API Key，用真 AI",
     trySpark: "试一次碰撞",
     writeFirst: "记我的第一条",
     gotIt: "知道了",
@@ -193,9 +194,10 @@ const I18N = {
     promptGeneric6: "把两个不相干的东西放在一起，会发生什么？"
   },
   en: {
-    tagline: "Where ideas meet and spark new ones",
+    tagline: "AI-powered · Where ideas meet and spark new ones",
     settings: "Settings",
-    firstRun: "Ideas get buried after you write them down? Lingguang resurfaces one old idea a day and lets you collide a few into new sparks. The ideas below are examples (delete freely) — tap \u201cTry a collision\u201d for a 30-second taste. Your data stays in this browser: no upload, no account. Clearing site data deletes it, so export backups regularly.",
+    firstRun: "Lingguang is an AI-powered idea tool: ideas get buried after you write them down, so it resurfaces one old idea a day and lets you collide a few into new sparks. The full experience needs your own API key (DeepSeek / Kimi / Qwen / OpenAI and more — tap below and paste just the key); then capture auto-classifies and judges, and collisions use real AI. No key yet? Try a local collision first. Examples below are deletable. Your data stays in this browser — export backups regularly.",
+    setupAi: "🔑 Add API key for real AI",
     trySpark: "Try a collision",
     writeFirst: "Write my first idea",
     gotIt: "Got it",
@@ -643,6 +645,8 @@ function applyStaticI18n() {
   $("langEn").classList.toggle("active", state.lang === "en");
   $("firstRunText").textContent = t("firstRun");
   $("dismissFirstRun").textContent = t("gotIt");
+  $("setupAiBtn").textContent = t("setupAi");
+  $("setupAiBtn").hidden = aiConfigured();
   $("trySparkBtn").textContent = t("trySpark");
   $("writeFirstBtn").textContent = t("writeFirst");
   $("firstRun").hidden = Boolean(state.firstRunDismissed);
@@ -1278,6 +1282,7 @@ function init() {
   });
   $("installBtn").addEventListener("click", promptInstall);
   $("installBtnSettings").addEventListener("click", promptInstall);
+  $("setupAiBtn").addEventListener("click", () => { $("openSettings").click(); });
   $("trySparkBtn").addEventListener("click", () => {
     switchTab("sparks");
     const shuffled = [...state.ideas].sort(() => Math.random() - 0.5);

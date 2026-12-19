@@ -1,6 +1,6 @@
 # 灵光 Lingguang
 
-**让想法相遇，碰撞出火花。Where ideas meet, collide, and spark new ones.**
+**AI 驱动 · 让想法相遇，碰撞出火花。AI-powered — where ideas meet, collide, and spark new ones.**
 
 [中文说明](#中文) · [English](#english)
 
