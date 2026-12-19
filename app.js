@@ -167,9 +167,9 @@ const I18N = {
     localTypeDeepen: "同域深化",
     localTypeTension: "张力对撞",
     localThreadOverlap: "它们共享关键词「{kw}」，却指向不同的做法——把两者叠在一起会发生什么？",
-    localThreadCategories: "一条属于「{a}」，另一条属于「{b}」。把 {a} 的做法搬到 {b} 的场景里，可能长出新东西。",
+    localThreadCategories: "它们分属「{a}」和「{b}」等不同领域。把 {a} 的做法搬到 {b} 的场景里，可能长出新东西。",
     localThreadSame: "它们都在谈「{a}」，但角度不同：一个偏想法，一个偏行动。合起来也许正好是一个完整的闭环。",
-    localReasoning: "「{a}」提供了出发点，「{b}」提供了另一个支点。两者之间缺的不是更多想法，而是一个能同时满足两边的最小实验。",
+    localReasoning: "「{a}」提供了出发点，「{b}」提供了另一个支点。它们之间缺的不是更多想法，而是一个能同时满足各方的最小实验。",
     localQuestion1: "如果只能用一个周末验证这几条想法共同指向的那件事，你会做什么？",
     localQuestion2: "把「{a}」的方法用在「{b}」的问题上，第一步是什么？",
     localQuestion3: "这几条想法里，哪一条是其他几条一直缺的那个条件？",
@@ -500,10 +500,8 @@ function ideaTags(idea) {
   return idea.tags || [];
 }
 function sparkField(spark, field) {
-  if (spark.isSeed) {
-    const v = state.lang === "zh" ? spark[field + "Zh"] : spark[field + "En"];
-    if (v) return v;
-  }
+  const v = state.lang === "zh" ? spark[field + "Zh"] : spark[field + "En"];
+  if (v) return v;
   return spark[field] || "";
 }
 function shortText(s, n) {
