@@ -8,6 +8,8 @@
 
 ![灵光 Lingguang 界面预览 / interface preview](docs/screenshot.png)
 
+![记想法 → 自动关联 → 碰撞出火花 / capture → relate → collide](docs/demo.gif)
+
 > 无账号、无服务器：打开链接就能用，数据只存在你自己的浏览器里。
 > No account, no server: open the link and use it — your data stays in your own browser.
 >
