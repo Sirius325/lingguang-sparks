@@ -435,7 +435,7 @@ function defaultState() {
     sparks: seed.sparks,
     settings: { base: "", model: "", provider: "deepseek" },
     firstRunDismissed: false,
-    daily: null, bgLine: null, relation: null
+    daily: null, bgLine: null, relation: null, seedVersion: 2
   };
 }
 
@@ -526,6 +526,17 @@ function loadState() {
     if (parsed && Array.isArray(parsed.ideas) && Array.isArray(parsed.sparks)) {
       state = Object.assign(defaultState(), parsed);
       state.settings = Object.assign({ base: "", model: "" }, parsed.settings || {});
+      if ((parsed.seedVersion || 1) < 2) {
+        const seed = seedData();
+        const oldSeedIds = ["seed-tool-library","seed-walking-meetings","seed-plant-swap","seed-teach-to-learn","seed-quiet-hours"];
+        state.ideas = state.ideas.filter(i => !oldSeedIds.includes(i.id) && i.id !== "seed-leftover-recipes");
+        state.sparks = state.sparks.filter(sp => !(sp.parentIds || []).some(id => oldSeedIds.includes(id)));
+        const have = new Set(state.ideas.map(i => i.id));
+        seed.ideas.forEach(i => { if (!have.has(i.id)) state.ideas.push(i); });
+        if (!state.sparks.some(sp => sp.id === "seed-spark-1")) state.sparks.push(seed.sparks[0]);
+        else state.sparks = state.sparks.map(sp => sp.id === "seed-spark-1" ? seed.sparks[0] : sp);
+        state.seedVersion = 2;
+      }
     }
   } catch (e) { /* corrupted storage: keep defaults */ }
 }
