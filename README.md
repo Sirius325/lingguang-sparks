@@ -37,7 +37,14 @@
 - **自动关联**：记下新想法时，AI 顺带检测它和旧想法的强关联（或重复），发现了就提醒你碰撞。
 - **动态背景句**：输入框背景每天由 AI 根据你的想法生成一句。
 - **碰撞**：选 2–5 条想法撞出「火花」——碰撞类型、共同线或矛盾、推理链、新问题，以及新颖 / 可行 / 兴奋三档评级。撞不出就诚实说撞不出。
-- **血缘**：把火花存为新灵光时，母灵光会被记录下来，想法如何繁衍一目了然。
+- **血缘**：把火花存为新灵光时，母灵光会被记录下来；详情页有血缘树，母灵光和子灵光可点击跳转，想法如何繁衍一目了然。
+- **孵化验证**：给火花点「孵化」，AI 生成一个 7 天内能完成的最小验证动作（没 Key 用火花的新问题），到期在灵光页提醒，验证完一键标记。
+- **沉睡唤醒**：超过 7 天没动过的灵光会标「沉睡中」，灵光页顶部提醒并可一键随机碰撞两条唤醒。
+- **火花搜索**：火花页可按关键词搜索，并按已点亮 / 已熄灭 / 已存为灵光筛选。
+- **评判历史**：重新评判时旧版本会保留，详情页可折叠查看。
+- **口味学习**：火花页「我学到了什么」——AI 根据你点亮 / 熄灭的火花总结口味偏好，之后的碰撞会参考它；可重新总结或重置。
+- **每周火花报告**：AI 根据最近 7 天的灵光和火花生成周报（主题、进展、下周建议），本周内缓存，可重新生成。
+- **对话深挖**：每朵火花可点「深挖」和 AI 多轮对话，聊出的结论一键回填为感想，或直接存为新灵光。
 - **中英文 UI**：右上角一键切换中文 / English，示例想法也会随之切换语言。
 
 ### 普通用户怎么用
@@ -109,7 +116,14 @@ For writers, indie hackers, product people, researchers — anyone whose ideas e
 - **Capture** ideas in one line. Categories are auto-detected by default (anything you set by hand is never overwritten), with tags and a status flow (fresh spark → exploring → in progress → landed / dropped).
 - **Resurface** one old idea a day, or draw a random one, and let it meet who you are today.
 - **Collide** 2–5 ideas into a "spark": collision type, common thread or tension, reasoning chain, a new question, and novelty / feasibility / excitement ratings. If a combination honestly produces no spark, it says so.
-- **Lineage**: save a spark as a new idea and its parent ideas are recorded, so you can see how your thinking reproduces.
+- **Lineage**: save a spark as a new idea and its parent ideas are recorded; the detail view shows a lineage tree with clickable parents and children.
+- **Incubation**: tap Incubate on a spark and AI designs a smallest validation step for the next 7 days (without a key it uses the spark's new question); due validations remind you on the Ideas tab.
+- **Wake sleeping ideas**: ideas untouched for over 7 days get a Sleeping badge, with a reminder and one-tap random collision to wake two of them.
+- **Spark search**: search sparks by keyword and filter by lit / out / saved-as-idea.
+- **Judgement history**: re-judging keeps older versions, foldable in the detail view.
+- **Taste learning**: "What I've learned about your taste" on the Sparks tab — AI summarizes your taste from sparks you lit or let go out, and future collisions take it into account. Re-summarize or reset anytime.
+- **Weekly spark report**: AI writes a weekly report from the last 7 days of ideas and sparks (themes, progress, next-week suggestions), cached for the week and regenerable.
+- **Deep dive**: chat any spark through with AI over multiple turns, then save the conclusion as a reflection or directly as a new idea.
 - **Bilingual UI**: switch between 中文 and English in the header; the example ideas switch language too.
 
 ### How to use it

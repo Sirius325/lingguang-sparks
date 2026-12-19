@@ -69,6 +69,7 @@
     </form>
 
     <div id="relationCard"></div>
+    <div id="homeReminders"></div>
 
     <section class="card daily" aria-labelledby="dailyTitle">
       <div class="card-head">
@@ -108,6 +109,8 @@
 
   <!-- Sparks view -->
   <section id="viewSparks" class="view" aria-labelledby="tabSparks" hidden>
+    <div id="tasteCard"></div>
+    <div id="weeklyCard"></div>
     <section class="card">
       <h2 id="collideTitle"></h2>
       <div class="button-row">
@@ -121,6 +124,10 @@
     <section aria-labelledby="sparkHistoryTitle">
       <div class="card-head section-head">
         <h2 id="sparkHistoryTitle"></h2>
+      </div>
+      <div class="filters">
+        <input id="sparkSearch" type="search" autocomplete="off">
+        <select id="sparkFilter" aria-label="Spark filter"></select>
       </div>
       <div id="sparkList" class="spark-list"></div>
     </section>
@@ -144,6 +151,27 @@
       <button type="button" id="closeDetail" class="icon-btn" aria-label="Close">✕</button>
     </div>
     <div id="detailBody"></div>
+  </div>
+</div>
+
+<!-- Deep dive -->
+<div id="deepDiveOverlay" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="deepDiveTitle">
+    <div class="card-head">
+      <h2 id="deepDiveTitle"></h2>
+      <button type="button" id="closeDeepDive" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+    <p id="deepDiveHint" class="muted small"></p>
+    <div id="deepDiveContext"></div>
+    <div id="deepDiveMessages" class="chat-box"></div>
+    <div class="capture-row">
+      <textarea id="deepDiveInput" rows="2" style="flex:1"></textarea>
+      <button type="button" id="deepDiveSend" class="btn btn-primary"></button>
+    </div>
+    <div class="button-row">
+      <button type="button" id="deepDiveSaveNote" class="btn btn-small"></button>
+      <button type="button" id="deepDiveSaveIdea" class="btn btn-small"></button>
+    </div>
   </div>
 </div>
 

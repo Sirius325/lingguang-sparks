@@ -1,6 +1,6 @@
 "use strict";
 /* Lingguang — local-first idea capture & sparks. No build step, no dependencies. */
-const APP_VERSION = "v0.2.0";
+const APP_VERSION = "v0.4.0";
 
 const I18N = {
   zh: {
@@ -24,7 +24,7 @@ const I18N = {
     ideasTitle: "我的灵光",
     selectMode: "多选",
     exitSelectMode: "退出多选",
-    searchPlaceholder: "搜索想法…",
+    searchPlaceholder: "搜索想法…", sparkSearchPlaceholder: "搜索火花…", sparkAll: "全部火花", sparkLit: "已点亮", sparkOut: "已熄灭", sparkSaved: "已存为灵光", noSparkMatch: "没有符合的火花",
     allCategories: "全部分类",
     allStatuses: "全部状态",
     selectedCount: "已选 {n} 条",
@@ -91,6 +91,48 @@ const I18N = {
     status: "状态",
     lineage: "血缘",
     lineageParents: "由这朵火花的母灵光诞生：",
+    lineageChildren: "它繁衍出的子灵光：",
+    lineageSelf: "这条灵光",
+    incubate: "孵化",
+    incubating: "孵化中",
+    incubationAction: "最小验证动作",
+    incubationDueDays: "还剩 {n} 天",
+    incubationOverdue: "已到期，验证了吗？",
+    incubationDoneBtn: "完成验证",
+    incubationDone: "已完成验证 ✓",
+    incubationReminderTitle: "孵化到期",
+    incubationReminderText: "有 {n} 朵火花的验证到期了，去火花页看看结果。",
+    sleepingBadge: "沉睡中",
+    sleepingTitle: "沉睡唤醒",
+    sleepingText: "有 {n} 条灵光超过 7 天没动过了，让它们撞一次醒醒？",
+    sleepingCollide: "随机碰撞两条",
+    judgementHistory: "评判历史（{n} 个旧版本）",
+    tasteTitle: "我学到了什么",
+    tasteEmpty: "点亮或熄灭几朵火花后，AI 能从你的选择里总结口味偏好，之后的碰撞会参考它。",
+    tasteCounts: "已点亮 {lit} 朵 · 已熄灭 {out} 朵",
+    tasteGenerate: "让 AI 总结我的口味",
+    tasteRegenerate: "重新总结",
+    tasteReset: "重置",
+    tasteResetDone: "口味已重置",
+    tasteUpdated: "更新于 {date}",
+    tasteNeedKey: "填了 API Key 后，AI 能根据你点亮 / 熄灭的火花总结口味偏好。",
+    weeklyTitle: "每周火花报告",
+    weeklyGenerate: "生成本周报告",
+    weeklyRegenerate: "重新生成",
+    weeklyLocked: "填了 API Key 后，AI 会根据最近 7 天的灵光和火花生成周报：主题、进展和下周建议。",
+    weeklyEmpty: "最近 7 天还没有新的灵光或火花，先记一条、撞一次再来生成周报。",
+    weeklyCached: "本周报告 · {date}",
+    deepDive: "深挖",
+    deepDiveTitle: "深挖这朵火花",
+    deepDiveHint: "和 AI 聊聊这朵火花：追问、反驳、找盲点。聊出的结论可以回填为感想，或直接存为新灵光。",
+    deepDivePlaceholder: "追问一句…",
+    deepDiveSend: "发送",
+    deepDiveSaveNote: "回填为感想",
+    deepDiveSaveIdea: "存为新灵光",
+    deepDiveSavedNote: "已回填为感想 ✦",
+    deepDiveNeedChat: "先和 AI 聊出一条结论，再回填或保存。",
+    deepDiveYou: "你",
+    deepDiveAi: "AI",
     judgement: "AI 评判",
     judgeValue: "价值判断",
     judgeReasons: "理由",
@@ -209,7 +251,7 @@ const I18N = {
     ideasTitle: "My ideas",
     selectMode: "Select",
     exitSelectMode: "Exit select",
-    searchPlaceholder: "Search ideas…",
+    searchPlaceholder: "Search ideas…", sparkSearchPlaceholder: "Search sparks…", sparkAll: "All sparks", sparkLit: "Lit", sparkOut: "Out", sparkSaved: "Saved as idea", noSparkMatch: "No matching sparks",
     allCategories: "All categories",
     allStatuses: "All statuses",
     selectedCount: "{n} selected",
@@ -276,6 +318,48 @@ const I18N = {
     status: "Status",
     lineage: "Lineage",
     lineageParents: "Born from a spark of these parent ideas:",
+    lineageChildren: "Ideas it gave rise to:",
+    lineageSelf: "This idea",
+    incubate: "Incubate",
+    incubating: "Incubating",
+    incubationAction: "Smallest validation step",
+    incubationDueDays: "{n} day(s) left",
+    incubationOverdue: "Due — did you validate it?",
+    incubationDoneBtn: "Mark validated",
+    incubationDone: "Validated ✓",
+    incubationReminderTitle: "Incubation due",
+    incubationReminderText: "{n} spark validation(s) are due. Check them on the Sparks tab.",
+    sleepingBadge: "Sleeping",
+    sleepingTitle: "Wake sleeping ideas",
+    sleepingText: "{n} idea(s) untouched for over 7 days. Collide two to wake them?",
+    sleepingCollide: "Collide two at random",
+    judgementHistory: "Judgement history ({n} older)",
+    tasteTitle: "What I've learned about your taste",
+    tasteEmpty: "Light up or let go out a few sparks, and AI can summarize your taste from those choices. Future collisions will take it into account.",
+    tasteCounts: "{lit} lit · {out} out",
+    tasteGenerate: "Summarize my taste with AI",
+    tasteRegenerate: "Summarize again",
+    tasteReset: "Reset",
+    tasteResetDone: "Taste reset",
+    tasteUpdated: "Updated {date}",
+    tasteNeedKey: "Add your API key and AI can summarize your taste from the sparks you lit or let go out.",
+    weeklyTitle: "Weekly spark report",
+    weeklyGenerate: "Generate this week's report",
+    weeklyRegenerate: "Regenerate",
+    weeklyLocked: "Add your API key and AI will write a weekly report from the last 7 days of ideas and sparks: themes, progress, and next week's suggestions.",
+    weeklyEmpty: "No new ideas or sparks in the last 7 days yet. Capture one and collide once, then come back for the report.",
+    weeklyCached: "This week's report · {date}",
+    deepDive: "Deep dive",
+    deepDiveTitle: "Deep-dive this spark",
+    deepDiveHint: "Talk this spark through with AI: push back, probe, find blind spots. Save the conclusion as a reflection, or directly as a new idea.",
+    deepDivePlaceholder: "Ask a follow-up…",
+    deepDiveSend: "Send",
+    deepDiveSaveNote: "Save as reflection",
+    deepDiveSaveIdea: "Save as new idea",
+    deepDiveSavedNote: "Saved as a reflection ✦",
+    deepDiveNeedChat: "Chat with AI to reach a conclusion first, then save it.",
+    deepDiveYou: "You",
+    deepDiveAi: "AI",
     judgement: "AI judgement",
     judgeValue: "Value",
     judgeReasons: "Reasons",
@@ -442,7 +526,8 @@ function defaultState() {
     sparks: seed.sparks,
     settings: { base: "", model: "", provider: "deepseek" },
     firstRunDismissed: false,
-    daily: null, bgLine: null, relation: null, relationSeen: true, seedVersion: 2
+    daily: null, bgLine: null, relation: null, relationSeen: true, seedVersion: 2,
+    taste: null, weekly: null
   };
 }
 
@@ -453,6 +538,9 @@ let collidePicked = new Set();
 let resurfaceId = null;
 let resurfaceIsRandom = false;
 let detailIdeaId = null;
+let deepDiveSparkId = null;
+let deepDiveMessages = [];
+let deepDiveBusy = false;
 let deferredInstallPrompt = null;
 
 function isStandalone() {
@@ -646,6 +734,10 @@ function applyStaticI18n() {
   $("ideasTitle").textContent = t("ideasTitle");
   $("toggleSelectMode").textContent = selectMode ? t("exitSelectMode") : t("selectMode");
   $("searchInput").placeholder = t("searchPlaceholder");
+  $("sparkSearch").placeholder = t("sparkSearchPlaceholder");
+  const sf = $("sparkFilter"); const sfv = sf.value;
+  sf.innerHTML = `<option value="">${escapeHtml(t("sparkAll"))}</option><option value="lit">${escapeHtml(t("sparkLit"))}</option><option value="out">${escapeHtml(t("sparkOut"))}</option><option value="saved">${escapeHtml(t("sparkSaved"))}</option>`;
+  sf.value = sfv;
   const fc = $("filterCategory").value, fs = $("filterStatus").value;
   $("filterCategory").innerHTML = categoryOptions(false, true);
   $("filterCategory").value = fc;
@@ -687,9 +779,22 @@ function applyStaticI18n() {
   $("shareAppBtn").textContent = t("shareApp");
   const versionEl = $("appVersion");
   if (versionEl) versionEl.textContent = "灵光 Lingguang " + APP_VERSION;
+  $("deepDiveTitle").textContent = t("deepDiveTitle");
+  $("deepDiveHint").textContent = t("deepDiveHint");
+  $("deepDiveInput").placeholder = t("deepDivePlaceholder");
+  $("deepDiveSend").textContent = t("deepDiveSend");
+  $("deepDiveSaveNote").textContent = t("deepDiveSaveNote");
+  $("deepDiveSaveIdea").textContent = t("deepDiveSaveIdea");
+  $("closeDeepDive").setAttribute("aria-label", t("close"));
   $("closeDetail").setAttribute("aria-label", t("close"));
   $("closeSettings").setAttribute("aria-label", t("close"));
 }
+
+function isSleeping(idea) {
+  return idea.status !== "landed" && idea.status !== "dropped" &&
+    Date.now() - (idea.updatedAt || idea.createdAt || 0) > 7 * 24 * 3600 * 1000;
+}
+function sleepingIdeas() { return state.ideas.filter(isSleeping); }
 
 function ideaMetaHtml(idea) {
   const chips = [`<span class="chip status">${escapeHtml(t("status_" + idea.status))}</span>`,
@@ -697,6 +802,7 @@ function ideaMetaHtml(idea) {
   for (const tag of ideaTags(idea)) chips.push(`<span class="chip">#${escapeHtml(tag)}</span>`);
   if (idea.isSeed) chips.push(`<span class="chip demo">${escapeHtml(t("demoBadge"))}</span>`);
   if (idea.parents && idea.parents.length) chips.push(`<span class="chip">✺ ${escapeHtml(t("fromSpark"))}</span>`);
+  if (isSleeping(idea)) chips.push(`<span class="chip sleeping">💤 ${escapeHtml(t("sleepingBadge"))}</span>`);
   chips.push(`<span class="date">${escapeHtml(formatDate(idea.createdAt))}</span>`);
   return `<div class="meta">${chips.join("")}</div>`;
 }
@@ -838,29 +944,80 @@ function sparkCardHtml(spark, isResult) {
     ${ratingsHtml(spark)}`}
     ${noSpark && sparkField(spark, "thread") ? `<div class="spark-field">${escapeHtml(sparkField(spark, "thread"))}</div>` : ""}
     ${parents.length ? `<p class="parents">${escapeHtml(t("fromIdeas"))}：${parents.map(escapeHtml).join(" × ")}</p>` : ""}
+    ${incubationHtml(spark)}
     <div class="card-actions">
       ${noSpark ? "" : `<button type="button" class="btn btn-small${spark.feedback === "lit" ? " feedback-on" : ""}" data-light="${spark.id}">🔥 ${escapeHtml(t("lightUp"))}</button>
       <button type="button" class="btn btn-small${spark.feedback === "out" ? " feedback-on" : ""}" data-out="${spark.id}">${escapeHtml(t("letGoOut"))}</button>
       <button type="button" class="btn btn-small" data-save-idea="${spark.id}" ${spark.savedIdeaId ? "disabled" : ""}>${escapeHtml(spark.savedIdeaId ? t("savedAsIdea") : t("saveAsIdea"))}</button>`}
+      ${noSpark || spark.incubation ? "" : `<button type="button" class="btn btn-small" data-incubate="${spark.id}">🌱 ${escapeHtml(t("incubate"))}</button>`}
+      ${noSpark ? "" : `<button type="button" class="btn btn-small" data-deep-dive="${spark.id}">💬 ${escapeHtml(t("deepDive"))}</button>`}
       <button type="button" class="btn btn-small" data-share-card="${spark.id}">✦ ${escapeHtml(t("shareCard"))}</button>
       <button type="button" class="btn btn-small btn-danger" data-delete-spark="${spark.id}">${escapeHtml(t("delete"))}</button>
     </div>
   </article>`;
 }
 
+function incubationHtml(spark) {
+  const inc = spark.incubation;
+  if (!inc) return "";
+  const days = Math.ceil((inc.due - Date.now()) / (24 * 3600 * 1000));
+  const status = inc.done ? t("incubationDone") : days > 0 ? t("incubationDueDays", { n: days }) : t("incubationOverdue");
+  return `<div class="incubation">
+    <div class="spark-field"><b>🌱 ${escapeHtml(t("incubating"))} · ${escapeHtml(t("incubationAction"))}</b>${escapeHtml(inc.action)}</div>
+    <div class="incubation-row"><span class="muted small">${escapeHtml(status)}</span>
+    ${inc.done ? "" : `<button type="button" class="btn btn-small" data-incubation-done="${spark.id}">${escapeHtml(t("incubationDoneBtn"))}</button>`}</div>
+  </div>`;
+}
+
+async function incubateSpark(id, btn) {
+  const spark = state.sparks.find(s => s.id === id);
+  if (!spark || spark.incubation) return;
+  let action = sparkField(spark, "question") || sparkField(spark, "thread");
+  if (aiConfigured()) {
+    if (btn) { btn.disabled = true; btn.textContent = t("aiWorking"); }
+    try {
+      const prompt = state.lang === "zh"
+        ? `为这朵想法火花设计一个 7 天内能完成的最小验证动作：具体、低成本、能证伪。\n火花新问题：「${sparkField(spark, "question")}」\n共同线：「${sparkField(spark, "thread")}」\n只输出 JSON：{"action":"最小验证动作"}`
+        : `Design the smallest validation step for this idea spark, doable within 7 days: concrete, cheap, falsifiable.\nNew question: "${sparkField(spark, "question")}"\nCommon thread: "${sparkField(spark, "thread")}"\nOutput ONLY JSON: {"action":"smallest validation step"}`;
+      const parsed = await callAi(prompt);
+      if (parsed && parsed.action) action = String(parsed.action);
+    } catch (e) { /* fall back to the spark question */ }
+  }
+  spark.incubation = { action, due: Date.now() + 7 * 24 * 3600 * 1000, done: false };
+  saveState(); renderAll();
+}
+
 function bindSparkActions(root) {
   root.querySelectorAll("[data-light]").forEach(b => b.addEventListener("click", () => setSparkFeedback(b.dataset.light, "lit")));
   root.querySelectorAll("[data-out]").forEach(b => b.addEventListener("click", () => setSparkFeedback(b.dataset.out, "out")));
   root.querySelectorAll("[data-save-idea]").forEach(b => b.addEventListener("click", () => saveSparkAsIdea(b.dataset.saveIdea)));
+  root.querySelectorAll("[data-incubate]").forEach(b => b.addEventListener("click", () => incubateSpark(b.dataset.incubate, b)));
+  root.querySelectorAll("[data-incubation-done]").forEach(b => b.addEventListener("click", () => {
+    const s = state.sparks.find(x => x.id === b.dataset.incubationDone);
+    if (s && s.incubation) { s.incubation.done = true; saveState(); renderAll(); }
+  }));
+  root.querySelectorAll("[data-deep-dive]").forEach(b => b.addEventListener("click", () => openDeepDive(b.dataset.deepDive)));
   root.querySelectorAll("[data-share-card]").forEach(b => b.addEventListener("click", () => shareSparkCard(b.dataset.shareCard)));
   root.querySelectorAll("[data-delete-spark]").forEach(b => b.addEventListener("click", () => deleteSpark(b.dataset.deleteSpark)));
 }
 
 function renderSparks() {
   const history = $("sparkList");
-  history.innerHTML = state.sparks.length
-    ? state.sparks.map(s => sparkCardHtml(s, false)).join("")
-    : `<p class="empty">${escapeHtml(t("emptySparks"))}</p>`;
+  const q = ($("sparkSearch").value || "").trim().toLowerCase();
+  const f = $("sparkFilter").value;
+  const list = state.sparks.filter(s => {
+    if (f === "lit" && s.feedback !== "lit") return false;
+    if (f === "out" && s.feedback !== "out") return false;
+    if (f === "saved" && !s.savedIdeaId) return false;
+    if (!q) return true;
+    const parents = (s.parentIds || []).map(id => state.ideas.find(i => i.id === id)).filter(Boolean);
+    const hay = [sparkField(s,"type"), sparkField(s,"thread"), sparkField(s,"question"), sparkField(s,"reasoning"),
+      ...parents.map(i => ideaText(i) + " " + ideaTags(i).join(" "))].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+  history.innerHTML = list.length
+    ? list.map(s => sparkCardHtml(s, false)).join("")
+    : `<p class="empty">${escapeHtml(t(state.sparks.length ? "noSparkMatch" : "emptySparks"))}</p>`;
   bindSparkActions(history);
 }
 
@@ -915,6 +1072,7 @@ function saveSparkAsIdea(id) {
   state.ideas.unshift(idea);
   spark.savedIdeaId = idea.id;
   saveState(); renderAll(); toast(t("sparkSavedIdea"));
+  return idea;
 }
 
 let lastSparkId = null;
@@ -925,6 +1083,221 @@ function renderCollideResult() {
   if (spark) bindSparkActions(box);
 }
 
+
+
+/* ---------- v0.4: taste learning, weekly report, deep dive ---------- */
+function sparkDigest(s) {
+const parents = (s.parentIds || []).map(id => state.ideas.find(i => i.id === id)).filter(Boolean)
+.map(i => shortText(ideaText(i).replace(/\s+/g, " "), 60)).join(" × ");
+return `- [${sparkField(s, "type")}] ${sparkField(s, "question")} | ${shortText(sparkField(s, "thread"), 120)}${parents? " (" + parents + ")": ""}`;
+}
+function renderTaste() {
+const box = $("tasteCard");
+if (!box) return;
+const lit = state.sparks.filter(s => s.feedback === "lit");
+const out = state.sparks.filter(s => s.feedback === "out");
+const hasFeedback = lit.length + out.length > 0;
+let body = "";
+if (state.taste && state.taste.summary) {
+body = `<p class="taste-summary">${escapeHtml(state.taste.summary)}</p>
+<p class="muted small">${escapeHtml(t("tasteCounts", { lit: lit.length, out: out.length}))} · ${escapeHtml(t("tasteUpdated", { date: formatDate(state.taste.at)}))}</p>`;
+} else if (!hasFeedback) {
+body = `<p class="muted">${escapeHtml(t("tasteEmpty"))}</p>`;
+} else if (!aiConfigured()) {
+body = `<p class="muted">${escapeHtml(t("tasteNeedKey"))}</p>
+<p class="muted small">${escapeHtml(t("tasteCounts", { lit: lit.length, out: out.length}))}</p>`;
+} else {
+body = `<p class="muted small">${escapeHtml(t("tasteCounts", { lit: lit.length, out: out.length}))}</p>`;
+}
+const genLabel = state.taste && state.taste.summary? t("tasteRegenerate"): t("tasteGenerate");
+box.innerHTML = `<section class="card">
+<h2>✦ ${escapeHtml(t("tasteTitle"))}</h2>
+${body}
+<div class="button-row">
+${hasFeedback &&!aiConfigured()
+? `<button type="button" id="tasteSetupBtn" class="btn btn-primary btn-small">${escapeHtml(t("setupAi"))}</button>`
+: `<button type="button" id="tasteGenBtn" class="btn btn-primary btn-small" ${hasFeedback? "": "disabled"}>${escapeHtml(genLabel)}</button>`}
+${state.taste && state.taste.summary? `<button type="button" id="tasteResetBtn" class="btn btn-small">${escapeHtml(t("tasteReset"))}</button>`: ""}
+</div>
+</section>`;
+const setup = $("tasteSetupBtn");
+if (setup) setup.addEventListener("click", () => $("openSettings").click());
+const gen = $("tasteGenBtn");
+if (gen) gen.addEventListener("click", () => generateTaste(gen));
+const reset = $("tasteResetBtn");
+if (reset) reset.addEventListener("click", () => {
+state.taste = null; saveState(); renderTaste(); toast(t("tasteResetDone"));
+});
+}
+async function generateTaste(btn) {
+const lit = state.sparks.filter(s => s.feedback === "lit").slice(0, 20);
+const out = state.sparks.filter(s => s.feedback === "out").slice(0, 20);
+if (!lit.length &&!out.length) return;
+if (!aiConfigured()) { toast(t("needKeyForAi")); $("openSettings").click(); return;}
+if (btn) { btn.disabled = true; btn.textContent = t("aiWorking");}
+try {
+const prompt = state.lang === "zh"
+? `根据用户点亮（喜欢）和熄灭（不喜欢）的火花，总结他的口味偏好：喜欢什么类型的碰撞、主题和问题风格，不喜欢什么。写成一段 2–4 句、可直接指导下一次碰撞的摘要，不要空话。\n\n点亮的火花：\n${lit.map(sparkDigest).join("\n") || "（无）"}\n\n熄灭的火花：\n${out.map(sparkDigest).join("\n") || "（无）"}\n\n只输出 JSON：{"summary":"口味摘要"}`
+: `From the sparks this user lit (liked) and let go out (disliked), summarize their taste: what kinds of collisions, themes, and question styles they like and dislike. Write 2–4 sentences that can directly guide the next collision. No filler.\n\nLit sparks:\n${lit.map(sparkDigest).join("\n") || "(none)"}\n\nOut sparks:\n${out.map(sparkDigest).join("\n") || "(none)"}\n\nOutput ONLY JSON: {"summary":"taste summary"}`;
+const parsed = await callAi(prompt);
+if (!parsed ||!parsed.summary) throw new Error(t("aiBadJson"));
+state.taste = { summary: String(parsed.summary), at: Date.now()};
+saveState(); renderTaste();
+} catch (e) {
+toast(e.message); renderTaste();
+}
+}
+
+function weekKeyOf(ts) {
+const d = new Date(ts || Date.now());
+const day = (d.getDay() + 6) % 7; // Monday = 0
+d.setHours(0, 0, 0, 0);
+d.setDate(d.getDate() - day);
+return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+function recentWeekItems() {
+const since = Date.now() - 7 * 24 * 3600 * 1000;
+return {
+ideas: state.ideas.filter(i => (i.updatedAt || i.createdAt || 0) >= since),
+sparks: state.sparks.filter(s => (s.createdAt || 0) >= since)
+};
+}
+function renderWeekly() {
+const box = $("weeklyCard");
+if (!box) return;
+const wk = weekKeyOf();
+const cached = state.weekly && state.weekly.weekKey === wk && state.weekly.text
+? state.weekly: null;
+const recent = recentWeekItems();
+const hasRecent = recent.ideas.length + recent.sparks.length > 0;
+let body = "";
+if (cached) {
+body = `<p class="muted small">${escapeHtml(t("weeklyCached", { date: formatDate(cached.at || Date.now())}))}</p>
+<div class="weekly-text">${escapeHtml(cached.text)}</div>`;
+} else if (!aiConfigured()) {
+body = `<p class="muted">${escapeHtml(t("weeklyLocked"))}</p>`;
+} else if (!hasRecent) {
+body = `<p class="muted">${escapeHtml(t("weeklyEmpty"))}</p>`;
+}
+box.innerHTML = `<section class="card">
+<h2>🗓 ${escapeHtml(t("weeklyTitle"))}</h2>
+${body}
+<div class="button-row">
+${!aiConfigured()
+? `<button type="button" id="weeklySetupBtn" class="btn btn-primary btn-small">${escapeHtml(t("setupAi"))}</button>`
+: `<button type="button" id="weeklyGenBtn" class="btn btn-primary btn-small" ${hasRecent? "": "disabled"}>${escapeHtml(cached? t("weeklyRegenerate"): t("weeklyGenerate"))}</button>`}
+</div>
+</section>`;
+const setup = $("weeklySetupBtn");
+if (setup) setup.addEventListener("click", () => $("openSettings").click());
+const gen = $("weeklyGenBtn");
+if (gen) gen.addEventListener("click", () => generateWeekly(gen));
+}
+async function generateWeekly(btn) {
+if (!aiConfigured()) { toast(t("needKeyForAi")); $("openSettings").click(); return;}
+const recent = recentWeekItems();
+if (!recent.ideas.length &&!recent.sparks.length) { toast(t("weeklyEmpty")); return;}
+if (btn) { btn.disabled = true; btn.textContent = t("aiWorking");}
+try {
+const ideaLines = recent.ideas.slice(0, 30)
+.map(i => `- [${t("cat_" + i.category)}/${t("status_" + i.status)}] ${shortText(ideaText(i).replace(/\s+/g, " "), 100)}`).join("\n");
+const sparkLines = recent.sparks.slice(0, 20).map(sparkDigest).join("\n");
+const prompt = state.lang === "zh"
+? `根据用户最近 7 天的灵光和火花，写一份简短的每周火花报告，分三段，每段带小标题：\n这周的想法集中在什么方向\n哪些想法往前走了、撞出了什么\n1–3 条具体建议\n\n最近 7 天的灵光：\n${ideaLines || "（无）"}\n\n最近 7 天的火花：\n${sparkLines || "（无）"}\n\n直接输出报告正文，不要 JSON。`
+: `Write a short weekly spark report from the user's last 7 days of ideas and sparks, in three headed sections:\n[This week's themes] where their thinking concentrated\n[Progress] what moved forward and what collided\n[Next week] 1–3 concrete suggestions\n\nIdeas from the last 7 days:\n${ideaLines || "(none)"}\n\nSparks from the last 7 days:\n${sparkLines || "(none)"}\n\nOutput the report text only, no JSON.`;
+const text = await callAiText([{ role: "user", content: prompt}]);
+state.weekly = { weekKey: weekKeyOf(), text, at: Date.now()};
+saveState(); renderWeekly();
+} catch (e) {
+toast(e.message); renderWeekly();
+}
+}
+
+function deepDiveContext(spark) {
+const parents = (spark.parentIds || []).map(id => state.ideas.find(i => i.id === id)).filter(Boolean);
+const lines = parents.map(i => "- " + ideaText(i)).join("\n");
+return state.lang === "zh"
+? `你正在陪用户深挖一朵想法火花。火花新问题：「${sparkField(spark, "question")}」\n共同线/矛盾：「${sparkField(spark, "thread")}」\n推理链：「${sparkField(spark, "reasoning")}」\n母灵光：\n${lines}\n\n陪他把这朵火花聊透：追问、指出盲点、给反例、落到下一步。回答简洁有锋芒，不要空话套话。`
+: `You are helping the user deep-dive one idea spark. New question: "${sparkField(spark, "question")}"\nCommon thread/tension: "${sparkField(spark, "thread")}"\nReasoning: "${sparkField(spark, "reasoning")}"\nParent ideas:\n${lines}\n\nHelp them think it through: probe, surface blind spots, offer counterexamples, land on next steps. Be concise and sharp, no filler.`;
+}
+function renderDeepDiveMessages() {
+const box = $("deepDiveMessages");
+box.innerHTML = deepDiveMessages.map(m =>
+`<div class="chat-msg ${m.role === "user"? "chat-user": "chat-ai"}">
+<span class="chat-who">${escapeHtml(m.role === "user"? t("deepDiveYou"): t("deepDiveAi"))}</span>
+<p>${escapeHtml(m.content)}</p>
+</div>`).join("");
+box.scrollTop = box.scrollHeight;
+const hasConclusion = deepDiveMessages.some(m => m.role === "assistant");
+$("deepDiveSaveNote").disabled =!hasConclusion;
+$("deepDiveSaveIdea").disabled =!hasConclusion;
+}
+function openDeepDive(id) {
+const spark = state.sparks.find(s => s.id === id);
+if (!spark) return;
+if (!aiConfigured()) { toast(t("needKeyForAi")); $("openSettings").click(); return;}
+deepDiveSparkId = id;
+deepDiveMessages = [];
+$("deepDiveContext").innerHTML =
+`<p class="spark-question">${escapeHtml(sparkField(spark, "question"))}</p>
+<div class="spark-field"><b>${escapeHtml(t("commonThread"))}</b>${escapeHtml(sparkField(spark, "thread"))}</div>`;
+$("deepDiveInput").value = "";
+$("deepDiveSend").disabled = true;
+renderDeepDiveMessages();
+$("deepDiveOverlay").hidden = false;
+$("deepDiveInput").focus();
+}
+async function sendDeepDive() {
+const spark = state.sparks.find(s => s.id === deepDiveSparkId);
+const input = $("deepDiveInput");
+const text = input.value.trim();
+if (!spark ||!text || deepDiveBusy) return;
+deepDiveMessages.push({ role: "user", content: text});
+input.value = "";
+deepDiveBusy = true;
+$("deepDiveSend").disabled = true;
+$("deepDiveSend").textContent = t("aiWorking");
+renderDeepDiveMessages();
+try {
+const reply = await callAiText([
+{ role: "system", content: deepDiveContext(spark)},
+...deepDiveMessages
+]);
+deepDiveMessages.push({ role: "assistant", content: reply});
+} catch (e) {
+toast(e.message);
+} finally {
+deepDiveBusy = false;
+$("deepDiveSend").textContent = t("deepDiveSend");
+$("deepDiveSend").disabled =!$("deepDiveInput").value.trim();
+renderDeepDiveMessages();
+}
+}
+function saveDeepDiveConclusion(kind) {
+const spark = state.sparks.find(s => s.id === deepDiveSparkId);
+const last = [...deepDiveMessages].reverse().find(m => m.role === "assistant");
+if (!spark ||!last) { toast(t("deepDiveNeedChat")); return;}
+if (kind === "note") {
+let idea = spark.savedIdeaId? state.ideas.find(i => i.id === spark.savedIdeaId): null;
+if (!idea) idea = saveSparkAsIdea(spark.id);
+if (!idea) return;
+idea.notes = idea.notes || [];
+idea.notes.push({ text: last.content, at: Date.now()});
+idea.updatedAt = Date.now();
+saveState(); renderAll(); toast(t("deepDiveSavedNote"));
+} else {
+const idea = {
+id: uid(), text: last.content, category: "uncategorized", categoryManual: false,
+tags: [], status: "fresh", isSeed: false, parents: [...(spark.parentIds || [])],
+notes: [{ text: t("deepDiveTitle") + "：" + sparkField(spark, "question"), at: Date.now()}],
+judgement: null, createdAt: Date.now(), updatedAt: Date.now()
+};
+state.ideas.unshift(idea);
+if (!spark.savedIdeaId) spark.savedIdeaId = idea.id;
+saveState(); renderAll(); toast(t("sparkSavedIdea"));
+}
+$("deepDiveOverlay").hidden = true;
+}
 
 /* ---------- Daily question, relation card, AI background line ---------- */
 function todayKey() {
@@ -1001,6 +1374,7 @@ function autoJudge(idea) {
   callAi(judgePrompt(idea)).then(parsed => {
     const judgement = judgementFromParsed(parsed);
     if (!judgement) return;
+    pushJudgementHistory(idea);
     idea.judgement = judgement;
     if (!idea.categoryManual && judgement.category) idea.category = judgement.category;
     if (judgement.tags && judgement.tags.length && !idea.tags.length) idea.tags = judgement.tags;
@@ -1078,11 +1452,37 @@ async function ensureBgLine() {
   bgLoading = false;
 }
 
+function renderHomeReminders() {
+  const box = $("homeReminders");
+  if (!box) return;
+  const due = state.sparks.filter(s => s.incubation && !s.incubation.done && s.incubation.due <= Date.now());
+  const sleeping = sleepingIdeas();
+  let html = "";
+  if (due.length) html += `<section class="card relation"><h2>🌱 ${escapeHtml(t("incubationReminderTitle"))}</h2>
+    <p>${escapeHtml(t("incubationReminderText", { n: due.length }))}</p>
+    <div class="button-row"><button type="button" id="goSparksBtn" class="btn btn-primary btn-small">${escapeHtml(t("titleSparks"))}</button></div></section>`;
+  if (sleeping.length) html += `<section class="card relation"><h2>💤 ${escapeHtml(t("sleepingTitle"))}</h2>
+    <p>${escapeHtml(t("sleepingText", { n: sleeping.length }))}</p>
+    ${sleeping.length >= 2 ? `<div class="button-row"><button type="button" id="sleepingCollideBtn" class="btn btn-primary btn-small">${escapeHtml(t("sleepingCollide"))}</button></div>` : ""}</section>`;
+  box.innerHTML = html;
+  const go = $("goSparksBtn");
+  if (go) go.addEventListener("click", () => switchTab("sparks"));
+  const sc = $("sleepingCollideBtn");
+  if (sc) sc.addEventListener("click", () => {
+    const shuffled = [...sleeping].sort(() => Math.random() - 0.5);
+    switchTab("sparks");
+    doCollide(shuffled.slice(0, 2));
+  });
+}
+
 function renderAll() {
   applyStaticI18n();
   renderRelation();
+  renderHomeReminders();
   renderDaily();
   renderIdeas();
+  renderTaste();
+  renderWeekly();
   renderSparks();
   renderCollideResult();
   switchTab(state.tab, false);
@@ -1106,9 +1506,13 @@ function langName() { return state.lang === "zh" ? "简体中文" : "English"; }
 function collidePrompt(ideas) {
   const list = ideas.map((idea, i) =>
     `${i + 1}. [${t("cat_" + idea.category)}] ${ideaText(idea)}`).join("\n");
+  const tasteZh = state.taste && state.taste.summary
+    ? `\n用户口味偏好（从他点亮/熄灭的火花总结，碰撞时参考但不要硬凑）：${state.taste.summary}\n` : "";
+  const tasteEn = state.taste && state.taste.summary
+    ? `\nUser taste profile (summarized from sparks they lit or let go out; take it into account, do not force it): ${state.taste.summary}\n` : "";
   return state.lang === "zh"
-    ? `你是「灵光」的火花碰撞助手。下面是几条想法，请让它们真正碰撞，而不是简单总结或找相似点：\n\n${list}\n\n要求：\n- 找出它们之间的共同线或真实矛盾，写清每条想法贡献了什么（推理链）。\n- 产出一个新问题或新想法方向。\n- 给新颖、可行、兴奋三项评级（low/med/high），克制打分，中等就写中等。\n- 如果这组想法确实撞不出火花，诚实地把 noSpark 设为 true 并在 thread 里说明原因，不要硬凑。\n- 只输出一个 JSON 对象，不要输出任何其他文字，格式：\n{"noSpark":false,"type":"碰撞类型","thread":"共同线或矛盾","reasoning":"推理链","question":"新问题","ratings":{"novelty":"low|med|high","feasibility":"low|med|high","excitement":"low|med|high"}}`
-    : `You are the spark-collision assistant of Lingguang. Collide these ideas for real — do not merely summarize or list similarities:\n\n${list}\n\nRequirements:\n- Find the common thread or a real tension, and show what each idea contributes (reasoning chain).\n- Produce one new question or direction.\n- Rate novelty, feasibility, and excitement (low/med/high). Be restrained: middling means middling.\n- If this combination honestly produces no spark, set noSpark to true and explain why in thread. Do not force a connection.\n- Output ONLY one JSON object, no other text, in this shape:\n{"noSpark":false,"type":"collision type","thread":"common thread or tension","reasoning":"reasoning chain","question":"new question","ratings":{"novelty":"low|med|high","feasibility":"low|med|high","excitement":"low|med|high"}}`;
+    ? `你是「灵光」的火花碰撞助手。下面是几条想法，请让它们真正碰撞，而不是简单总结或找相似点：\n\n${list}\n${tasteZh}\n要求：\n- 找出它们之间的共同线或真实矛盾，写清每条想法贡献了什么（推理链）。\n- 产出一个新问题或新想法方向。\n- 给新颖、可行、兴奋三项评级（low/med/high），克制打分，中等就写中等。\n- 如果这组想法确实撞不出火花，诚实地把 noSpark 设为 true 并在 thread 里说明原因，不要硬凑。\n- 只输出一个 JSON 对象，不要输出任何其他文字，格式：\n{"noSpark":false,"type":"碰撞类型","thread":"共同线或矛盾","reasoning":"推理链","question":"新问题","ratings":{"novelty":"low|med|high","feasibility":"low|med|high","excitement":"low|med|high"}}`
+    : `You are the spark-collision assistant of Lingguang. Collide these ideas for real — do not merely summarize or list similarities:\n\n${list}\n${tasteEn}\nRequirements:\n- Find the common thread or a real tension, and show what each idea contributes (reasoning chain).\n- Produce one new question or direction.\n- Rate novelty, feasibility, and excitement (low/med/high). Be restrained: middling means middling.\n- If this combination honestly produces no spark, set noSpark to true and explain why in thread. Do not force a connection.\n- Output ONLY one JSON object, no other text, in this shape:\n{"noSpark":false,"type":"collision type","thread":"common thread or tension","reasoning":"reasoning chain","question":"new question","ratings":{"novelty":"low|med|high","feasibility":"low|med|high","excitement":"low|med|high"}}`;
 }
 function judgePrompt(idea) {
   const cats = CATEGORIES.join(", ");
@@ -1159,7 +1563,7 @@ function extractJson(text) {
   if (start < 0 || end <= start) return null;
   try { return JSON.parse(text.slice(start, end + 1)); } catch (e) { return null; }
 }
-async function callAi(prompt) {
+async function callAiRaw(messages) {
   const base = state.settings.base.replace(/\/+$/, "");
   let res;
   try {
@@ -1171,10 +1575,7 @@ async function callAi(prompt) {
       },
       body: JSON.stringify({
         model: state.settings.model,
-        messages: [
-          { role: "system", content: "Respond in " + langName() + ". Output only the requested JSON." },
-          { role: "user", content: prompt }
-        ],
+        messages,
         temperature: 0.8
       })
     });
@@ -1188,11 +1589,28 @@ async function callAi(prompt) {
     throw new Error(t("aiErrorGeneric", { msg: detail }));
   }
   const data = await res.json();
-  const content = data && data.choices && data.choices[0] && data.choices[0].message
-    ? data.choices[0].message.content : "";
+  return data && data.choices && data.choices[0] && data.choices[0].message
+    ? String(data.choices[0].message.content || "") : "";
+}
+async function callAi(prompt) {
+  const content = await callAiRaw([
+    { role: "system", content: "Respond in " + langName() + ". Output only the requested JSON." },
+    { role: "user", content: prompt }
+  ]);
   const parsed = extractJson(content);
   if (!parsed) throw new Error(t("aiBadJson"));
   return parsed;
+}
+async function callAiText(messages) {
+  const msgs = [...messages];
+  if (msgs.length && msgs[0].role === "system") {
+    msgs[0] = { role: "system", content: "Respond in " + langName() + ". " + msgs[0].content };
+  } else {
+    msgs.unshift({ role: "system", content: "Respond in " + langName() + "." });
+  }
+  const content = await callAiRaw(msgs);
+  if (!content.trim()) throw new Error(t("aiBadJson"));
+  return content.trim();
 }
 
 function pickedIdeas() {
@@ -1229,6 +1647,7 @@ function openDetail(id) {
   detailIdeaId = id;
   $("detailTitle").textContent = t("detailTitle");
   const parents = (idea.parents || []).map(pid => state.ideas.find(i => i.id === pid)).filter(Boolean);
+  const children = state.ideas.filter(i => (i.parents || []).includes(idea.id));
   const j = idea.judgement;
   $("detailBody").innerHTML = `
     <label class="field-label" for="detailText">${escapeHtml(t("ideaText"))}</label>
@@ -1241,15 +1660,27 @@ function openDetail(id) {
     </div>
     <label class="field-label" for="detailTags">${escapeHtml(t("tags"))}</label>
     <input id="detailTags" type="text" value="${escapeHtml(ideaTags(idea).join(", "))}">
-    ${parents.length ? `<h3>${escapeHtml(t("lineage"))}</h3>
-      <p class="muted small">${escapeHtml(t("lineageParents"))}</p>
-      ${parents.map(p => `<p class="note-item">${escapeHtml(shortText(ideaText(p), 90))}</p>`).join("")}` : ""}
+    ${(parents.length || children.length) ? `<h3>${escapeHtml(t("lineage"))}</h3>
+      <div class="lineage-tree">
+      ${parents.length ? `<p class="muted small">${escapeHtml(t("lineageParents"))}</p>
+        ${parents.map(p => `<button type="button" class="lineage-node" data-lineage="${p.id}">↖ ${escapeHtml(shortText(ideaText(p), 60))}</button>`).join("")}` : ""}
+      <p class="lineage-self">✦ ${escapeHtml(t("lineageSelf"))}：${escapeHtml(shortText(ideaText(idea), 60))}</p>
+      ${children.length ? `<p class="muted small">${escapeHtml(t("lineageChildren"))}</p>
+        ${children.map(c => `<button type="button" class="lineage-node child" data-lineage="${c.id}">↘ ${escapeHtml(shortText(ideaText(c), 60))}</button>`).join("")}` : ""}
+      </div>` : ""}
     ${j ? `<div class="judgement"><h3 style="margin-top:0">${escapeHtml(t("judgement"))}</h3>
       ${j.value ? `<p><b>${escapeHtml(t("judgeValue"))}：</b>${escapeHtml(j.value)}</p>` : ""}
       ${j.reasons ? `<p><b>${escapeHtml(t("judgeReasons"))}：</b>${escapeHtml(j.reasons)}</p>` : ""}
       ${j.risks ? `<p><b>${escapeHtml(t("judgeRisks"))}：</b>${escapeHtml(j.risks)}</p>` : ""}
       ${j.next ? `<p><b>${escapeHtml(t("judgeNext"))}：</b>${escapeHtml(j.next)}</p>` : ""}
     </div>` : ""}
+    ${(idea.judgementHistory && idea.judgementHistory.length) ? `<details class="judgement-history">
+      <summary>${escapeHtml(t("judgementHistory", { n: idea.judgementHistory.length }))}</summary>
+      ${[...idea.judgementHistory].reverse().map(h => `<div class="note-item">
+        ${h.value ? `<p><b>${escapeHtml(t("judgeValue"))}：</b>${escapeHtml(h.value)}</p>` : ""}
+        ${h.next ? `<p><b>${escapeHtml(t("judgeNext"))}：</b>${escapeHtml(h.next)}</p>` : ""}
+        <div class="date">${escapeHtml(formatDate(h.at))}</div></div>`).join("")}
+    </details>` : ""}
     <div class="button-row wrap">
       <button type="button" id="detailAiJudge" class="btn btn-small">${escapeHtml(t("aiJudge"))}</button>
     </div>
@@ -1269,6 +1700,8 @@ function openDetail(id) {
   $("detailCategory").value = idea.category;
   $("detailStatus").value = idea.status;
   $("detailOverlay").hidden = false;
+  $("detailBody").querySelectorAll("[data-lineage]").forEach(b =>
+    b.addEventListener("click", () => openDetail(b.dataset.lineage)));
 
   bindEmpty($("detailText"), $("detailSave"));
   bindEmpty($("detailNoteInput"), $("detailAddNote"));
@@ -1314,7 +1747,15 @@ function openDetail(id) {
   });
 }
 
+function pushJudgementHistory(idea) {
+  if (idea.judgement) {
+    idea.judgementHistory = idea.judgementHistory || [];
+    idea.judgementHistory.push({ ...idea.judgement, at: Date.now() });
+  }
+}
+
 function applyJudgement(idea, judgement) {
+  pushJudgementHistory(idea);
   idea.judgement = judgement;
   if (!idea.categoryManual && judgement.category) idea.category = judgement.category;
   if (judgement.tags && judgement.tags.length && !(idea.tags && idea.tags.length)) {
@@ -1328,7 +1769,8 @@ function applyJudgement(idea, judgement) {
 function exportData() {
   const payload = {
     app: "lingguang", version: 1, exportedAt: new Date().toISOString(),
-    lang: state.lang, ideas: state.ideas, sparks: state.sparks
+    lang: state.lang, ideas: state.ideas, sparks: state.sparks,
+    taste: state.taste || null, weekly: state.weekly || null
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -1348,6 +1790,8 @@ function importData(file) {
       if (!confirm(t("confirmImport"))) return;
       state.ideas = parsed.ideas;
       state.sparks = parsed.sparks;
+      state.taste = parsed.taste || null;
+      state.weekly = parsed.weekly || null;
       collidePicked.clear(); selectedIdeaIds.clear(); resurfaceId = null; lastSparkId = null;
       saveState(); renderAll(); toast(t("importedOk"));
     } catch (e) {
@@ -1432,6 +1876,7 @@ function init() {
       callAi(judgePrompt(idea)).then(parsed => {
         const judgement = judgementFromParsed(parsed);
         if (!judgement) throw new Error(t("aiBadJson"));
+        pushJudgementHistory(idea);
         idea.judgement = judgement;
         if (!idea.categoryManual && judgement.category) idea.category = judgement.category;
         if (judgement.tags && judgement.tags.length && !idea.tags.length) idea.tags = judgement.tags;
@@ -1496,6 +1941,8 @@ function init() {
     switchTab("sparks"); renderAll();
     doCollide(picked);
   });
+  $("sparkSearch").addEventListener("input", renderSparks);
+  $("sparkFilter").addEventListener("change", renderSparks);
   $("pickBtn").addEventListener("click", () => { selectMode = true; selectedIdeaIds.clear(); switchTab("ideas"); renderAll(); document.querySelector(".filters").scrollIntoView({behavior:"instant",block:"start"}); window.scrollBy(0,-120); });
   $("surpriseBtn").addEventListener("click", () => {
     if (state.ideas.length < 2) { toast(t("needTwoIdeas")); return; }
@@ -1507,6 +1954,17 @@ function init() {
     doCollide(picked);
   });
 
+  bindEmpty($("deepDiveInput"), $("deepDiveSend"));
+  $("deepDiveSend").addEventListener("click", sendDeepDive);
+  $("deepDiveInput").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendDeepDive(); }
+  });
+  $("deepDiveSaveNote").addEventListener("click", () => saveDeepDiveConclusion("note"));
+  $("deepDiveSaveIdea").addEventListener("click", () => saveDeepDiveConclusion("idea"));
+  $("closeDeepDive").addEventListener("click", () => { $("deepDiveOverlay").hidden = true; });
+  $("deepDiveOverlay").addEventListener("click", e => {
+    if (e.target === $("deepDiveOverlay")) $("deepDiveOverlay").hidden = true;
+  });
   $("closeDetail").addEventListener("click", () => { $("detailOverlay").hidden = true; detailIdeaId = null; });
   $("detailOverlay").addEventListener("click", e => {
     if (e.target === $("detailOverlay")) { $("detailOverlay").hidden = true; detailIdeaId = null; }
@@ -1559,12 +2017,14 @@ function init() {
     if (!confirm(t("confirmReset"))) return;
     const seed = seedData();
     state.ideas = seed.ideas; state.sparks = seed.sparks;
+    state.taste = null; state.weekly = null;
     collidePicked.clear(); selectedIdeaIds.clear(); resurfaceId = null; lastSparkId = null;
     saveState(); renderAll(); toast(t("resetOk"));
   });
   $("clearAllBtn").addEventListener("click", () => {
     if (!confirm(t("confirmClear"))) return;
     state.ideas = []; state.sparks = [];
+    state.taste = null; state.weekly = null;
     collidePicked.clear(); selectedIdeaIds.clear(); resurfaceId = null; lastSparkId = null;
     saveState(); renderAll(); toast(t("clearedOk"));
   });
