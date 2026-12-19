@@ -133,6 +133,10 @@ const I18N = {
     help2: "2. 每天回来重温一条旧想法，或随机抽一条，让它和今天的你相遇。",
     help3: "3. 在「火花」页选 2–5 条想法碰撞，看新颖 / 可行 / 兴奋评级，把有感觉的火花存为新灵光。",
     help4: "4. 可选：在设置里填你自己的 AI API Key，获得 AI 分类、评判和碰撞；不填也能用复制提示词的方式。",
+    contactAuthor: "有问题或想法？联系作者",
+    shareApp: "分享灵光给朋友",
+    shareText: "灵光 Lingguang — 记录想法，让它们碰撞出火花。免注册，数据只存自己浏览器里。",
+    linkCopied: "链接已复制，去分享吧",
     installTitle: "安装到手机 / 电脑",
     installIntro: "把灵光装到主屏幕，点图标就能打开，还能离线记录：",
     installAndroid: "安卓（Chrome）：点浏览器右上角菜单 ⋮，选「安装应用」或「添加到主屏幕」。",
@@ -308,6 +312,10 @@ const I18N = {
     help2: "2. Resurface one old idea a day, or draw a random one, and let it meet who you are today.",
     help3: "3. On the Sparks tab, collide 2–5 ideas, check novelty / feasibility / excitement, and save the sparks that glow as new ideas.",
     help4: "4. Optional: add your own AI API key in Settings for AI classification, judgement, and collisions — or use copy-prompt mode without a key.",
+    contactAuthor: "Questions or ideas? Contact the author",
+    shareApp: "Share Lingguang",
+    shareText: "Lingguang — capture ideas and let them collide into sparks. No sign-up; data stays in your browser.",
+    linkCopied: "Link copied — go share it",
     installTitle: "Install on phone / computer",
     installIntro: "Install Lingguang to your home screen to open it with one tap and capture ideas offline:",
     installAndroid: "Android (Chrome): tap the browser menu ⋮ and choose \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.",
@@ -653,7 +661,8 @@ function applyStaticI18n() {
   $("importWarning").textContent = t("importWarning");
   renderInstallGuide();
   $("helpTitle").textContent = t("helpTitle");
-  $("helpBody").innerHTML = [1, 2, 3, 4].map(i => `<p>${escapeHtml(t("help" + i))}</p>`).join("");
+  $("helpBody").innerHTML = [1, 2, 3, 4].map(i => `<p>${escapeHtml(t("help" + i))}</p>`).join("") + `<p>${escapeHtml(t("contactAuthor"))}：<a href="mailto:chaoxuan325@outlook.com">chaoxuan325@outlook.com</a></p>`;
+  $("shareAppBtn").textContent = t("shareApp");
   $("closeDetail").setAttribute("aria-label", t("close"));
   $("closeSettings").setAttribute("aria-label", t("close"));
 }
@@ -1360,6 +1369,20 @@ function init() {
     saveState(); renderAll(); toast(t("clearedOk"));
   });
 
+const shareBtn = $("shareAppBtn");
+  if (shareBtn) shareBtn.addEventListener("click", async () => {
+    const url = location.href.split("#")[0];
+    const data = { title: "灵光 Lingguang", text: t("shareText"), url };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      throw new Error("no-share");
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      try { await navigator.clipboard.writeText(data.text + " " + url); toast(t("linkCopied")); }
+      catch (_) { prompt(t("shareApp"), url); }
+    }
+  });
+
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("sw.js").catch(() => { /* PWA is optional */ });
   }
@@ -1369,5 +1392,6 @@ if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", init);
 }
 if (typeof module !== "undefined" && module.exports) {
+
   module.exports = { I18N, seedData, classifyLocally, extractJson, CATEGORIES, STATUSES };
 }

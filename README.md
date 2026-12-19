@@ -69,6 +69,8 @@ python3 -m http.server 8000
 
 这是个人项目，与 AI 协作开发，尽力维护但不保证回复时效。欢迎提 issue 和建议；撞不出火花的时候它会老实说撞不出，也希望反馈同样直接。
 
+有问题、想法或合作意向，可以联系作者：[chaoxuan325@outlook.com](mailto:chaoxuan325@outlook.com)。如果灵光对你有用，欢迎给仓库一个 Star，让更多人看见它。
+
 ### 许可证
 
 MIT，见 [LICENSE](LICENSE)。
@@ -130,6 +132,8 @@ Vanilla HTML / CSS / JavaScript, zero dependencies, zero CDNs. Data in `localSto
 ### About
 
 A personal project, built in collaboration with AI and maintained on a best-effort basis. Issues and suggestions are welcome; when no real spark is there, the app says so — direct feedback is appreciated in the same spirit.
+
+Questions, ideas, or collaboration: [chaoxuan325@outlook.com](mailto:chaoxuan325@outlook.com). If Lingguang is useful to you, a Star helps more people find it.
 
 ### License
 
