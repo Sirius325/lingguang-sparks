@@ -270,5 +270,6 @@ html, body { overflow-x: hidden; }
 .tab-dot { position:absolute; top:6px; left:calc(50% + 8px); width:9px; height:9px; border-radius:50%; background:#e5392e; border:2px solid var(--surface); }
 
 @media (min-width: 768px) {
-  .tab-bar { left: 50%; right: auto; transform: translateX(-50%); bottom: 18px; width: min(420px, calc(100% - 48px)); border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow); padding-bottom: 0; }
+  .app-header { padding-left: max(16px, calc((100% - 760px) / 2 + 16px)); padding-right: max(16px, calc((100% - 760px) / 2 + 16px)); }
+  .tab-bar { left: 50%; right: auto; transform: translateX(-50%); bottom: 18px; width: min(560px, calc(100% - 48px)); border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow); padding-bottom: 0; }
 }
