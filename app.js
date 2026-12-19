@@ -613,7 +613,7 @@ function applyStaticI18n() {
   $("setupAiBtn").hidden = aiConfigured();
   $("trySparkBtn").textContent = t("trySpark");
   $("writeFirstBtn").textContent = t("writeFirst");
-  $("firstRun").hidden = Boolean(state.firstRunDismissed);
+  $("firstRun").hidden = Boolean(state.firstRunDismissed) || aiConfigured();
   $("captureLabel").textContent = t("captureLabel");
   $("captureText").placeholder = (state.bgLine && state.bgLine.date === todayKey() && state.bgLine.lang === state.lang && state.bgLine.line) || generatePromptLine();
   $("captureCategoryLabel").textContent = t("category");
