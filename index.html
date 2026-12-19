@@ -71,6 +71,16 @@
       </div>
     </form>
 
+    <div id="relationCard"></div>
+
+    <section class="card daily" aria-labelledby="dailyTitle">
+      <div class="card-head">
+        <h2 id="dailyTitle"></h2>
+        <button type="button" id="dailyChange" class="btn btn-small" hidden></button>
+      </div>
+      <div id="dailyBody"></div>
+    </section>
+
     <section class="card resurface" aria-labelledby="resurfaceTitle">
       <div class="card-head">
         <h2 id="resurfaceTitle"></h2>
@@ -107,14 +117,8 @@
       <div class="button-row">
         <button type="button" id="collideBtn" class="btn btn-primary"></button>
         <button type="button" id="surpriseBtn" class="btn"></button>
-        <button type="button" id="copyCollidePrompt" class="btn"></button>
       </div>
       <p id="aiModeNote" class="muted small"></p>
-      <details class="paste-box">
-        <summary id="pasteSparkSummary"></summary>
-        <textarea id="pasteSparkText" rows="4"></textarea>
-        <button type="button" id="importSparkBtn" class="btn btn-small"></button>
-      </details>
       <div id="collideResult"></div>
     </section>
 

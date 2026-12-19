@@ -5,7 +5,7 @@ const I18N = {
   zh: {
     tagline: "AI 驱动 · 让想法相遇，碰撞出火花",
     settings: "设置",
-    firstRun: "灵光是 AI 驱动的想法工具：想法记完就沉底？它让旧想法每天和你重逢，还能选几条撞出新火花。完整体验需要你自己的 API Key（DeepSeek / Kimi / 通义千问 / OpenAI 等任选，点下面按钮只填 Key 即可），之后记录自动分类评判、碰撞用真 AI。没有 Key 也能先试本地碰撞。下面是示例想法（可删）。数据只存在这个浏览器里，不上传、无账号；请定期导出备份。",
+    firstRun: "灵光是 AI 驱动的想法工具：想法记完就沉底？它让旧想法每天和你重逢，还能选几条撞出新火花。完整体验需要你自己的 API Key（DeepSeek / Kimi / 通义千问 / OpenAI 等任选，点下面按钮只填 Key 即可），之后记录自动分类评判、碰撞用真 AI。没 Key 可以先看示例火花、记下自己的想法。下面是示例想法（可删）。数据只存在这个浏览器里，不上传、无账号；请定期导出备份。",
     setupAi: "🔑 填 API Key，用真 AI",
     trySpark: "试一次碰撞",
     writeFirst: "记我的第一条",
@@ -54,11 +54,8 @@ const I18N = {
     collideHint: "选 2–5 条灵光，看看它们能撞出什么新问题。",
     collide: "碰撞出火花",
     surprise: "随便撞一组",
-    copyPrompt: "复制 AI 提示词",
     aiModeOn: "已配置 AI：将调用你自己的模型生成火花。",
-    aiModeOff: "未配置 AI：将用本地启发式生成火花草稿；也可以复制提示词到任意 AI，再把结果粘贴回来。",
-    pasteSparkSummary: "把 AI 的结果粘贴回来",
-    pasteSparkPlaceholder: "把 AI 返回的 JSON 或文字粘贴到这里（需先在上方选中参与碰撞的灵光）…",
+    aiModeOff: "未配置 AI：碰撞需要你的 API Key（设置里只填 Key）。示例火花在下方历史里。",
     importSpark: "导入为火花",
     sparkHistory: "火花历史",
     emptySparks: "还没有火花。选两条灵光，撞一下试试。",
@@ -84,9 +81,8 @@ const I18N = {
     sparkDeleted: "火花已删除",
     sparkSavedIdea: "已存为新灵光，血缘已记录 ✦",
     noSparkTitle: "这次没有撞出火花",
-    localDraft: "本地草稿",
     aiGenerated: "AI 生成",
-    imported: "手动导入",
+    exampleSpark: "示例",
     detailTitle: "灵光详情",
     ideaText: "想法",
     status: "状态",
@@ -98,10 +94,6 @@ const I18N = {
     judgeRisks: "风险与盲点",
     judgeNext: "下一步最小行动",
     aiJudge: "AI 分类 + 评判",
-    copyJudgePrompt: "复制评判提示词",
-    pasteJudgeSummary: "把 AI 评判结果粘贴回来",
-    pasteJudgePlaceholder: "把 AI 返回的 JSON 或文字粘贴到这里…",
-    importJudge: "导入评判",
     notes: "感想时间线",
     addNotePlaceholder: "追加一条感想…",
     addNote: "追加",
@@ -109,14 +101,28 @@ const I18N = {
     changesSaved: "已保存",
     settingsTitle: "设置",
     aiSettings: "AI 设置（可选）",
-    aiSettingsHelp: "选一个模型服务、只填你的 API Key，记录时自动分类评判、碰撞时用真 AI——和随身助手一样。没有 Key 也能用：复制提示词到任意 AI 对话，再把结果粘贴回来。",
+    aiSettingsHelp: "选一个模型服务、只填你的 API Key，记录时自动分类评判、碰撞时用真 AI——和随身助手一样。没填 Key 时可以先看示例、记想法，AI 功能会引导你填 Key。",
+    dailyTitle: "每日一问",
+    dailyLocked: "填了 API Key 后，AI 每天根据你的想法问你一个问题。回答一键存为新灵光。",
+    dailySetup: "🔑 填 API Key，开启每日一问",
+    dailyLoading: "AI 正在为你出题…",
+    dailyAnswerPlaceholder: "写下你的回答…",
+    dailySave: "存为灵光",
+    dailyChange: "换一问",
+    dailyAnswered: "今天已回答 ✓ 明天再来",
+    relationTitle: "发现强关联",
+    relationText: "新想法和「{old}」强关联：{reason}",
+    relationCollide: "让它们碰撞",
+    duplicateText: "这条和「{old}」很像，可能是重复记录。",
+    dismiss: "忽略",
+    needKeyForAi: "灵光是纯 AI 工具：碰撞、评判、每日一问都需要你的 API Key。先填 Key 吧。",
     aiProvider: "模型服务",
     getKey: "还没有 Key？去这里申请（通常几分钟，充少量额度即可）",
     aiAdvanced: "高级：接口地址与模型名（已按所选服务自动填好）",
     testAi: "测试连接",
     aiTesting: "正在测试连接…",
     aiTestOk: "连接成功，AI 已就绪：记录自动分类评判，碰撞用真 AI。",
-    aiTestFail: "连接失败：{msg}。有些服务不允许浏览器直连，这种情况请用复制提示词，或换一个服务试试。",
+    aiTestFail: "连接失败：{msg}。有些服务不允许浏览器直连，请换一个服务试试。",
     aiAutoJudged: "已保存，AI 已分类评判",
     aiAutoFailed: "已保存（AI 评判失败，先用本地分类）",
     apiBase: "接口地址（Base URL）",
@@ -144,7 +150,7 @@ const I18N = {
     help1: "1. 在「灵光」页随手记录想法，分类默认自动判断，你手动改过的不会被覆盖。",
     help2: "2. 每天回来重温一条旧想法，或随机抽一条，让它和今天的你相遇。",
     help3: "3. 在「火花」页选 2–5 条想法碰撞，看新颖 / 可行 / 兴奋评级，把有感觉的火花存为新灵光。",
-    help4: "4. 可选：在设置里填你自己的 AI API Key，获得 AI 分类、评判和碰撞；不填也能用复制提示词的方式。",
+    help4: "4. 灵光是纯 AI 工具：碰撞、评判、每日一问需要你自己的 API Key（设置里选服务、只填 Key）。",
     contactAuthor: "有问题或想法？联系作者",
     shareApp: "分享灵光给朋友",
     shareText: "灵光 Lingguang — 记录想法，让它们碰撞出火花。免注册，数据只存自己浏览器里。",
@@ -159,30 +165,15 @@ const I18N = {
     installDone: "安装完成，去主屏幕找灵光吧 ✦",
     firstRunInstall: "小提示：可以把灵光装到手机主屏幕，点图标就能打开、离线也能记。方法在设置（⚙）的「安装到手机 / 电脑」里。",
     importWarning: "导入只应使用你自己导出、你信任的备份文件；来历不明的文件不要导入。",
-    promptCopied: "提示词已复制，去任意 AI 里粘贴吧",
-    copyFailed: "复制失败，请长按手动复制。",
     aiWorking: "AI 思考中…",
-    aiErrorNetwork: "调用失败：网络错误或该接口不允许浏览器直连（CORS）。可以换一个支持浏览器调用的接口，或用复制提示词的方式。",
+    aiErrorNetwork: "调用失败：网络错误或该接口不允许浏览器直连（CORS）。可以换一个支持浏览器调用的接口，请换一个支持浏览器调用的服务。",
     aiErrorAuth: "调用失败：Key 无效或没有权限（401/403），请检查 Key 和模型名。",
     aiErrorGeneric: "调用失败：{msg}",
-    aiBadJson: "AI 返回的内容无法解析，请重试，或复制提示词到 AI 对话里手动处理。",
-    needAiConfig: "请先在设置里填接口地址、模型名和 API Key。",
-    importedSparkOk: "火花已导入 ✦",
-    importedJudgeOk: "评判已导入",
-    pasteEmpty: "请先粘贴内容。",
+    aiBadJson: "AI 返回的内容无法解析，请重试。",
+    needAiConfig: "请先在设置里选模型服务并填 API Key。",
     close: "关闭",
     tabIdeas: "灵光",
     tabSparks: "火花",
-    localTypeCross: "跨界嫁接",
-    localTypeDeepen: "同域深化",
-    localTypeTension: "张力对撞",
-    localThreadOverlap: "它们共享关键词「{kw}」，却指向不同的做法——把两者叠在一起会发生什么？",
-    localThreadCategories: "它们分属「{a}」和「{b}」等不同领域。把 {a} 的做法搬到 {b} 的场景里，可能长出新东西。",
-    localThreadSame: "它们都在谈「{a}」，但角度不同：一个偏想法，一个偏行动。合起来也许正好是一个完整的闭环。",
-    localReasoning: "「{a}」提供了出发点，「{b}」提供了另一个支点。它们之间缺的不是更多想法，而是一个能同时满足各方的最小实验。",
-    localQuestion1: "如果只能用一个周末验证这几条想法共同指向的那件事，你会做什么？",
-    localQuestion2: "把「{a}」的方法用在「{b}」的问题上，第一步是什么？",
-    localQuestion3: "这几条想法里，哪一条是其他几条一直缺的那个条件？",
     promptWithIdea1: "「{s}」——它今天想和哪条旧想法见面？",
     promptWithIdea2: "如果「{s}」是对的，接下来会发生什么？",
     promptWithIdea3: "把「{s}」再往前推一步，会变成什么？",
@@ -196,7 +187,7 @@ const I18N = {
   en: {
     tagline: "AI-powered · Where ideas meet and spark new ones",
     settings: "Settings",
-    firstRun: "Lingguang is an AI-powered idea tool: ideas get buried after you write them down, so it resurfaces one old idea a day and lets you collide a few into new sparks. The full experience needs your own API key (DeepSeek / Kimi / Qwen / OpenAI and more — tap below and paste just the key); then capture auto-classifies and judges, and collisions use real AI. No key yet? Try a local collision first. Examples below are deletable. Your data stays in this browser — export backups regularly.",
+    firstRun: "Lingguang is an AI-powered idea tool: ideas get buried after you write them down, so it resurfaces one old idea a day and lets you collide a few into new sparks. The full experience needs your own API key (DeepSeek / Kimi / Qwen / OpenAI and more — tap below and paste just the key); then capture auto-classifies and judges, and collisions use real AI. No key yet? Browse the example spark and capture your own ideas first. Examples below are deletable. Your data stays in this browser — export backups regularly.",
     setupAi: "🔑 Add API key for real AI",
     trySpark: "Try a collision",
     writeFirst: "Write my first idea",
@@ -245,11 +236,8 @@ const I18N = {
     collideHint: "Pick 2–5 ideas and see what new question they spark.",
     collide: "Make a spark",
     surprise: "Surprise me",
-    copyPrompt: "Copy AI prompt",
     aiModeOn: "AI is configured: sparks will use your own model.",
-    aiModeOff: "No AI configured: sparks are local heuristic drafts. Or copy the prompt to any AI and paste the result back.",
-    pasteSparkSummary: "Paste an AI result back",
-    pasteSparkPlaceholder: "Paste the JSON or text your AI returned (first select the ideas above)…",
+    aiModeOff: "No AI yet: collisions need your API key (paste just the key in Settings). The example spark is in the history below.",
     importSpark: "Import as spark",
     sparkHistory: "Spark history",
     emptySparks: "No sparks yet. Pick two ideas and collide them.",
@@ -275,9 +263,8 @@ const I18N = {
     sparkDeleted: "Spark deleted",
     sparkSavedIdea: "Saved as a new idea, lineage recorded ✦",
     noSparkTitle: "No spark this time",
-    localDraft: "Local draft",
     aiGenerated: "AI generated",
-    imported: "Imported",
+    exampleSpark: "Example",
     detailTitle: "Idea details",
     ideaText: "Idea",
     status: "Status",
@@ -289,10 +276,6 @@ const I18N = {
     judgeRisks: "Risks & blind spots",
     judgeNext: "Smallest next step",
     aiJudge: "AI classify + judge",
-    copyJudgePrompt: "Copy judge prompt",
-    pasteJudgeSummary: "Paste an AI judgement back",
-    pasteJudgePlaceholder: "Paste the JSON or text your AI returned…",
-    importJudge: "Import judgement",
     notes: "Reflections",
     addNotePlaceholder: "Add a reflection…",
     addNote: "Add",
@@ -300,14 +283,28 @@ const I18N = {
     changesSaved: "Saved",
     settingsTitle: "Settings",
     aiSettings: "AI settings (optional)",
-    aiSettingsHelp: "Pick a model provider and paste only your API key: capture auto-classifies and judges, collisions use real AI. No key? Copy a prompt into any AI chat and paste the result back.",
+    aiSettingsHelp: "Pick a model provider and paste only your API key: capture auto-classifies and judges, collisions use real AI. Without a key you can browse examples and capture ideas; AI features will guide you to add one.",
+    dailyTitle: "Daily question",
+    dailyLocked: "Add your API key and AI will ask you one question a day, based on your own ideas. Save your answer as a new idea in one tap.",
+    dailySetup: "🔑 Add API key for the daily question",
+    dailyLoading: "AI is writing your question…",
+    dailyAnswerPlaceholder: "Write your answer…",
+    dailySave: "Save as idea",
+    dailyChange: "New question",
+    dailyAnswered: "Answered today ✓ Come back tomorrow",
+    relationTitle: "Strong connection found",
+    relationText: "Your new idea connects strongly with \u201c{old}\u201d: {reason}",
+    relationCollide: "Collide them",
+    duplicateText: "This looks a lot like \u201c{old}\u201d — it may be a duplicate.",
+    dismiss: "Dismiss",
+    needKeyForAi: "Lingguang is pure AI: collisions, judgement, and the daily question need your API key. Add it first.",
     aiProvider: "Model provider",
     getKey: "No key yet? Get one here (a few minutes, small top-up is enough)",
     aiAdvanced: "Advanced: base URL and model (auto-filled for the chosen provider)",
     testAi: "Test connection",
     aiTesting: "Testing connection…",
     aiTestOk: "Connected. AI is ready: capture auto-classifies and judges, collisions use real AI.",
-    aiTestFail: "Connection failed: {msg}. Some providers block browser-direct calls; use copy-prompt mode or try another provider.",
+    aiTestFail: "Connection failed: {msg}. Some providers block browser-direct calls; try another provider.",
     aiAutoJudged: "Saved — AI classified and judged it",
     aiAutoFailed: "Saved (AI judgement failed; local classification kept)",
     apiBase: "Base URL",
@@ -335,7 +332,7 @@ const I18N = {
     help1: "1. Capture ideas on the Ideas tab. Categories are auto-detected by default; anything you set by hand is never overwritten.",
     help2: "2. Resurface one old idea a day, or draw a random one, and let it meet who you are today.",
     help3: "3. On the Sparks tab, collide 2–5 ideas, check novelty / feasibility / excitement, and save the sparks that glow as new ideas.",
-    help4: "4. Optional: add your own AI API key in Settings for AI classification, judgement, and collisions — or use copy-prompt mode without a key.",
+    help4: "4. Lingguang is pure AI: collisions, judgement, and the daily question need your own API key (pick a provider in Settings, paste just the key).",
     contactAuthor: "Questions or ideas? Contact the author",
     shareApp: "Share Lingguang",
     shareText: "Lingguang — capture ideas and let them collide into sparks. No sign-up; data stays in your browser.",
@@ -350,30 +347,15 @@ const I18N = {
     installDone: "Installed — find Lingguang on your home screen ✦",
     firstRunInstall: "Tip: install Lingguang to your home screen for one-tap access and offline capture. Steps are in Settings (⚙) under \u201cInstall on phone / computer\u201d.",
     importWarning: "Only import backup files you exported yourself and trust; never import a file from an unknown source.",
-    promptCopied: "Prompt copied — paste it into any AI",
-    copyFailed: "Copy failed. Please copy manually.",
     aiWorking: "AI is thinking…",
-    aiErrorNetwork: "Request failed: network error, or this API doesn't allow browser-direct calls (CORS). Try a browser-friendly provider, or use copy-prompt mode.",
+    aiErrorNetwork: "Call failed: network error or this endpoint blocks browser calls (CORS). Try a provider that allows browser calls.",
     aiErrorAuth: "Request failed: invalid key or no permission (401/403). Check your key and model name.",
     aiErrorGeneric: "Request failed: {msg}",
-    aiBadJson: "Couldn't parse the AI response. Try again, or copy the prompt into an AI chat and handle it manually.",
-    needAiConfig: "Fill in base URL, model, and API key in Settings first.",
-    importedSparkOk: "Spark imported ✦",
-    importedJudgeOk: "Judgement imported",
-    pasteEmpty: "Paste something first.",
+    aiBadJson: "Could not parse the AI response. Please retry.",
+    needAiConfig: "Pick a provider and paste your API key in Settings first.",
     close: "Close",
     tabIdeas: "Ideas",
     tabSparks: "Sparks",
-    localTypeCross: "Cross-pollination",
-    localTypeDeepen: "Deepen the field",
-    localTypeTension: "Productive tension",
-    localThreadOverlap: "They share the keyword “{kw}” yet point to different moves — what happens if you stack them?",
-    localThreadCategories: "One is about “{a}”, the other about “{b}”. Moving the {a} approach into the {b} setting might grow something new.",
-    localThreadSame: "Both live in “{a}” but from different angles — one is the idea, the other the action. Together they might form a complete loop.",
-    localReasoning: "“{a}” gives a starting point and “{b}” gives another foothold. What's missing isn't more ideas, but one small experiment that satisfies both.",
-    localQuestion1: "If you had one weekend to test what these ideas point to together, what would you do?",
-    localQuestion2: "Apply the method of “{a}” to the problem in “{b}” — what's the first step?",
-    localQuestion3: "Which of these ideas is the missing condition the others have been waiting for?",
     promptWithIdea1: "“{s}” — which old idea should it meet today?",
     promptWithIdea2: "If “{s}” is right, what happens next?",
     promptWithIdea3: "Push “{s}” one step further — what does it become?",
@@ -452,7 +434,8 @@ function defaultState() {
     ideas: seed.ideas,
     sparks: seed.sparks,
     settings: { base: "", model: "", provider: "deepseek" },
-    firstRunDismissed: false
+    firstRunDismissed: false,
+    daily: null, bgLine: null, relation: null
   };
 }
 
@@ -576,25 +559,6 @@ function applyProviderPreset(name) {
   link.href = p.keyUrl || "#"; link.hidden = !p.keyUrl;
 }
 
-/* Local keyword heuristic for auto-classification (manual choice is never overwritten). */
-const CATEGORY_KEYWORDS = {
-  product: ["app", "工具", "软件", "产品", "网站", "功能", "通知", "手机", "tool", "software", "product", "website", "feature", "notification", "phone", "platform"],
-  life: ["社区", "邻居", "家里", "做饭", "健康", "运动", "旅行", "植物", "neighborhood", "community", "home", "cooking", "health", "travel", "plant", "family"],
-  learning: ["学习", "读书", "课程", "练习", "教", "learn", "study", "book", "course", "practice", "teach", "reading"],
-  work: ["工作", "会议", "团队", "客户", "项目", "meeting", "team", "client", "project", "work", "business", "startup"],
-  creative: ["写", "画", "音乐", "故事", "设计", "视频", "write", "draw", "music", "story", "design", "video", "poem", "recipe"]
-};
-function classifyLocally(text) {
-  const lower = String(text || "").toLowerCase();
-  let best = "uncategorized", bestScore = 0;
-  for (const cat of Object.keys(CATEGORY_KEYWORDS)) {
-    let score = 0;
-    for (const kw of CATEGORY_KEYWORDS[cat]) if (lower.includes(kw)) score++;
-    if (score > bestScore) { bestScore = score; best = cat; }
-  }
-  return best;
-}
-
 /* ---------- Prompt line: generated fresh per session, frozen, hides while typing (placeholder) ---------- */
 function generatePromptLine() {
   if (sessionPrompt[state.lang]) return sessionPrompt[state.lang];
@@ -651,7 +615,7 @@ function applyStaticI18n() {
   $("writeFirstBtn").textContent = t("writeFirst");
   $("firstRun").hidden = Boolean(state.firstRunDismissed);
   $("captureLabel").textContent = t("captureLabel");
-  $("captureText").placeholder = generatePromptLine();
+  $("captureText").placeholder = (state.bgLine && state.bgLine.date === todayKey() && state.bgLine.lang === state.lang && state.bgLine.line) || generatePromptLine();
   $("captureCategoryLabel").textContent = t("category");
   $("captureTagsLabel").textContent = t("tags");
   $("captureTags").placeholder = t("tagsPlaceholder");
@@ -675,11 +639,7 @@ function applyStaticI18n() {
   $("collideHint").textContent = t("collideHint");
   $("collideBtn").textContent = t("collide");
   $("surpriseBtn").textContent = t("surprise");
-  $("copyCollidePrompt").textContent = t("copyPrompt");
   $("aiModeNote").textContent = aiConfigured() ? t("aiModeOn") : t("aiModeOff");
-  $("pasteSparkSummary").textContent = t("pasteSparkSummary");
-  $("pasteSparkText").placeholder = t("pasteSparkPlaceholder");
-  $("importSparkBtn").textContent = t("importSpark");
   $("sparkHistoryTitle").textContent = t("sparkHistory");
   $("tabIdeasLabel").textContent = t("tabIdeas");
   $("tabSparksLabel").textContent = t("tabSparks");
@@ -819,9 +779,7 @@ function sparkCardHtml(spark, isResult) {
     .map(id => state.ideas.find(i => i.id === id))
     .filter(Boolean)
     .map(i => shortText(ideaText(i), state.lang === "zh" ? 18 : 40));
-  const sourceLabel = spark.source === "ai" ? t("aiGenerated")
-    : spark.source === "import" ? t("imported")
-    : spark.source === "seed" ? t("demoBadge") : t("localDraft");
+  const sourceLabel = spark.source === "ai" ? t("aiGenerated") : t("exampleSpark");
   const noSpark = spark.noSpark;
   return `<article class="spark-card" data-spark="${spark.id}">
     <div class="spark-type">✺ ${escapeHtml(noSpark ? t("noSparkTitle") : sparkField(spark, "type"))} · ${escapeHtml(sourceLabel)}</div>
@@ -892,7 +850,6 @@ function saveSparkAsIdea(id) {
     tags: [], status: "fresh", isSeed: false, parents: [...(spark.parentIds || [])],
     notes: [], judgement: null, createdAt: Date.now(), updatedAt: Date.now()
   };
-  idea.category = classifyLocally(text);
   state.ideas.unshift(idea);
   spark.savedIdeaId = idea.id;
   saveState(); renderAll(); toast(t("sparkSavedIdea"));
@@ -906,8 +863,140 @@ function renderCollideResult() {
   if (spark) bindSparkActions(box);
 }
 
+
+/* ---------- Daily question, relation card, AI background line ---------- */
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+let dailyLoading = false, bgLoading = false;
+function ideasDigest(limit) {
+  return state.ideas.slice(0, limit || 20)
+    .map(i => "- " + shortText(ideaText(i).replace(/\s+/g, " "), 90)).join("\n");
+}
+async function ensureDaily(force) {
+  if (!aiConfigured() || dailyLoading) return;
+  const d = state.daily;
+  if (!force && d && d.date === todayKey() && d.lang === state.lang && d.question) return;
+  dailyLoading = true; renderDaily();
+  try {
+    const prompt = state.lang === "zh"
+      ? `你是「灵光」的每日一问助手。根据用户下面的想法，提出一个今天值得想的问题：具体、有启发、不要空泛的鸡汤，最好勾连他的一条旧想法或指出一个盲点。一句话。\n\n他的想法：\n${ideasDigest()}\n\n只输出 JSON：{"question":"问题"}`
+      : `You are Lingguang's daily-question assistant. Based on the user's ideas below, ask one question worth pondering today: specific and illuminating, no generic platitudes; ideally connect to an old idea or surface a blind spot. One sentence.\n\nTheir ideas:\n${ideasDigest()}\n\nOutput ONLY JSON: {"question":"the question"}`;
+    const parsed = await callAi(prompt);
+    if (parsed && parsed.question) {
+      state.daily = { date: todayKey(), lang: state.lang, question: String(parsed.question), answered: false };
+      saveState();
+    }
+  } catch (e) { /* keep locked/empty state; user can retry via change */ }
+  dailyLoading = false; renderDaily();
+}
+function renderDaily() {
+  const box = $("dailyBody"); if (!box) return;
+  const change = $("dailyChange");
+  if (!aiConfigured()) {
+    change.hidden = true;
+    box.innerHTML = `<p class="muted">${escapeHtml(t("dailyLocked"))}</p>
+      <button type="button" id="dailySetupBtn" class="btn btn-primary btn-small">${escapeHtml(t("dailySetup"))}</button>`;
+    $("dailySetupBtn").addEventListener("click", () => $("openSettings").click());
+    return;
+  }
+  const d = state.daily;
+  const valid = d && d.date === todayKey() && d.lang === state.lang && d.question;
+  change.hidden = !valid || d.answered;
+  if (dailyLoading || !valid) {
+    box.innerHTML = `<p class="muted">${escapeHtml(t("dailyLoading"))}</p>`;
+    if (!valid) ensureDaily(false);
+    return;
+  }
+  if (d.answered) {
+    box.innerHTML = `<p class="daily-q">${escapeHtml(d.question)}</p><p class="muted small">${escapeHtml(t("dailyAnswered"))}</p>`;
+    return;
+  }
+  box.innerHTML = `<p class="daily-q">${escapeHtml(d.question)}</p>
+    <textarea id="dailyAnswer" rows="2" placeholder="${escapeHtml(t("dailyAnswerPlaceholder"))}"></textarea>
+    <div class="button-row"><button type="button" id="dailySaveBtn" class="btn btn-primary btn-small">${escapeHtml(t("dailySave"))}</button></div>`;
+  $("dailySaveBtn").addEventListener("click", () => {
+    const v = $("dailyAnswer").value.trim();
+    if (!v) return;
+    const idea = {
+      id: uid(), text: v, category: "uncategorized", categoryManual: false, tags: [],
+      status: "fresh", isSeed: false, parents: [],
+      notes: [{ text: t("dailyTitle") + "：" + d.question, at: Date.now() }],
+      judgement: null, createdAt: Date.now(), updatedAt: Date.now()
+    };
+    state.ideas.unshift(idea);
+    state.daily.answered = true;
+    saveState(); renderAll(); toast(t("ideaSaved"));
+    autoJudge(idea);
+  });
+}
+function autoJudge(idea) {
+  if (!aiConfigured()) return;
+  callAi(judgePrompt(idea)).then(parsed => {
+    const judgement = judgementFromParsed(parsed);
+    if (!judgement) return;
+    idea.judgement = judgement;
+    if (!idea.categoryManual && judgement.category) idea.category = judgement.category;
+    if (judgement.tags && judgement.tags.length && !idea.tags.length) idea.tags = judgement.tags;
+    const rel = parsed.related && state.ideas.some(i => i.id === parsed.related.id)
+      ? { newId: idea.id, relatedId: parsed.related.id, reason: String(parsed.related.reason || "") } : null;
+    const dup = parsed.duplicateOf && state.ideas.some(i => i.id === parsed.duplicateOf)
+      ? { newId: idea.id, relatedId: parsed.duplicateOf, reason: "", duplicate: true } : null;
+    if (dup || rel) state.relation = dup || rel;
+    saveState(); renderAll();
+  }).catch(() => { /* silent: idea already saved */ });
+}
+function renderRelation() {
+  const box = $("relationCard"); if (!box) return;
+  const r = state.relation;
+  const newIdea = r && state.ideas.find(i => i.id === r.newId);
+  const oldIdea = r && state.ideas.find(i => i.id === r.relatedId);
+  if (!r || !newIdea || !oldIdea) { box.innerHTML = ""; return; }
+  const oldShort = shortText(ideaText(oldIdea).replace(/\s+/g, " "), 40);
+  const text = r.duplicate
+    ? t("duplicateText", { old: oldShort })
+    : t("relationText", { old: oldShort, reason: r.reason || "" });
+  box.innerHTML = `<section class="card relation">
+    <h2>${escapeHtml(t("relationTitle"))}</h2>
+    <p>${escapeHtml(text)}</p>
+    <div class="button-row">
+      ${r.duplicate ? "" : `<button type="button" id="relationCollideBtn" class="btn btn-primary btn-small">${escapeHtml(t("relationCollide"))}</button>`}
+      <button type="button" id="relationDismissBtn" class="btn btn-small">${escapeHtml(t("dismiss"))}</button>
+    </div></section>`;
+  const cb = $("relationCollideBtn");
+  if (cb) cb.addEventListener("click", () => {
+    state.relation = null; saveState(); renderRelation();
+    switchTab("sparks");
+    collidePicked = new Set([newIdea.id, oldIdea.id]); renderSparks();
+    doCollide([newIdea, oldIdea]);
+  });
+  $("relationDismissBtn").addEventListener("click", () => {
+    state.relation = null; saveState(); renderRelation();
+  });
+}
+async function ensureBgLine() {
+  if (!aiConfigured() || bgLoading) return;
+  const b = state.bgLine;
+  if (b && b.date === todayKey() && b.lang === state.lang && b.line) return;
+  bgLoading = true;
+  try {
+    const prompt = state.lang === "zh"
+      ? `为想法记录工具「灵光」的输入框写一句背景提示语：简洁、有启发、不超过 30 字。可以化用用户的一条旧想法、由他的想法联想、或新写一句。不要语录腔，不要提炒股或存在主义。\n\n他的想法：\n${ideasDigest(12)}\n\n只输出 JSON：{"line":"背景句"}`
+      : `Write one placeholder line for the capture box of Lingguang, an idea tool: brief, illuminating, under 90 characters. You may echo one of the user's old ideas, riff on them, or write something fresh. No quote-book tone.\n\nTheir ideas:\n${ideasDigest(12)}\n\nOutput ONLY JSON: {"line":"the line"}`;
+    const parsed = await callAi(prompt);
+    if (parsed && parsed.line) {
+      state.bgLine = { date: todayKey(), lang: state.lang, line: String(parsed.line).slice(0, 90) };
+      saveState(); applyStaticI18n();
+    }
+  } catch (e) { /* local prompt line remains */ }
+  bgLoading = false;
+}
+
 function renderAll() {
   applyStaticI18n();
+  renderRelation();
+  renderDaily();
   renderIdeas();
   renderSparks();
   renderCollideResult();
@@ -925,50 +1014,6 @@ function switchTab(tab, persist = true) {
   if (persist) saveState();
 }
 
-/* ---------- Collision: local heuristic draft ---------- */
-function hashCode(s) {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
-  return Math.abs(h);
-}
-function localCollide(ideas) {
-  const cur = state.lang;
-  const zh = localCollideIn(ideas, "zh");
-  const en = localCollideIn(ideas, "en");
-  state.lang = cur;
-  const mine = cur === "zh" ? zh : en;
-  return {
-    id: uid(), parentIds: ideas.map(i => i.id),
-    type: mine.type, thread: mine.thread, reasoning: mine.reasoning, question: mine.question,
-    typeZh: zh.type, typeEn: en.type, threadZh: zh.thread, threadEn: en.thread,
-    reasoningZh: zh.reasoning, reasoningEn: en.reasoning, questionZh: zh.question, questionEn: en.question,
-    ratings: mine.ratings, feedback: null, source: "local", savedIdeaId: null, createdAt: Date.now()
-  };
-}
-function localCollideIn(ideas, lang) {
-  state.lang = lang;
-  const [a, b] = ideas;
-  const tagsA = ideaTags(a), tagsB = ideaTags(b);
-  const overlap = tagsA.filter(x => tagsB.map(y => y.toLowerCase()).includes(x.toLowerCase()));
-  const sameCat = a.category === b.category;
-  const type = overlap.length ? t("localTypeTension") : sameCat ? t("localTypeDeepen") : t("localTypeCross");
-  const thread = overlap.length
-    ? t("localThreadOverlap", { kw: overlap[0] })
-    : sameCat
-      ? t("localThreadSame", { a: t("cat_" + a.category) })
-      : t("localThreadCategories", { a: t("cat_" + a.category), b: t("cat_" + b.category) });
-  const short = i => shortText(ideaText(i).replace(/\s+/g, " "), state.lang === "zh" ? 22 : 50);
-  const reasoning = t("localReasoning", { a: short(a), b: short(b) });
-  const qTemplates = [t("localQuestion1"), t("localQuestion2", { a: short(a), b: short(b) }), t("localQuestion3")];
-  const question = qTemplates[hashCode(ideas.map(i => i.id).join()) % qTemplates.length];
-  const levels = ["low", "med", "high"];
-  const novelty = sameCat ? (overlap.length ? "low" : "med") : "high";
-  const active = ideas.some(i => i.status === "progress" || i.status === "exploring");
-  const feasibility = active ? "high" : "med";
-  const excitement = levels[hashCode(question + ideas.length) % 3];
-  return { type, thread, reasoning, question, ratings: { novelty, feasibility, excitement } };
-}
-
 /* ---------- AI prompts & calls ---------- */
 function langName() { return state.lang === "zh" ? "简体中文" : "English"; }
 function collidePrompt(ideas) {
@@ -980,33 +1025,19 @@ function collidePrompt(ideas) {
 }
 function judgePrompt(idea) {
   const cats = CATEGORIES.join(", ");
+  const others = state.ideas.filter(i => i.id !== idea.id).slice(0, 40);
+  const otherList = others.map(i => `- id=${i.id} ${shortText(ideaText(i).replace(/\s+/g, " "), 80)}`).join("\n");
+  const relZh = others.length ? `\n另外看看它和下面已有想法有没有强关联或几乎重复：只有真正强关联才填 related（宁缺毋滥，没有就 null），几乎重复才填 duplicateOf。\n已有想法：\n${otherList}` : "";
+  const relEn = others.length ? `\nAlso check for a strong connection or near-duplicate among these existing ideas: only report related if truly strong (when in doubt, null); duplicateOf only if near-identical.\nExisting ideas:\n${otherList}` : "";
   return state.lang === "zh"
-    ? `你是「灵光」的想法评判助手。请评判这条想法：\n\n「${ideaText(idea)}」\n\n要求：给出价值判断、理由、风险与盲点、下一步最小行动，并从这些分类中选一个最合适的 category：${cats}（product=产品工具, life=生活, learning=学习成长, work=工作事业, creative=创作, uncategorized=待分类），再给 1–3 个简短标签。只输出一个 JSON 对象，不要输出任何其他文字，格式：\n{"category":"life","tags":["标签1"],"value":"价值判断","reasons":"理由","risks":"风险与盲点","next":"下一步最小行动"}`
-    : `You are the idea-judgement assistant of Lingguang. Judge this idea:\n\n"${ideaText(idea)}"\n\nGive a value judgement, reasons, risks and blind spots, and the smallest next step. Pick the best category from: ${cats}, and suggest 1–3 short tags. Output ONLY one JSON object, no other text, in this shape:\n{"category":"life","tags":["tag1"],"value":"value judgement","reasons":"reasons","risks":"risks and blind spots","next":"smallest next step"}`;
-}
-
-function extractJson(text) {
-  if (!text) return null;
-  const cleaned = String(text).replace(/```(?:json)?/gi, "").trim();
-  try { return JSON.parse(cleaned); } catch (e) { /* fall through */ }
-  const start = cleaned.indexOf("{"), end = cleaned.lastIndexOf("}");
-  if (start >= 0 && end > start) {
-    try { return JSON.parse(cleaned.slice(start, end + 1)); } catch (e) { return null; }
-  }
-  return null;
-}
-function normalizeLevel(v) {
-  const s = String(v || "").toLowerCase();
-  if (["high", "高"].includes(s)) return "high";
-  if (["low", "低"].includes(s)) return "low";
-  return "med";
+    ? `你是「灵光」的想法评判助手。请评判这条想法：\n\n「${ideaText(idea)}」\n\n要求：给出价值判断、理由、风险与盲点、下一步最小行动，并从这些分类中选一个最合适的 category：${cats}（product=产品工具, life=生活, learning=学习成长, work=工作事业, creative=创作, uncategorized=待分类），再给 1–3 个简短标签。${relZh}\n只输出一个 JSON 对象，不要输出任何其他文字，格式：\n{"category":"life","tags":["标签1"],"value":"价值判断","reasons":"理由","risks":"风险与盲点","next":"下一步最小行动","related":{"id":"已有想法id","reason":"关联理由"}或null,"duplicateOf":"已有想法id"或null}`
+    : `You are the idea-judgement assistant of Lingguang. Judge this idea:\n\n"${ideaText(idea)}"\n\nGive a value judgement, reasons, risks and blind spots, and the smallest next step. Pick the best category from: ${cats}, and suggest 1-3 short tags.${relEn}\nOutput ONLY one JSON object, no other text, in this shape:\n{"category":"life","tags":["tag1"],"value":"value judgement","reasons":"reasons","risks":"risks and blind spots","next":"smallest next step","related":{"id":"existing idea id","reason":"why connected"} or null,"duplicateOf":"existing idea id" or null}`;
 }
 function sparkFromParsed(parsed, parentIds, source) {
   if (!parsed || typeof parsed !== "object") return null;
   const r = parsed.ratings || {};
   return {
     id: uid(), parentIds,
-    type: String(parsed.type || t("localTypeCross")),
     thread: String(parsed.thread || ""),
     reasoning: String(parsed.reasoning || ""),
     question: String(parsed.question || ""),
@@ -1029,6 +1060,12 @@ function judgementFromParsed(parsed) {
   };
 }
 
+function extractJson(text) {
+  if (!text) return null;
+  const start = text.indexOf("{"), end = text.lastIndexOf("}");
+  if (start < 0 || end <= start) return null;
+  try { return JSON.parse(text.slice(start, end + 1)); } catch (e) { return null; }
+}
 async function callAi(prompt) {
   const base = state.settings.base.replace(/\/+$/, "");
   let res;
@@ -1065,20 +1102,6 @@ async function callAi(prompt) {
   return parsed;
 }
 
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast(t("promptCopied"));
-  } catch (e) {
-    const ta = document.createElement("textarea");
-    ta.value = text; document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); toast(t("promptCopied")); }
-    catch (err) { toast(t("copyFailed")); }
-    ta.remove();
-  }
-}
-
 function pickedIdeas() {
   return state.ideas.filter(i => collidePicked.has(i.id));
 }
@@ -1099,8 +1122,9 @@ async function doCollide(ideas) {
       btn.disabled = false; btn.textContent = t("collide");
     }
   } else {
-    const spark = localCollide(ideas);
-    state.sparks.unshift(spark); lastSparkId = spark.id;
+    toast(t("needKeyForAi"));
+    $("openSettings").click();
+    return;
   }
   saveState(); renderSparks(); renderCollideResult();
 }
@@ -1135,13 +1159,7 @@ function openDetail(id) {
     </div>` : ""}
     <div class="button-row wrap">
       <button type="button" id="detailAiJudge" class="btn btn-small">${escapeHtml(t("aiJudge"))}</button>
-      <button type="button" id="detailCopyJudge" class="btn btn-small">${escapeHtml(t("copyJudgePrompt"))}</button>
     </div>
-    <details class="paste-box">
-      <summary>${escapeHtml(t("pasteJudgeSummary"))}</summary>
-      <textarea id="detailPasteJudge" rows="4" placeholder="${escapeHtml(t("pasteJudgePlaceholder"))}"></textarea>
-      <button type="button" id="detailImportJudge" class="btn btn-small">${escapeHtml(t("importJudge"))}</button>
-    </details>
     <div class="notes">
       <h3>${escapeHtml(t("notes"))}</h3>
       <div id="detailNotes">${(idea.notes || []).map(n =>
@@ -1185,18 +1203,8 @@ function openDetail(id) {
     idea.updatedAt = Date.now();
     saveState(); openDetail(idea.id);
   });
-  $("detailCopyJudge").addEventListener("click", () => copyText(judgePrompt(idea)));
-  $("detailImportJudge").addEventListener("click", () => {
-    const raw = $("detailPasteJudge").value.trim();
-    if (!raw) { toast(t("pasteEmpty")); return; }
-    const parsed = extractJson(raw);
-    const judgement = judgementFromParsed(parsed) ||
-      { category: null, tags: [], value: raw, reasons: "", risks: "", next: "" };
-    applyJudgement(idea, judgement);
-    toast(t("importedJudgeOk"));
-  });
   $("detailAiJudge").addEventListener("click", async ev => {
-    if (!aiConfigured()) { toast(t("needAiConfig")); return; }
+    if (!aiConfigured()) { toast(t("needKeyForAi")); $("detailOverlay").hidden = true; $("openSettings").click(); return; }
     const btn = ev.currentTarget;
     btn.disabled = true; btn.textContent = t("aiWorking");
     try {
@@ -1265,6 +1273,8 @@ function setLang(lang) {
 function init() {
   loadState();
   renderAll();
+  ensureBgLine();
+  $("dailyChange").addEventListener("click", () => ensureDaily(true));
 
   $("langZh").addEventListener("click", () => setLang("zh"));
   $("langEn").addEventListener("click", () => setLang("en"));
@@ -1285,8 +1295,14 @@ function init() {
   $("setupAiBtn").addEventListener("click", () => { $("openSettings").click(); });
   $("trySparkBtn").addEventListener("click", () => {
     switchTab("sparks");
-    const shuffled = [...state.ideas].sort(() => Math.random() - 0.5);
-    doCollide(shuffled.slice(0, Math.min(3, shuffled.length)));
+    if (aiConfigured()) {
+      const shuffled = [...state.ideas].sort(() => Math.random() - 0.5);
+      doCollide(shuffled.slice(0, Math.min(3, shuffled.length)));
+    } else {
+      const example = state.sparks[0];
+      if (example) { lastSparkId = example.id; renderCollideResult(); }
+      toast(t("needKeyForAi"));
+    }
   });
   $("writeFirstBtn").addEventListener("click", () => {
     switchTab("ideas");
@@ -1305,7 +1321,7 @@ function init() {
     const tags = $("captureTags").value.split(/[,，]/).map(s => s.trim()).filter(Boolean).slice(0, 6);
     const idea = {
       id: uid(), text,
-      category: catChoice === "auto" ? classifyLocally(text) : catChoice,
+      category: catChoice === "auto" ? "uncategorized" : catChoice,
       categoryManual: catChoice !== "auto",
       tags, status: "fresh", isSeed: false, parents: [], notes: [], judgement: null,
       createdAt: Date.now(), updatedAt: Date.now()
@@ -1319,7 +1335,14 @@ function init() {
       callAi(judgePrompt(idea)).then(parsed => {
         const judgement = judgementFromParsed(parsed);
         if (!judgement) throw new Error(t("aiBadJson"));
-        applyJudgement(idea, judgement);
+        idea.judgement = judgement;
+        if (!idea.categoryManual && judgement.category) idea.category = judgement.category;
+        if (judgement.tags && judgement.tags.length && !idea.tags.length) idea.tags = judgement.tags;
+        const rel = parsed.related && state.ideas.some(i => i.id === parsed.related.id)
+          ? { newId: idea.id, relatedId: parsed.related.id, reason: String(parsed.related.reason || "") } : null;
+        const dup = parsed.duplicateOf && state.ideas.some(i => i.id === parsed.duplicateOf)
+          ? { newId: idea.id, relatedId: parsed.duplicateOf, reason: "", duplicate: true } : null;
+        state.relation = dup || rel;
         saveState(); renderAll(); toast(t("aiAutoJudged"));
       }).catch(() => toast(t("aiAutoFailed")));
     }
@@ -1377,27 +1400,6 @@ function init() {
     renderSparks();
     doCollide(picked);
   });
-  $("copyCollidePrompt").addEventListener("click", () => {
-    const ideas = pickedIdeas();
-    if (ideas.length < 2 || ideas.length > 5) { toast(t("pickRange")); return; }
-    copyText(collidePrompt(ideas));
-  });
-  $("importSparkBtn").addEventListener("click", () => {
-    const raw = $("pasteSparkText").value.trim();
-    if (!raw) { toast(t("pasteEmpty")); return; }
-    const ideas = pickedIdeas();
-    if (ideas.length < 2 || ideas.length > 5) { toast(t("pickRange")); return; }
-    const parsed = extractJson(raw);
-    const spark = sparkFromParsed(parsed, ideas.map(i => i.id), "import") || {
-      id: uid(), parentIds: ideas.map(i => i.id), type: t("imported"),
-      thread: "", reasoning: "", question: raw,
-      ratings: { novelty: "med", feasibility: "med", excitement: "med" },
-      feedback: null, source: "import", savedIdeaId: null, createdAt: Date.now()
-    };
-    state.sparks.unshift(spark); lastSparkId = spark.id;
-    $("pasteSparkText").value = "";
-    saveState(); renderSparks(); renderCollideResult(); toast(t("importedSparkOk"));
-  });
 
   $("closeDetail").addEventListener("click", () => { $("detailOverlay").hidden = true; detailIdeaId = null; });
   $("detailOverlay").addEventListener("click", e => {
@@ -1427,7 +1429,7 @@ function init() {
     setApiKey($("apiKey").value.trim());
     saveState(); applyStaticI18n();
   }
-  $("saveAiSettings").addEventListener("click", () => { persistAiSettings(); toast(t("aiSaved")); });
+  $("saveAiSettings").addEventListener("click", () => { persistAiSettings(); renderAll(); ensureBgLine(); toast(t("aiSaved")); });
   $("testAiSettings").addEventListener("click", async () => {
     persistAiSettings();
     const out = $("aiTestResult"); out.textContent = t("aiTesting");
@@ -1485,5 +1487,5 @@ if (typeof document !== "undefined") {
 }
 if (typeof module !== "undefined" && module.exports) {
 
-  module.exports = { I18N, seedData, classifyLocally, extractJson, CATEGORIES, STATUSES };
+  module.exports = { I18N, seedData, extractJson, CATEGORIES, STATUSES };
 }

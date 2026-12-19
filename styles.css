@@ -241,3 +241,7 @@ html, body { overflow-x: hidden; }
   line-height: 1.5;
 }
 #installBody p { margin: 6px 0; }
+
+.daily-q { font-size: 1.05rem; line-height: 1.6; margin: 0.25rem 0 0.75rem; }
+.daily textarea { width: 100%; box-sizing: border-box; }
+.relation { border: 1px solid var(--accent, #e07b39); }

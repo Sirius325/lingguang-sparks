@@ -11,8 +11,8 @@
 > 无账号、无服务器：打开链接就能用，数据只存在你自己的浏览器里。
 > No account, no server: open the link and use it — your data stays in your own browser.
 >
-> 🔑 **想用真 AI（自动分类评判、真碰撞），最好准备一个你自己的 API Key**（DeepSeek / Kimi / 通义千问 / OpenAI / OpenRouter 任选其一，设置里只填 Key 即可）。没有 Key 也能先用：本地碰撞草稿，或复制提示词到任意 AI 对话。
-> 🔑 **For real AI (auto classification, judgement, and collisions), bring your own API key** (DeepSeek / Kimi / Qwen / OpenAI / OpenRouter — paste just the key in Settings). No key yet? Start with local collision drafts or copy-prompt mode.
+> 🔑 **灵光是纯 AI 工具，需要你自己的 API Key**（DeepSeek / Kimi / 通义千问 / OpenAI / OpenRouter 任选其一，设置里只填 Key 即可）。没填 Key 时可以先看示例、记想法；碰撞、评判、每日一问都由真 AI 完成，没有本地草稿凑数。
+> 🔑 **Lingguang is pure AI and needs your own API key** (DeepSeek / Kimi / Qwen / OpenAI / OpenRouter — paste just the key in Settings). Without a key you can browse examples and capture ideas; collisions, judgement, and the daily question are all real AI — no local drafts faking it.
 
 ---
 
@@ -27,10 +27,13 @@
 - **繁衍**：火花可以存为新灵光并记录血缘，你能看见自己的想法如何一代代长出来。
 - **落地**：每条想法有状态流转（灵光一闪 → 待探索 → 进行中 → 已落地 / 已放弃），从一闪念到可验证的下一步。
 
-适合：点子很多但总沉底的人、写作者、独立开发者、产品经理、研究者——任何靠想法吃饭、又怕想法过期的人。免注册、免下载，打开链接 30 秒就能试一次碰撞；数据只存在你自己的浏览器里。**完整体验最好配一个你自己的 API Key**（见下「普通用户怎么用」第 4 步），没有 Key 也能先试。
+适合：点子很多但总沉底的人、写作者、独立开发者、产品经理、研究者——任何靠想法吃饭、又怕想法过期的人。免注册、免下载，打开链接 30 秒就能试一次碰撞；数据只存在你自己的浏览器里。**它是纯 AI 工具，需要你自己的 API Key**（见下「普通用户怎么用」第 4 步），没 Key 可以先看示例、记想法。
 
 - **记录**：随手记一条想法，分类默认自动判断（你手动改过的不会被覆盖），带标签和状态流转（灵光一闪 → 待探索 → 进行中 → 已落地 / 已放弃）。
 - **重温**：每天浮现一条旧想法，或随机抽一条，让它和今天的你相遇。
+- **每日一问**：AI 每天根据你的想法问你一个问题，回答一键存为新灵光。
+- **自动关联**：记下新想法时，AI 顺带检测它和旧想法的强关联（或重复），发现了就提醒你碰撞。
+- **动态背景句**：输入框背景每天由 AI 根据你的想法生成一句。
 - **碰撞**：选 2–5 条想法撞出「火花」——碰撞类型、共同线或矛盾、推理链、新问题，以及新颖 / 可行 / 兴奋三档评级。撞不出就诚实说撞不出。
 - **血缘**：把火花存为新灵光时，母灵光会被记录下来，想法如何繁衍一目了然。
 - **中英文 UI**：右上角一键切换中文 / English，示例想法也会随之切换语言。
@@ -41,10 +44,9 @@
 2. **装到手机上**：安卓 Chrome 点右上角菜单 ⋮ →「安装应用」或「添加到主屏幕」；iPhone/iPad 用 Safari 点分享 →「添加到主屏幕」；电脑 Chrome/Edge 点地址栏的安装图标。装好后点图标打开，还能离线记录。应用内设置（⚙）里也有同样的引导。
 3. 直接记录、重温、碰撞。你的数据只存在你自己的浏览器里，不经过任何服务器。
 4. 想用真 AI：设置（⚙）里选模型服务（DeepSeek / Kimi / 通义千问 / OpenAI / OpenRouter），**只填你的 API Key**，接口地址和模型名自动填好，点「测试连接」确认。之后记录想法自动分类评判、碰撞用真 AI。Key 只存在你的浏览器里，导出数据时不会带走。
-5. **没有 Key 也能用 AI**：点「复制 AI 提示词」，粘到任意 AI 对话（ChatGPT、Claude、Kimi……），再把结果粘贴回灵光即可。
 6. 换设备前在设置里「导出 JSON」备份，新设备上「导入 JSON」即可。
 
-> 注意：API Key 和聊天会员不是一回事，需要去模型平台单独申请、按量付费。Key 只保存在你浏览器的 localStorage 里，不会随导出文件带走，也只会发往你填写的接口。浏览器直连意味着 Key 存在本机：请使用**低额度、可随时吊销**的 Key，**不要分享给任何人**，不要在公用电脑上保存。部分模型接口不允许浏览器直连（CORS），那种情况请用复制提示词的方式。
+> 注意：API Key 和聊天会员不是一回事，需要去模型平台单独申请、按量付费。Key 只保存在你浏览器的 localStorage 里，不会随导出文件带走，也只会发往你填写的接口。浏览器直连意味着 Key 存在本机：请使用**低额度、可随时吊销**的 Key，**不要分享给任何人**，不要在公用电脑上保存。部分模型接口不允许浏览器直连（CORS），那种情况请换一个支持浏览器调用的服务（如 OpenRouter）。
 
 ### 隐私与本地优先
 
@@ -100,7 +102,7 @@ Lingguang fixes that: **ideas shouldn't gather dust. They should meet again, col
 - **Reproduce**: save a spark as a new idea with its lineage recorded, and watch your thinking grow generations.
 - **Land it**: every idea has a status flow (fresh spark → exploring → in progress → landed / dropped), from a flash to a testable next step.
 
-For writers, indie hackers, product people, researchers — anyone whose ideas expire in a notes app. No sign-up, no download: open the link and try a collision in 30 seconds. Your data never leaves your browser. **For the full experience, bring your own API key** (step 4 below); you can try it first without one.
+For writers, indie hackers, product people, researchers — anyone whose ideas expire in a notes app. No sign-up, no download: open the link and try a collision in 30 seconds. Your data never leaves your browser. **It is pure AI and needs your own API key** (step 4 below); without one you can still browse examples and capture ideas.
 
 - **Capture** ideas in one line. Categories are auto-detected by default (anything you set by hand is never overwritten), with tags and a status flow (fresh spark → exploring → in progress → landed / dropped).
 - **Resurface** one old idea a day, or draw a random one, and let it meet who you are today.
