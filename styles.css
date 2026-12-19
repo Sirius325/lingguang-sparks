@@ -1,30 +1,32 @@
 :root {
-  --bg: #f7f2e9;
-  --surface: #fffdf8;
-  --surface-2: #f1e9da;
-  --text: #2b2620;
-  --muted: #7a7061;
-  --border: #e3d9c6;
-  --accent: #c96f2e;
-  --accent-strong: #a85a20;
-  --accent-soft: #fbeedd;
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --surface-2: #f3f0e9;
+  --text: #1c1a17;
+  --muted: #8a857c;
+  --border: #e8e4dc;
+  --accent: #d98e00;
+  --accent-strong: #b87700;
+  --accent-soft: #fdf3dd;
+  --on-accent: #ffffff;
   --danger: #b23a2e;
   --danger-soft: #fbe9e6;
   --ok: #3e7c4f;
-  --shadow: 0 2px 14px rgba(90, 70, 40, 0.08);
+  --shadow: 0 2px 14px rgba(30, 25, 15, 0.06);
   --radius: 16px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #191612;
-    --surface: #23201b;
-    --surface-2: #2c2822;
-    --text: #f0e9dc;
-    --muted: #a99e8a;
-    --border: #3a352c;
-    --accent: #e08a45;
-    --accent-strong: #eda15f;
-    --accent-soft: #3a2c1e;
+    --bg: #16140f;
+    --surface: #201d16;
+    --surface-2: #2a2619;
+    --text: #f2eee4;
+    --muted: #a39a86;
+    --border: #332e22;
+    --accent: #f5b921;
+    --accent-strong: #f5c04a;
+    --accent-soft: #3a2e0d;
+    --on-accent: #241a02;
     --danger: #e0705f;
     --danger-soft: #3d2420;
     --ok: #7fbc92;
@@ -70,7 +72,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border: 0; background: transparent; padding: 6px 12px; cursor: pointer;
   font-size: 0.85rem; color: var(--muted);
 }
-.lang-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+.lang-btn.active { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .icon-btn {
   border: 1px solid var(--border); background: var(--surface); color: var(--text);
   width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem;
@@ -119,7 +121,7 @@ textarea::placeholder { color: var(--muted); font-style: italic; }
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
 .btn:hover { border-color: var(--accent); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .btn-primary:hover { background: var(--accent-strong); }
 .btn-danger { color: var(--danger); border-color: var(--danger); background: transparent; }
 .btn-danger:hover { background: var(--danger-soft); }
@@ -185,7 +187,7 @@ textarea::placeholder { color: var(--muted); font-style: italic; }
 .rating-cell .r-label { font-size: 0.75rem; color: var(--muted); display: block; }
 .rating-cell .r-value { font-size: 1rem; font-weight: 700; color: var(--accent-strong); }
 .parents { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
-.feedback-on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.feedback-on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
 .tab-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
@@ -248,3 +250,13 @@ html, body { overflow-x: hidden; }
 .relation { border: 1px solid var(--accent, #e07b39); }
 
 .idea-card { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+
+/* Dual color system: ideas = amber gold (the flash), sparks = electric violet (the collision) */
+#viewSparks { --accent: #6d4fc2; --accent-strong: #5b3fb8; --accent-soft: #efeaff; --on-accent: #ffffff; }
+#tabIdeas.active { color: #b87700; }
+#tabSparks.active { color: #5b3fb8; }
+@media (prefers-color-scheme: dark) {
+  #viewSparks { --accent: #7c5cd6; --accent-strong: #bda6ff; --accent-soft: #2c2145; --on-accent: #ffffff; }
+  #tabIdeas.active { color: #f5c04a; }
+  #tabSparks.active { color: #bda6ff; }
+}

@@ -1,5 +1,6 @@
 "use strict";
 /* Lingguang — local-first idea capture & sparks. No build step, no dependencies. */
+const APP_VERSION = "v0.2.0";
 
 const I18N = {
   zh: {
@@ -153,6 +154,7 @@ const I18N = {
     help4: "4. 灵光是纯 AI 工具：碰撞、评判、每日一问需要你自己的 API Key（设置里选服务、只填 Key）。",
     contactAuthor: "有问题或想法？联系作者",
     shareApp: "分享灵光给朋友",
+    updateReady: "新版已准备好，保存当前输入后刷新即可更新。",
     shareText: "灵光 Lingguang — 记录想法，让它们碰撞出火花。免注册，数据只存自己浏览器里。",
     linkCopied: "链接已复制，去分享吧",
     installTitle: "安装到手机 / 电脑",
@@ -335,6 +337,7 @@ const I18N = {
     help4: "4. Lingguang is pure AI: collisions, judgement, and the daily question need your own API key (pick a provider in Settings, paste just the key).",
     contactAuthor: "Questions or ideas? Contact the author",
     shareApp: "Share Lingguang",
+    updateReady: "A new version is ready. Save what you are writing, then refresh to update.",
     shareText: "Lingguang — capture ideas and let them collide into sparks. No sign-up; data stays in your browser.",
     linkCopied: "Link copied — go share it",
     installTitle: "Install on phone / computer",
@@ -679,6 +682,8 @@ function applyStaticI18n() {
   $("helpTitle").textContent = t("helpTitle");
   $("helpBody").innerHTML = [1, 2, 3, 4].map(i => `<p>${escapeHtml(t("help" + i))}</p>`).join("") + `<p>${escapeHtml(t("contactAuthor"))}：<a href="mailto:chaoxuan325@outlook.com">chaoxuan325@outlook.com</a></p>`;
   $("shareAppBtn").textContent = t("shareApp");
+  const versionEl = $("appVersion");
+  if (versionEl) versionEl.textContent = "灵光 Lingguang " + APP_VERSION;
   $("closeDetail").setAttribute("aria-label", t("close"));
   $("closeSettings").setAttribute("aria-label", t("close"));
 }
@@ -1536,7 +1541,23 @@ const shareBtn = $("shareAppBtn");
   });
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("sw.js").catch(() => { /* PWA is optional */ });
+    // Check for a new version on every open, bypassing the HTTP cache for
+    // sw.js itself, so a fix never sits invisible behind a stale copy.
+    // When the new worker takes over, reload once — unless the user is
+    // mid-sentence, in which case just tell them and let them refresh.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloadingForUpdate = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloadingForUpdate) return;
+      const draft = ($("captureText") && $("captureText").value.trim()) ||
+        ($("captureTags") && $("captureTags").value.trim());
+      if (draft) { toast(t("updateReady")); return; }
+      reloadingForUpdate = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+      .then(reg => reg.update())
+      .catch(() => { /* PWA is optional */ });
   }
 }
 
