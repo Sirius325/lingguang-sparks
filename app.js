@@ -980,6 +980,7 @@ function renderDaily() {
   box.innerHTML = `<p class="daily-q">${escapeHtml(d.question)}</p>
     <textarea id="dailyAnswer" rows="2" placeholder="${escapeHtml(t("dailyAnswerPlaceholder"))}"></textarea>
     <div class="button-row"><button type="button" id="dailySaveBtn" class="btn btn-primary btn-small">${escapeHtml(t("dailySave"))}</button></div>`;
+  bindEmpty($("dailyAnswer"), $("dailySaveBtn"));
   $("dailySaveBtn").addEventListener("click", () => {
     const v = $("dailyAnswer").value.trim();
     if (!v) return;
@@ -1010,6 +1011,11 @@ function autoJudge(idea) {
     if (dup || rel) { state.relation = dup || rel; state.relationSeen = false; }
     saveState(); renderAll();
   }).catch(() => { /* silent: idea already saved */ });
+}
+
+function bindEmpty(input, btn) {
+  const sync = () => { btn.disabled = !input.value.trim(); };
+  input.addEventListener("input", sync); sync();
 }
 function renderRelation() {
   const dot = $("sparkDot"); if (dot) dot.hidden = !(state.relation && !state.relationSeen);
@@ -1264,6 +1270,8 @@ function openDetail(id) {
   $("detailStatus").value = idea.status;
   $("detailOverlay").hidden = false;
 
+  bindEmpty($("detailText"), $("detailSave"));
+  bindEmpty($("detailNoteInput"), $("detailAddNote"));
   $("detailSave").addEventListener("click", () => {
     const text = $("detailText").value.trim();
     if (text) {
@@ -1400,6 +1408,8 @@ function init() {
     state.firstRunDismissed = true; saveState(); applyStaticI18n();
   });
 
+  bindEmpty($("captureText"), $("captureSave"));
+  bindEmpty($("apiKey"), $("testAiSettings"));
   $("captureForm").addEventListener("submit", e => {
     e.preventDefault();
     const text = $("captureText").value.trim();
@@ -1416,7 +1426,7 @@ function init() {
     state.ideas.unshift(idea);
     $("captureText").value = "";
     $("captureTags").value = "";
-    $("captureCategory").value = "auto";
+    $("captureCategory").value = "auto"; $("captureSave").disabled = true;
     saveState(); renderAll(); toast(t("ideaSaved"));
     if (aiConfigured()) {
       callAi(judgePrompt(idea)).then(parsed => {

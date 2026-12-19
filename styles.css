@@ -126,7 +126,7 @@ textarea::placeholder { color: var(--muted); font-style: italic; }
 .btn-danger { color: var(--danger); border-color: var(--danger); background: transparent; }
 .btn-danger:hover { background: var(--danger-soft); }
 .btn-small { padding: 6px 12px; font-size: 0.85rem; }
-.btn[disabled] { opacity: 0.55; cursor: wait; }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
 .button-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 .file-label { cursor: pointer; }
 
