@@ -15,7 +15,16 @@
 
 ## 中文
 
-灵光不是又一个记事本。记事本让想法躺着，灵光让想法**重逢、碰撞，再变成可验证的下一步**：
+你有没有这种感觉：想法随手记在备忘录、收藏夹、聊天记录里，记完就沉底，再也不会打开；几个月后翻到一条旧点子，才发现它和最近在想的事正好能拼到一起——可惜当时没人提醒你。
+
+灵光解决的就是这个：**想法不该躺着吃灰，它们应该重逢、碰撞，繁衍出新想法。**
+
+- **重逢**：每天浮现一条旧想法，让它和今天的你相遇——很多好点子不是想出来的，是旧想法撞上新处境时冒出来的。
+- **碰撞**：选 2–5 条想法，让它们真正撞一次：共同线或矛盾、推理链、新问题，还有新颖 / 可行 / 兴奋评级。撞不出火花它会诚实说撞不出，不硬凑。
+- **繁衍**：火花可以存为新灵光并记录血缘，你能看见自己的想法如何一代代长出来。
+- **落地**：每条想法有状态流转（灵光一闪 → 待探索 → 进行中 → 已落地 / 已放弃），从一闪念到可验证的下一步。
+
+适合：点子很多但总沉底的人、写作者、独立开发者、产品经理、研究者——任何靠想法吃饭、又怕想法过期的人。免注册、免下载，打开链接 30 秒就能试一次碰撞；数据只存在你自己的浏览器里。
 
 - **记录**：随手记一条想法，分类默认自动判断（你手动改过的不会被覆盖），带标签和状态流转（灵光一闪 → 待探索 → 进行中 → 已落地 / 已放弃）。
 - **重温**：每天浮现一条旧想法，或随机抽一条，让它和今天的你相遇。
@@ -79,7 +88,16 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## English
 
-Lingguang is not another notebook. Notebooks let ideas lie still; Lingguang makes them **meet again, collide, and turn into a testable next step**:
+Your best ideas are probably already written down — buried in notes apps, bookmarks, and chat logs you'll never reopen. Months later you stumble on an old note and realize it fits perfectly with what you're thinking about now. Nobody reminded you in time.
+
+Lingguang fixes that: **ideas shouldn't gather dust. They should meet again, collide, and reproduce.**
+
+- **Meet again**: one old idea resurfaces every day to meet who you are today — many breakthroughs are just an old idea colliding with a new situation.
+- **Collide**: pick 2–5 ideas and make them truly collide: common thread or tension, reasoning chain, a new question, plus novelty / feasibility / excitement ratings. If there's honestly no spark, it says so instead of faking one.
+- **Reproduce**: save a spark as a new idea with its lineage recorded, and watch your thinking grow generations.
+- **Land it**: every idea has a status flow (fresh spark → exploring → in progress → landed / dropped), from a flash to a testable next step.
+
+For writers, indie hackers, product people, researchers — anyone whose ideas expire in a notes app. No sign-up, no download: open the link and try a collision in 30 seconds. Your data never leaves your browser.
 
 - **Capture** ideas in one line. Categories are auto-detected by default (anything you set by hand is never overwritten), with tags and a status flow (fresh spark → exploring → in progress → landed / dropped).
 - **Resurface** one old idea a day, or draw a random one, and let it meet who you are today.
