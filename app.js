@@ -1472,7 +1472,7 @@ function init() {
     switchTab("sparks"); renderAll();
     doCollide(picked);
   });
-  $("pickBtn").addEventListener("click", () => { selectMode = true; selectedIdeaIds.clear(); switchTab("ideas"); renderAll(); });
+  $("pickBtn").addEventListener("click", () => { selectMode = true; selectedIdeaIds.clear(); switchTab("ideas"); renderAll(); document.querySelector(".filters").scrollIntoView({behavior:"instant",block:"start"}); window.scrollBy(0,-120); });
   $("surpriseBtn").addEventListener("click", () => {
     if (state.ideas.length < 2) { toast(t("needTwoIdeas")); return; }
     const shuffled = [...state.ideas].sort(() => Math.random() - 0.5);
