@@ -54,9 +54,9 @@ const I18N = {
     status_landed: "已落地",
     status_dropped: "已放弃",
     collideTitle: "让想法碰撞",
-    collideHint: "选 2–5 条灵光，看看它们能撞出什么新问题。",
+    collideHint: "去灵光页长按多选 2–5 条，点「碰撞出火花」自己撞。或者在这里随便撞一组，交给缘分。",
     collide: "碰撞出火花",
-    surprise: "随便撞一组",
+    surprise: "随机碰撞", pickIdeas: "手动选择",
     aiModeOn: "已配置 AI：将调用你自己的模型生成火花。",
     aiModeOff: "未配置 AI：碰撞需要你的 API Key（设置里只填 Key）。示例火花在下方历史里。",
     importSpark: "导入为火花",
@@ -239,9 +239,9 @@ const I18N = {
     status_landed: "Landed",
     status_dropped: "Dropped",
     collideTitle: "Collide ideas",
-    collideHint: "Pick 2–5 ideas and see what new question they spark.",
+    collideHint: "Long-press ideas on the Ideas tab, pick 2–5, and tap Make a spark. Or collide a random set here.",
     collide: "Make a spark",
-    surprise: "Surprise me",
+    surprise: "Random collide", pickIdeas: "Pick manually",
     aiModeOn: "AI is configured: sparks will use your own model.",
     aiModeOff: "No AI yet: collisions need your API key (paste just the key in Settings). The example spark is in the history below.",
     importSpark: "Import as spark",
@@ -655,8 +655,7 @@ function applyStaticI18n() {
   $("batchDelete").textContent = t("batchDelete");
   $("batchCancel").textContent = t("cancel");
   $("collideTitle").textContent = t("collideTitle");
-  $("collideHint").textContent = t("collideHint");
-  $("collideBtn").textContent = t("collide");
+  $("pickBtn").textContent = t("pickIdeas");
   $("surpriseBtn").textContent = t("surprise");
   $("aiModeNote").textContent = aiConfigured() ? t("aiModeOn") : t("aiModeOff");
   $("sparkHistoryTitle").textContent = t("sparkHistory");
@@ -858,23 +857,6 @@ function bindSparkActions(root) {
 }
 
 function renderSparks() {
-  const list = $("collideList");
-  if (state.ideas.length < 2) {
-    list.innerHTML = `<p class="empty">${escapeHtml(t("needTwoIdeas"))}</p>`;
-  } else {
-    list.innerHTML = state.ideas.map(idea => `
-      <label class="collide-item${collidePicked.has(idea.id) ? " picked" : ""}">
-        <input type="checkbox" class="select-check" data-pick="${idea.id}" ${collidePicked.has(idea.id) ? "checked" : ""}>
-        <span class="idea-text">${escapeHtml(shortText(ideaText(idea), state.lang === "zh" ? 60 : 110))}</span>
-      </label>`).join("");
-    list.querySelectorAll("[data-pick]").forEach(cb => cb.addEventListener("change", () => {
-      if (cb.checked) {
-        if (collidePicked.size >= 5) { cb.checked = false; toast(t("maxPick")); return; }
-        collidePicked.add(cb.dataset.pick);
-      } else collidePicked.delete(cb.dataset.pick);
-      renderSparks();
-    }));
-  }
   const history = $("sparkList");
   history.innerHTML = state.sparks.length
     ? state.sparks.map(s => sparkCardHtml(s, false)).join("")
@@ -1199,7 +1181,7 @@ function pickedIdeas() {
 
 async function doCollide(ideas) {
   if (ideas.length < 2 || ideas.length > 5) { toast(t("pickRange")); return; }
-  const btn = $("collideBtn");
+  const btn = $("surpriseBtn");
   if (aiConfigured()) {
     btn.disabled = true; btn.textContent = t("aiWorking");
     try {
@@ -1210,7 +1192,7 @@ async function doCollide(ideas) {
     } catch (e) {
       toast(e.message);
     } finally {
-      btn.disabled = false; btn.textContent = t("collide");
+      btn.disabled = false; btn.textContent = t("surprise");
     }
   } else {
     toast(t("needKeyForAi"));
@@ -1490,7 +1472,7 @@ function init() {
     switchTab("sparks"); renderAll();
     doCollide(picked);
   });
-  $("collideBtn").addEventListener("click", () => doCollide(pickedIdeas()));
+  $("pickBtn").addEventListener("click", () => switchTab("ideas"));
   $("surpriseBtn").addEventListener("click", () => {
     if (state.ideas.length < 2) { toast(t("needTwoIdeas")); return; }
     const shuffled = [...state.ideas].sort(() => Math.random() - 0.5);
