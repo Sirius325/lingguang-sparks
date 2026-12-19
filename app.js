@@ -644,6 +644,7 @@ function applyStaticI18n() {
   $("filterCategory").value = fc;
   $("filterStatus").innerHTML = statusOptions(true);
   $("filterStatus").value = fs;
+  $("batchCollide").textContent = t("collide");
   $("batchDelete").textContent = t("batchDelete");
   $("batchCancel").textContent = t("cancel");
   $("collideTitle").textContent = t("collideTitle");
@@ -738,6 +739,7 @@ function renderIdeas() {
   const ideas = filteredIdeas();
   $("batchBar").hidden = !selectMode;
   $("batchCount").textContent = t("selectedCount", { n: selectedIdeaIds.size });
+  $("batchCollide").disabled = selectedIdeaIds.size < 2 || selectedIdeaIds.size > 5;
   if (!ideas.length) {
     list.innerHTML = `<p class="empty">${escapeHtml(state.ideas.length ? t("emptyFiltered") : t("emptyIdeas"))}</p>`;
     return;
@@ -764,8 +766,36 @@ function renderIdeas() {
       else selectedIdeaIds.delete(cb.dataset.select);
       renderIdeas();
     }));
-  list.querySelectorAll(".idea-card").forEach(card =>
-    card.addEventListener("click", () => { if (!selectMode) openDetail(card.dataset.id); }));
+  list.querySelectorAll(".idea-card").forEach(card => {
+    let pressTimer = null, longPressed = false, startX = 0, startY = 0;
+    card.addEventListener("contextmenu", e => e.preventDefault());
+    card.addEventListener("pointerdown", e => {
+      if (selectMode || e.target.closest("button,input")) return;
+      startX = e.clientX; startY = e.clientY; longPressed = false;
+      pressTimer = setTimeout(() => {
+        longPressed = true;
+        selectMode = true; selectedIdeaIds.add(card.dataset.id);
+        if (navigator.vibrate) navigator.vibrate(15);
+        renderIdeas();
+      }, 500);
+    });
+    card.addEventListener("pointermove", e => {
+      if (pressTimer && (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10)) {
+        clearTimeout(pressTimer); pressTimer = null;
+      }
+    });
+    ["pointerup","pointercancel","pointerleave"].forEach(ev =>
+      card.addEventListener(ev, () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } }));
+    card.addEventListener("click", e => {
+      if (longPressed) { longPressed = false; return; }
+      if (selectMode) {
+        if (e.target.closest("input")) return;
+        if (selectedIdeaIds.has(card.dataset.id)) selectedIdeaIds.delete(card.dataset.id);
+        else selectedIdeaIds.add(card.dataset.id);
+        renderIdeas();
+      } else openDetail(card.dataset.id);
+    });
+  });
 }
 
 function deleteIdea(id) {
@@ -1409,6 +1439,15 @@ function init() {
     saveState(); renderAll(); toast(t("batchDeleted", { n }));
   });
 
+  $("batchCollide").addEventListener("click", () => {
+    const picked = state.ideas.filter(i => selectedIdeaIds.has(i.id));
+    if (picked.length < 2) { toast(t("needTwoIdeas")); return; }
+    if (picked.length > 5) { toast(t("maxPick")); return; }
+    collidePicked = new Set(picked.map(i => i.id));
+    selectMode = false; selectedIdeaIds.clear();
+    switchTab("sparks"); renderAll();
+    doCollide(picked);
+  });
   $("collideBtn").addEventListener("click", () => doCollide(pickedIdeas()));
   $("surpriseBtn").addEventListener("click", () => {
     if (state.ideas.length < 2) { toast(t("needTwoIdeas")); return; }

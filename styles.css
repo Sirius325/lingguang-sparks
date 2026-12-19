@@ -246,3 +246,5 @@ html, body { overflow-x: hidden; }
 .daily-q { font-size: 1.05rem; line-height: 1.6; margin: 0.25rem 0 0.75rem; }
 .daily textarea { width: 100%; box-sizing: border-box; }
 .relation { border: 1px solid var(--accent, #e07b39); }
+
+.idea-card { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
