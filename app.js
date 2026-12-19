@@ -190,8 +190,8 @@ const I18N = {
   },
   en: {
     tagline: "AI-powered · Where ideas meet and spark new ones",
-    titleIdeas: "That flash you just had — don't let it slip away.",
-    titleSparks: "Let ideas collide into sparks.",
+    titleIdeas: "Catch that flash.",
+    titleSparks: "Let ideas spark.",
     settings: "Settings",
     firstRun: "Lingguang is an AI-powered idea tool: ideas get buried after you write them down, so it resurfaces one old idea a day and lets you collide a few into new sparks. The full experience needs your own API key (DeepSeek / Kimi / Qwen / OpenAI and more — tap below and paste just the key); then capture auto-classifies and judges, and collisions use AI. No key yet? Browse the example spark and capture your own ideas first. Examples below are deletable. Your data stays in this browser — export backups regularly.",
     setupAi: "🔑 Add API key to enable AI",
