@@ -1,5 +1,5 @@
 /* Lingguang service worker. Bump CACHE_VERSION on every release. */
-const CACHE_VERSION = "lingguang-v13";
+const CACHE_VERSION = "lingguang-v14";
 const ASSETS = ["./", "index.html", "styles.css", "app.js", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "manifest.webmanifest"];
 
 self.addEventListener("install", event => {

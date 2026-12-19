@@ -1035,6 +1035,12 @@ function judgePrompt(idea) {
     ? `你是「灵光」的想法评判助手。请评判这条想法：\n\n「${ideaText(idea)}」\n\n要求：给出价值判断、理由、风险与盲点、下一步最小行动，并从这些分类中选一个最合适的 category：${cats}（product=产品工具, life=生活, learning=学习成长, work=工作事业, creative=创作, uncategorized=待分类），再给 1–3 个简短标签。${relZh}\n只输出一个 JSON 对象，不要输出任何其他文字，格式：\n{"category":"life","tags":["标签1"],"value":"价值判断","reasons":"理由","risks":"风险与盲点","next":"下一步最小行动","related":{"id":"已有想法id","reason":"关联理由"}或null,"duplicateOf":"已有想法id"或null}`
     : `You are the idea-judgement assistant of Lingguang. Judge this idea:\n\n"${ideaText(idea)}"\n\nGive a value judgement, reasons, risks and blind spots, and the smallest next step. Pick the best category from: ${cats}, and suggest 1-3 short tags.${relEn}\nOutput ONLY one JSON object, no other text, in this shape:\n{"category":"life","tags":["tag1"],"value":"value judgement","reasons":"reasons","risks":"risks and blind spots","next":"smallest next step","related":{"id":"existing idea id","reason":"why connected"} or null,"duplicateOf":"existing idea id" or null}`;
 }
+function normalizeLevel(v) {
+  const s = String(v == null ? "" : v).trim().toLowerCase();
+  if (["low", "低"].includes(s) || s === "1") return "low";
+  if (["high", "高"].includes(s) || s === "3") return "high";
+  return "med";
+}
 function sparkFromParsed(parsed, parentIds, source) {
   if (!parsed || typeof parsed !== "object") return null;
   const r = parsed.ratings || {};
