@@ -78,7 +78,7 @@ const I18N = {
     fromIdeas: "来自",
     lightUp: "点亮",
     letGoOut: "熄灭",
-    saveAsIdea: "存为新灵光",
+    saveAsIdea: "存为新灵光", shareCard: "分享卡",
     savedAsIdea: "已存为灵光",
     confirmDeleteSpark: "删除这朵火花？参与碰撞的灵光不会被删除。",
     sparkDeleted: "火花已删除",
@@ -263,7 +263,7 @@ const I18N = {
     fromIdeas: "From",
     lightUp: "Light up",
     letGoOut: "Let go out",
-    saveAsIdea: "Save as idea",
+    saveAsIdea: "Save as idea", shareCard: "Share card",
     savedAsIdea: "Saved as idea",
     confirmDeleteSpark: "Delete this spark? The parent ideas will not be deleted.",
     sparkDeleted: "Spark deleted",
@@ -843,6 +843,7 @@ function sparkCardHtml(spark, isResult) {
       ${noSpark ? "" : `<button type="button" class="btn btn-small${spark.feedback === "lit" ? " feedback-on" : ""}" data-light="${spark.id}">🔥 ${escapeHtml(t("lightUp"))}</button>
       <button type="button" class="btn btn-small${spark.feedback === "out" ? " feedback-on" : ""}" data-out="${spark.id}">${escapeHtml(t("letGoOut"))}</button>
       <button type="button" class="btn btn-small" data-save-idea="${spark.id}" ${spark.savedIdeaId ? "disabled" : ""}>${escapeHtml(spark.savedIdeaId ? t("savedAsIdea") : t("saveAsIdea"))}</button>`}
+      <button type="button" class="btn btn-small" data-share-card="${spark.id}">✦ ${escapeHtml(t("shareCard"))}</button>
       <button type="button" class="btn btn-small btn-danger" data-delete-spark="${spark.id}">${escapeHtml(t("delete"))}</button>
     </div>
   </article>`;
@@ -852,6 +853,7 @@ function bindSparkActions(root) {
   root.querySelectorAll("[data-light]").forEach(b => b.addEventListener("click", () => setSparkFeedback(b.dataset.light, "lit")));
   root.querySelectorAll("[data-out]").forEach(b => b.addEventListener("click", () => setSparkFeedback(b.dataset.out, "out")));
   root.querySelectorAll("[data-save-idea]").forEach(b => b.addEventListener("click", () => saveSparkAsIdea(b.dataset.saveIdea)));
+  root.querySelectorAll("[data-share-card]").forEach(b => b.addEventListener("click", () => shareSparkCard(b.dataset.shareCard)));
   root.querySelectorAll("[data-delete-spark]").forEach(b => b.addEventListener("click", () => deleteSpark(b.dataset.deleteSpark)));
 }
 
@@ -880,6 +882,34 @@ function renderSparks() {
   bindSparkActions(history);
 }
 
+
+function shareSparkCard(id) {
+  const spark = state.sparks.find(s => s.id === id); if (!spark) return;
+  const W=1080,H=1350,c=document.createElement("canvas"); c.width=W; c.height=H;
+  const x=c.getContext("2d");
+  x.fillStyle="#fbfaf7"; x.fillRect(0,0,W,H);
+  const circ=(cx,cy,r,col)=>{x.beginPath();x.arc(cx,cy,r,0,7);x.lineWidth=26;x.strokeStyle=col;x.stroke();};
+  circ(150,150,64,"#e39a00"); circ(250,212,64,"#6d4fc2");
+  x.fillStyle="#e86a17"; x.beginPath();
+  const pts=[[200,150],[212,186],[248,198],[212,210],[200,246],[188,210],[152,198],[188,186]];
+  pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.closePath(); x.fill();
+  x.fillStyle="#1c1a17"; x.font="700 44px sans-serif"; x.fillText(state.lang==="zh"?"灵光 Lingguang":"Lingguang 灵光",360,190);
+  const wrap=(text,font,maxW,lh,y0,col)=>{x.font=font;x.fillStyle=col;let line="",y=y0;
+    for(const ch of text){ if(x.measureText(line+ch).width>maxW){x.fillText(line,90,y);y+=lh;line=ch;} else line+=ch; }
+    if(line){x.fillText(line,90,y);y+=lh;} return y;};
+  let y=wrap(sparkField(spark,"question")||sparkField(spark,"type"),"700 62px sans-serif",900,84,420,"#1c1a17");
+  y=wrap(sparkField(spark,"thread"),"400 42px sans-serif",900,62,y+50,"#44403a");
+  const r=spark.ratings||{};
+  x.font="600 40px sans-serif"; x.fillStyle="#6d4fc2";
+  x.fillText(`${t("ratingNovelty")} ${t("level_"+(r.novelty||"med"))} · ${t("ratingFeasibility")} ${t("level_"+(r.feasibility||"med"))} · ${t("ratingExcitement")} ${t("level_"+(r.excitement||"med"))}`,90,H-190);
+  x.font="400 34px sans-serif"; x.fillStyle="#8a857c";
+  x.fillText(state.lang==="zh"?"让想法相遇，碰撞出火花 · sirius325.github.io/lingguang-sparks":"Where ideas meet and spark · sirius325.github.io/lingguang-sparks",90,H-110);
+  c.toBlob(async blob=>{
+    const file=new File([blob],"lingguang-spark.png",{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file]}); return; }catch(e){} }
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="lingguang-spark.png"; a.click();
+  },"image/png");
+}
 function setSparkFeedback(id, value) {
   const spark = state.sparks.find(s => s.id === id);
   if (!spark) return;
