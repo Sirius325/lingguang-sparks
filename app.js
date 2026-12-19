@@ -113,7 +113,7 @@ const I18N = {
     dailySave: "存为灵光",
     dailyChange: "换一问",
     dailyAnswered: "今天已回答 ✓ 明天再来",
-    relationTitle: "发现强关联",
+    relationTitle: "发现强关联", duplicateTitle: "发现重复", mergeBtn: "合并", keepBtn: "保留", merged: "已合并",
     relationText: "新想法和「{old}」强关联：{reason}",
     relationCollide: "让它们碰撞",
     duplicateText: "这条和「{old}」很像，可能是重复记录。",
@@ -298,7 +298,7 @@ const I18N = {
     dailySave: "Save as idea",
     dailyChange: "New question",
     dailyAnswered: "Answered today ✓ Come back tomorrow",
-    relationTitle: "Strong connection found",
+    relationTitle: "Strong connection found", duplicateTitle: "Duplicate found", mergeBtn: "Merge", keepBtn: "Keep both", merged: "Merged",
     relationText: "Your new idea connects strongly with \u201c{old}\u201d: {reason}",
     relationCollide: "Collide them",
     duplicateText: "This looks a lot like \u201c{old}\u201d — it may be a duplicate.",
@@ -1023,11 +1023,12 @@ function renderRelation() {
     ? t("duplicateText", { old: oldShort })
     : t("relationText", { old: oldShort, reason: r.reason || "" });
   box.innerHTML = `<section class="card relation">
-    <h2>${escapeHtml(t("relationTitle"))}</h2>
+    <h2>${escapeHtml(t(r.duplicate ? "duplicateTitle" : "relationTitle"))}</h2>
     <p>${escapeHtml(text)}</p>
     <div class="button-row">
-      ${r.duplicate ? "" : `<button type="button" id="relationCollideBtn" class="btn btn-primary btn-small">${escapeHtml(t("relationCollide"))}</button>`}
-      <button type="button" id="relationDismissBtn" class="btn btn-small">${escapeHtml(t("dismiss"))}</button>
+      ${r.duplicate ? `<button type="button" id="relationMergeBtn" class="btn btn-primary btn-small">${escapeHtml(t("mergeBtn"))}</button>` : `<button type="button" id="relationCollideBtn" class="btn btn-primary btn-small">${escapeHtml(t("relationCollide"))}</button>`}
+      ${r.duplicate ? `<button type="button" id="relationDeleteBtn" class="btn btn-danger btn-small">${escapeHtml(t("delete"))}</button>` : ""}
+      <button type="button" id="relationDismissBtn" class="btn btn-small">${escapeHtml(t(r.duplicate ? "keepBtn" : "dismiss"))}</button>
     </div></section>`;
   const cb = $("relationCollideBtn");
   if (cb) cb.addEventListener("click", () => {
@@ -1035,6 +1036,19 @@ function renderRelation() {
     switchTab("sparks");
     collidePicked = new Set([newIdea.id, oldIdea.id]); renderSparks();
     doCollide([newIdea, oldIdea]);
+  });
+  const mb = $("relationMergeBtn");
+  if (mb) mb.addEventListener("click", () => {
+    oldIdea.notes = oldIdea.notes || [];
+    oldIdea.notes.push({ text: ideaText(newIdea), at: Date.now() });
+    if (newIdea.notes) oldIdea.notes.push(...newIdea.notes);
+    state.ideas = state.ideas.filter(i => i.id !== newIdea.id);
+    state.relation = null; saveState(); renderAll(); toast(t("merged"));
+  });
+  const db = $("relationDeleteBtn");
+  if (db) db.addEventListener("click", () => {
+    state.ideas = state.ideas.filter(i => i.id !== newIdea.id);
+    state.relation = null; saveState(); renderAll(); toast(t("ideaDeleted"));
   });
   $("relationDismissBtn").addEventListener("click", () => {
     state.relation = null; saveState(); renderRelation();
@@ -1094,8 +1108,8 @@ function judgePrompt(idea) {
   const cats = CATEGORIES.join(", ");
   const others = state.ideas.filter(i => i.id !== idea.id).slice(0, 40);
   const otherList = others.map(i => `- id=${i.id} ${shortText(ideaText(i).replace(/\s+/g, " "), 80)}`).join("\n");
-  const relZh = others.length ? `\n另外看看它和下面已有想法有没有强关联或几乎重复：只有真正强关联才填 related（宁缺毋滥，没有就 null），几乎重复才填 duplicateOf。\n已有想法：\n${otherList}` : "";
-  const relEn = others.length ? `\nAlso check for a strong connection or near-duplicate among these existing ideas: only report related if truly strong (when in doubt, null); duplicateOf only if near-identical.\nExisting ideas:\n${otherList}` : "";
+  const relZh = others.length ? `\n另外看看它和下面已有想法有没有强关联或几乎重复：先判重复：内容几乎相同或只是换个说法，必须填 duplicateOf 且 related 填 null；related 只给内容不同但能撞出新东西的真正强关联（宁缺毋滥，没有就 null）。\n已有想法：\n${otherList}` : "";
+  const relEn = others.length ? `\nAlso check for a strong connection or near-duplicate among these existing ideas: Check duplicates first: if near-identical or just reworded, set duplicateOf and related null; related only for different ideas that could spark something new (when in doubt, null).\nExisting ideas:\n${otherList}` : "";
   return state.lang === "zh"
     ? `你是「灵光」的想法评判助手。请评判这条想法：\n\n「${ideaText(idea)}」\n\n要求：给出价值判断、理由、风险与盲点、下一步最小行动，并从这些分类中选一个最合适的 category：${cats}（product=产品工具, life=生活, learning=学习成长, work=工作事业, creative=创作, uncategorized=待分类），再给 1–3 个简短标签。${relZh}\n只输出一个 JSON 对象，不要输出任何其他文字，格式：\n{"category":"life","tags":["标签1"],"value":"价值判断","reasons":"理由","risks":"风险与盲点","next":"下一步最小行动","related":{"id":"已有想法id","reason":"关联理由"}或null,"duplicateOf":"已有想法id"或null}`
     : `You are the idea-judgement assistant of Lingguang. Judge this idea:\n\n"${ideaText(idea)}"\n\nGive a value judgement, reasons, risks and blind spots, and the smallest next step. Pick the best category from: ${cats}, and suggest 1-3 short tags.${relEn}\nOutput ONLY one JSON object, no other text, in this shape:\n{"category":"life","tags":["tag1"],"value":"value judgement","reasons":"reasons","risks":"risks and blind spots","next":"smallest next step","related":{"id":"existing idea id","reason":"why connected"} or null,"duplicateOf":"existing idea id" or null}`;
