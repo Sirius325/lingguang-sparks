@@ -5,6 +5,8 @@ const APP_VERSION = "v0.2.0";
 const I18N = {
   zh: {
     tagline: "AI 驱动 · 让想法相遇，碰撞出火花",
+    titleIdeas: "刚刚那一闪，别让它溜走。",
+    titleSparks: "让灵光，撞出火花。",
     settings: "设置",
     firstRun: "灵光是 AI 驱动的想法工具：想法记完就沉底？它让旧想法每天和你重逢，还能选几条撞出新火花。完整体验需要你自己的 API Key（DeepSeek / Kimi / 通义千问 / OpenAI 等任选，点下面按钮只填 Key 即可），之后记录自动分类评判、碰撞用 AI。没 Key 可以先看示例火花、记下自己的想法。下面是示例想法（可删）。数据只存在这个浏览器里，不上传、无账号；请定期导出备份。",
     setupAi: "🔑 填 API Key，开启 AI",
@@ -188,6 +190,8 @@ const I18N = {
   },
   en: {
     tagline: "AI-powered · Where ideas meet and spark new ones",
+    titleIdeas: "That flash you just had — don't let it slip away.",
+    titleSparks: "Let ideas collide into sparks.",
     settings: "Settings",
     firstRun: "Lingguang is an AI-powered idea tool: ideas get buried after you write them down, so it resurfaces one old idea a day and lets you collide a few into new sparks. The full experience needs your own API key (DeepSeek / Kimi / Qwen / OpenAI and more — tap below and paste just the key); then capture auto-classifies and judges, and collisions use AI. No key yet? Browse the example spark and capture your own ideas first. Examples below are deletable. Your data stays in this browser — export backups regularly.",
     setupAi: "🔑 Add API key to enable AI",
@@ -617,7 +621,7 @@ function statusOptions(includeAll) {
 
 function applyStaticI18n() {
   document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
-  $("tagline").textContent = t("tagline");
+  $("pageTitle").textContent = t(state.tab === "sparks" ? "titleSparks" : "titleIdeas");
   $("openSettings").setAttribute("aria-label", t("settings"));
   $("langZh").classList.toggle("active", state.lang === "zh");
   $("langEn").classList.toggle("active", state.lang === "en");
@@ -1060,6 +1064,7 @@ function switchTab(tab, persist = true) {
   $("tabSparks").classList.toggle("active", state.tab === "sparks");
   $("tabIdeas").setAttribute("aria-pressed", String(state.tab === "ideas"));
   $("tabSparks").setAttribute("aria-pressed", String(state.tab === "sparks"));
+  const pt = $("pageTitle"); if (pt) pt.textContent = t(state.tab === "sparks" ? "titleSparks" : "titleIdeas");
   if (state.tab === "sparks" && state.relation && !state.relationSeen) { state.relationSeen = true; const dot = $("sparkDot"); if (dot) dot.hidden = true; }
   if (persist) saveState();
 }
