@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e9">
+<meta name="description" content="Lingguang — where ideas meet, collide, and spark new ones. Local-first idea capture with sparks.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="灵光 Lingguang">
+<meta property="og:description" content="让想法相遇，碰撞出火花。Where ideas meet, collide, and spark new ones. Local-first, bilingual, bring your own AI key.">
+<meta property="og:url" content="https://sirius325.github.io/lingguang-sparks/">
+<meta property="og:image" content="https://sirius325.github.io/lingguang-sparks/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="灵光 Lingguang">
+<meta name="twitter:description" content="让想法相遇，碰撞出火花。Where ideas meet, collide, and spark new ones.">
+<meta name="twitter:image" content="https://sirius325.github.io/lingguang-sparks/og-image.png">
+<title>灵光 Lingguang</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <img class="brand-icon" src="icon.svg" alt="" width="34" height="34">
+    <div>
+      <h1 id="appTitle">灵光 <span class="brand-en">Lingguang</span></h1>
+      <p id="tagline" class="tagline"></p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="lang-toggle" role="group" aria-label="Language / 语言">
+      <button type="button" id="langZh" class="lang-btn">中文</button>
+      <button type="button" id="langEn" class="lang-btn">EN</button>
+    </div>
+    <button type="button" id="openSettings" class="icon-btn" aria-label="Settings">⚙</button>
+  </div>
+</header>
+
+<div id="firstRun" class="notice" hidden>
+  <div class="notice-body">
+    <p id="firstRunText"></p>
+    <p id="firstRunInstall" class="notice-install"></p>
+  </div>
+  <div class="notice-actions">
+    <button type="button" id="installBtn" class="btn btn-primary btn-small" hidden></button>
+    <button type="button" id="dismissFirstRun" class="btn btn-small"></button>
+  </div>
+</div>
+
+<main class="app-main">
+  <!-- Ideas view -->
+  <section id="viewIdeas" class="view" aria-labelledby="tabIdeas">
+    <form id="captureForm" class="card capture">
+      <label id="captureLabel" for="captureText" class="field-label"></label>
+      <textarea id="captureText" rows="3" autocomplete="off"></textarea>
+      <div class="capture-row">
+        <label class="inline-field">
+          <span id="captureCategoryLabel"></span>
+          <select id="captureCategory"></select>
+        </label>
+        <label class="inline-field grow">
+          <span id="captureTagsLabel"></span>
+          <input id="captureTags" type="text" autocomplete="off">
+        </label>
+        <button type="submit" id="captureSave" class="btn btn-primary"></button>
+      </div>
+    </form>
+
+    <section class="card resurface" aria-labelledby="resurfaceTitle">
+      <div class="card-head">
+        <h2 id="resurfaceTitle"></h2>
+        <button type="button" id="randomResurface" class="btn btn-small"></button>
+      </div>
+      <div id="resurfaceBody"></div>
+    </section>
+
+    <section aria-labelledby="ideasTitle">
+      <div class="card-head section-head">
+        <h2 id="ideasTitle"></h2>
+        <button type="button" id="toggleSelectMode" class="btn btn-small"></button>
+      </div>
+      <div class="filters">
+        <input id="searchInput" type="search" autocomplete="off">
+        <select id="filterCategory" aria-label="Category filter"></select>
+        <select id="filterStatus" aria-label="Status filter"></select>
+      </div>
+      <div id="batchBar" class="batch-bar" hidden>
+        <span id="batchCount"></span>
+        <button type="button" id="batchDelete" class="btn btn-danger btn-small"></button>
+        <button type="button" id="batchCancel" class="btn btn-small"></button>
+      </div>
+      <div id="ideaList" class="idea-list"></div>
+    </section>
+  </section>
+
+  <!-- Sparks view -->
+  <section id="viewSparks" class="view" aria-labelledby="tabSparks" hidden>
+    <section class="card">
+      <h2 id="collideTitle"></h2>
+      <p id="collideHint" class="muted"></p>
+      <div id="collideList" class="collide-list"></div>
+      <div class="button-row">
+        <button type="button" id="collideBtn" class="btn btn-primary"></button>
+        <button type="button" id="surpriseBtn" class="btn"></button>
+        <button type="button" id="copyCollidePrompt" class="btn"></button>
+      </div>
+      <p id="aiModeNote" class="muted small"></p>
+      <details class="paste-box">
+        <summary id="pasteSparkSummary"></summary>
+        <textarea id="pasteSparkText" rows="4"></textarea>
+        <button type="button" id="importSparkBtn" class="btn btn-small"></button>
+      </details>
+      <div id="collideResult"></div>
+    </section>
+
+    <section aria-labelledby="sparkHistoryTitle">
+      <div class="card-head section-head">
+        <h2 id="sparkHistoryTitle"></h2>
+      </div>
+      <div id="sparkList" class="spark-list"></div>
+    </section>
+  </section>
+</main>
+
+<nav class="tab-bar" aria-label="Main">
+  <button type="button" id="tabIdeas" class="tab-btn" aria-pressed="true">
+    <span class="tab-icon" aria-hidden="true">✦</span><span id="tabIdeasLabel"></span>
+  </button>
+  <button type="button" id="tabSparks" class="tab-btn" aria-pressed="false">
+    <span class="tab-icon" aria-hidden="true">✺</span><span id="tabSparksLabel"></span>
+  </button>
+</nav>
+
+<!-- Idea detail -->
+<div id="detailOverlay" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="card-head">
+      <h2 id="detailTitle"></h2>
+      <button type="button" id="closeDetail" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<!-- Settings -->
+<div id="settingsOverlay" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="card-head">
+      <h2 id="settingsTitle"></h2>
+      <button type="button" id="closeSettings" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+
+    <h3 id="aiSettingsTitle"></h3>
+    <p id="aiSettingsHelp" class="muted small"></p>
+    <label class="field-label" for="apiBase" id="apiBaseLabel"></label>
+    <input id="apiBase" type="url" placeholder="https://api.openai.com/v1" autocomplete="off">
+    <label class="field-label" for="apiModel" id="apiModelLabel"></label>
+    <input id="apiModel" type="text" placeholder="gpt-4o-mini" autocomplete="off">
+    <label class="field-label" for="apiKey" id="apiKeyLabel"></label>
+    <input id="apiKey" type="password" autocomplete="off">
+    <p id="apiKeyWarning" class="warning small"></p>
+    <div class="button-row">
+      <button type="button" id="saveAiSettings" class="btn btn-primary btn-small"></button>
+      <button type="button" id="clearApiKey" class="btn btn-small"></button>
+    </div>
+
+    <h3 id="dataSettingsTitle"></h3>
+    <p id="dataSettingsHelp" class="muted small"></p>
+    <div class="button-row wrap">
+      <button type="button" id="exportBtn" class="btn btn-small"></button>
+      <label class="btn btn-small file-label">
+        <span id="importLabel"></span>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </label>
+      <button type="button" id="resetDemoBtn" class="btn btn-small"></button>
+      <button type="button" id="clearAllBtn" class="btn btn-danger btn-small"></button>
+    </div>
+
+    <p id="importWarning" class="warning small"></p>
+
+    <h3 id="installTitle"></h3>
+    <div id="installBody" class="muted small help-body"></div>
+    <div class="button-row">
+      <button type="button" id="installBtnSettings" class="btn btn-primary btn-small" hidden></button>
+    </div>
+
+    <h3 id="helpTitle"></h3>
+    <div id="helpBody" class="muted small help-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1373 @@
+"use strict";
+/* Lingguang — local-first idea capture & sparks. No build step, no dependencies. */
+
+const I18N = {
+  zh: {
+    tagline: "让想法相遇，碰撞出火花",
+    settings: "设置",
+    firstRun: "欢迎来到灵光。这里的示例想法是虚构的演示数据，你可以删掉。你的想法只存在这个浏览器里，不会上传到任何服务器；没有账号、没有云同步，清除浏览器数据会删掉它们，请定期在设置里导出备份。",
+    gotIt: "知道了",
+    captureLabel: "记一条灵光",
+    category: "分类",
+    tags: "标签（逗号分隔，可选）",
+    tagsPlaceholder: "如：社区, 习惯",
+    saveIdea: "保存",
+    resurfaceTitle: "今日重温",
+    randomOne: "随机一条",
+    backToToday: "回到今日",
+    ideasTitle: "我的灵光",
+    selectMode: "多选",
+    exitSelectMode: "退出多选",
+    searchPlaceholder: "搜索想法…",
+    allCategories: "全部分类",
+    allStatuses: "全部状态",
+    selectedCount: "已选 {n} 条",
+    batchDelete: "批量删除",
+    cancel: "取消",
+    emptyIdeas: "还没有灵光。把刚才闪过的那个念头写下来吧。",
+    emptyFiltered: "没有符合条件的灵光，换个筛选试试。",
+    demoBadge: "示例",
+    fromSpark: "由火花诞生",
+    delete: "删除",
+    openDetail: "打开详情",
+    confirmDeleteIdea: "删除这条灵光？此操作不可撤销。",
+    confirmBatchDelete: "删除选中的 {n} 条灵光？此操作不可撤销。",
+    ideaSaved: "已保存 ✦",
+    ideaDeleted: "已删除",
+    batchDeleted: "已删除 {n} 条",
+    cat_auto: "✦ 自动",
+    cat_product: "产品工具",
+    cat_life: "生活",
+    cat_learning: "学习成长",
+    cat_work: "工作事业",
+    cat_creative: "创作",
+    cat_uncategorized: "待分类",
+    status_fresh: "灵光一闪",
+    status_exploring: "待探索",
+    status_progress: "进行中",
+    status_landed: "已落地",
+    status_dropped: "已放弃",
+    collideTitle: "让想法碰撞",
+    collideHint: "选 2–5 条灵光，看看它们能撞出什么新问题。",
+    collide: "碰撞出火花",
+    surprise: "随便撞一组",
+    copyPrompt: "复制 AI 提示词",
+    aiModeOn: "已配置 AI：将调用你自己的模型生成火花。",
+    aiModeOff: "未配置 AI：将用本地启发式生成火花草稿；也可以复制提示词到任意 AI，再把结果粘贴回来。",
+    pasteSparkSummary: "把 AI 的结果粘贴回来",
+    pasteSparkPlaceholder: "把 AI 返回的 JSON 或文字粘贴到这里（需先在上方选中参与碰撞的灵光）…",
+    importSpark: "导入为火花",
+    sparkHistory: "火花历史",
+    emptySparks: "还没有火花。选两条灵光，撞一下试试。",
+    needTwoIdeas: "至少需要 2 条灵光才能碰撞。",
+    pickRange: "请选择 2–5 条灵光。",
+    maxPick: "最多选 5 条。",
+    sparkType: "碰撞类型",
+    commonThread: "共同线 / 矛盾",
+    reasoning: "推理链",
+    newQuestion: "新问题",
+    ratingNovelty: "新颖",
+    ratingFeasibility: "可行",
+    ratingExcitement: "兴奋",
+    level_low: "低",
+    level_med: "中",
+    level_high: "高",
+    fromIdeas: "来自",
+    lightUp: "点亮",
+    letGoOut: "熄灭",
+    saveAsIdea: "存为新灵光",
+    savedAsIdea: "已存为灵光",
+    confirmDeleteSpark: "删除这朵火花？参与碰撞的灵光不会被删除。",
+    sparkDeleted: "火花已删除",
+    sparkSavedIdea: "已存为新灵光，血缘已记录 ✦",
+    noSparkTitle: "这次没有撞出火花",
+    localDraft: "本地草稿",
+    aiGenerated: "AI 生成",
+    imported: "手动导入",
+    detailTitle: "灵光详情",
+    ideaText: "想法",
+    status: "状态",
+    lineage: "血缘",
+    lineageParents: "由这朵火花的母灵光诞生：",
+    judgement: "AI 评判",
+    judgeValue: "价值判断",
+    judgeReasons: "理由",
+    judgeRisks: "风险与盲点",
+    judgeNext: "下一步最小行动",
+    aiJudge: "AI 分类 + 评判",
+    copyJudgePrompt: "复制评判提示词",
+    pasteJudgeSummary: "把 AI 评判结果粘贴回来",
+    pasteJudgePlaceholder: "把 AI 返回的 JSON 或文字粘贴到这里…",
+    importJudge: "导入评判",
+    notes: "感想时间线",
+    addNotePlaceholder: "追加一条感想…",
+    addNote: "追加",
+    saveChanges: "保存修改",
+    changesSaved: "已保存",
+    settingsTitle: "设置",
+    aiSettings: "AI 设置（可选）",
+    aiSettingsHelp: "填入任意 OpenAI 兼容接口。没有 Key 也能用：复制提示词到任意 AI 对话，再把结果粘贴回来。",
+    apiBase: "接口地址（Base URL）",
+    apiModel: "模型名",
+    apiKey: "API Key",
+    apiKeyWarning: "⚠ Key 只保存在这个浏览器的 localStorage 里，不会随导出文件带走，也不会发给除你填写的接口之外的任何地方。浏览器直连意味着 Key 存在本机：请使用低额度、可随时吊销的 Key，不要分享给任何人，也不要在公用电脑上保存。",
+    saveAi: "保存 AI 设置",
+    clearKey: "清除 Key",
+    aiSaved: "AI 设置已保存",
+    keyCleared: "Key 已清除",
+    dataSettings: "数据",
+    dataHelp: "所有数据只存在这个浏览器里，没有账号、没有云同步。清除站点数据会删掉全部灵光和火花，请定期导出备份；换设备时用导出/导入搬家。",
+    exportData: "导出 JSON",
+    importData: "导入 JSON",
+    resetDemo: "恢复示例数据",
+    clearAll: "清空全部数据",
+    confirmImport: "导入会替换当前全部灵光和火花。只导入你自己导出、你信任的备份文件，继续？",
+    confirmReset: "恢复示例数据会替换当前全部灵光和火花，继续？",
+    confirmClear: "清空全部灵光和火花？此操作不可撤销（API Key 不受影响，可在上方单独清除）。",
+    importedOk: "导入成功",
+    importFailed: "导入失败：文件格式不正确。",
+    resetOk: "已恢复示例数据",
+    clearedOk: "已清空",
+    helpTitle: "怎么用",
+    help1: "1. 在「灵光」页随手记录想法，分类默认自动判断，你手动改过的不会被覆盖。",
+    help2: "2. 每天回来重温一条旧想法，或随机抽一条，让它和今天的你相遇。",
+    help3: "3. 在「火花」页选 2–5 条想法碰撞，看新颖 / 可行 / 兴奋评级，把有感觉的火花存为新灵光。",
+    help4: "4. 可选：在设置里填你自己的 AI API Key，获得 AI 分类、评判和碰撞；不填也能用复制提示词的方式。",
+    installTitle: "安装到手机 / 电脑",
+    installIntro: "把灵光装到主屏幕，点图标就能打开，还能离线记录：",
+    installAndroid: "安卓（Chrome）：点浏览器右上角菜单 ⋮，选「安装应用」或「添加到主屏幕」。",
+    installIos: "iPhone / iPad（Safari）：点分享按钮，选「添加到主屏幕」。",
+    installDesktop: "电脑（Chrome / Edge）：点地址栏右侧的安装图标，或菜单里的「安装灵光」。",
+    installBtn: "安装灵光",
+    installAlready: "你已经在用安装版打开灵光了 ✦",
+    installDone: "安装完成，去主屏幕找灵光吧 ✦",
+    firstRunInstall: "小提示：可以把灵光装到手机主屏幕，点图标就能打开、离线也能记。方法在设置（⚙）的「安装到手机 / 电脑」里。",
+    importWarning: "导入只应使用你自己导出、你信任的备份文件；来历不明的文件不要导入。",
+    promptCopied: "提示词已复制，去任意 AI 里粘贴吧",
+    copyFailed: "复制失败，请长按手动复制。",
+    aiWorking: "AI 思考中…",
+    aiErrorNetwork: "调用失败：网络错误或该接口不允许浏览器直连（CORS）。可以换一个支持浏览器调用的接口，或用复制提示词的方式。",
+    aiErrorAuth: "调用失败：Key 无效或没有权限（401/403），请检查 Key 和模型名。",
+    aiErrorGeneric: "调用失败：{msg}",
+    aiBadJson: "AI 返回的内容无法解析，请重试，或复制提示词到 AI 对话里手动处理。",
+    needAiConfig: "请先在设置里填接口地址、模型名和 API Key。",
+    importedSparkOk: "火花已导入 ✦",
+    importedJudgeOk: "评判已导入",
+    pasteEmpty: "请先粘贴内容。",
+    close: "关闭",
+    tabIdeas: "灵光",
+    tabSparks: "火花",
+    localTypeCross: "跨界嫁接",
+    localTypeDeepen: "同域深化",
+    localTypeTension: "张力对撞",
+    localThreadOverlap: "它们共享关键词「{kw}」，却指向不同的做法——把两者叠在一起会发生什么？",
+    localThreadCategories: "一条属于「{a}」，另一条属于「{b}」。把 {a} 的做法搬到 {b} 的场景里，可能长出新东西。",
+    localThreadSame: "它们都在谈「{a}」，但角度不同：一个偏想法，一个偏行动。合起来也许正好是一个完整的闭环。",
+    localReasoning: "「{a}」提供了出发点，「{b}」提供了另一个支点。两者之间缺的不是更多想法，而是一个能同时满足两边的最小实验。",
+    localQuestion1: "如果只能用一个周末验证这两条想法共同指向的那件事，你会做什么？",
+    localQuestion2: "把「{a}」的方法用在「{b}」的问题上，第一步是什么？",
+    localQuestion3: "这两条想法里，哪一条是另一条一直缺的那个条件？",
+    promptWithIdea1: "「{s}」——它今天想和哪条旧想法见面？",
+    promptWithIdea2: "如果「{s}」是对的，接下来会发生什么？",
+    promptWithIdea3: "把「{s}」再往前推一步，会变成什么？",
+    promptGeneric1: "刚才闪过的那个念头，别让它跑了…",
+    promptGeneric2: "有什么事，你一直觉得「应该有人做」？",
+    promptGeneric3: "今天遇到的哪个小麻烦，值得被重新设计？",
+    promptGeneric4: "如果不用考虑面子，你最想试什么？",
+    promptGeneric5: "哪个旧想法，值得今天再看一眼？",
+    promptGeneric6: "把两个不相干的东西放在一起，会发生什么？"
+  },
+  en: {
+    tagline: "Where ideas meet and spark new ones",
+    settings: "Settings",
+    firstRun: "Welcome to Lingguang. The example ideas are invented demo data — feel free to delete them. Your ideas live only in this browser and are never uploaded anywhere. There is no account and no sync, and clearing site data deletes them, so export a backup from Settings regularly.",
+    gotIt: "Got it",
+    captureLabel: "Capture a spark of an idea",
+    category: "Category",
+    tags: "Tags (comma-separated, optional)",
+    tagsPlaceholder: "e.g. community, habits",
+    saveIdea: "Save",
+    resurfaceTitle: "Resurface today",
+    randomOne: "Random one",
+    backToToday: "Back to today",
+    ideasTitle: "My ideas",
+    selectMode: "Select",
+    exitSelectMode: "Exit select",
+    searchPlaceholder: "Search ideas…",
+    allCategories: "All categories",
+    allStatuses: "All statuses",
+    selectedCount: "{n} selected",
+    batchDelete: "Delete selected",
+    cancel: "Cancel",
+    emptyIdeas: "No ideas yet. Write down that thought that just flashed by.",
+    emptyFiltered: "Nothing matches. Try a different filter.",
+    demoBadge: "Demo",
+    fromSpark: "Born from a spark",
+    delete: "Delete",
+    openDetail: "Open details",
+    confirmDeleteIdea: "Delete this idea? This cannot be undone.",
+    confirmBatchDelete: "Delete the {n} selected ideas? This cannot be undone.",
+    ideaSaved: "Saved ✦",
+    ideaDeleted: "Deleted",
+    batchDeleted: "Deleted {n} ideas",
+    cat_auto: "✦ Auto",
+    cat_product: "Product & tools",
+    cat_life: "Life",
+    cat_learning: "Learning",
+    cat_work: "Work",
+    cat_creative: "Creative",
+    cat_uncategorized: "Uncategorized",
+    status_fresh: "Fresh spark",
+    status_exploring: "Exploring",
+    status_progress: "In progress",
+    status_landed: "Landed",
+    status_dropped: "Dropped",
+    collideTitle: "Collide ideas",
+    collideHint: "Pick 2–5 ideas and see what new question they spark.",
+    collide: "Make a spark",
+    surprise: "Surprise me",
+    copyPrompt: "Copy AI prompt",
+    aiModeOn: "AI is configured: sparks will use your own model.",
+    aiModeOff: "No AI configured: sparks are local heuristic drafts. Or copy the prompt to any AI and paste the result back.",
+    pasteSparkSummary: "Paste an AI result back",
+    pasteSparkPlaceholder: "Paste the JSON or text your AI returned (first select the ideas above)…",
+    importSpark: "Import as spark",
+    sparkHistory: "Spark history",
+    emptySparks: "No sparks yet. Pick two ideas and collide them.",
+    needTwoIdeas: "You need at least 2 ideas to collide.",
+    pickRange: "Please pick 2–5 ideas.",
+    maxPick: "Pick at most 5.",
+    sparkType: "Collision type",
+    commonThread: "Common thread / tension",
+    reasoning: "Reasoning chain",
+    newQuestion: "New question",
+    ratingNovelty: "Novelty",
+    ratingFeasibility: "Feasibility",
+    ratingExcitement: "Excitement",
+    level_low: "Low",
+    level_med: "Med",
+    level_high: "High",
+    fromIdeas: "From",
+    lightUp: "Light up",
+    letGoOut: "Let go out",
+    saveAsIdea: "Save as idea",
+    savedAsIdea: "Saved as idea",
+    confirmDeleteSpark: "Delete this spark? The parent ideas will not be deleted.",
+    sparkDeleted: "Spark deleted",
+    sparkSavedIdea: "Saved as a new idea, lineage recorded ✦",
+    noSparkTitle: "No spark this time",
+    localDraft: "Local draft",
+    aiGenerated: "AI generated",
+    imported: "Imported",
+    detailTitle: "Idea details",
+    ideaText: "Idea",
+    status: "Status",
+    lineage: "Lineage",
+    lineageParents: "Born from a spark of these parent ideas:",
+    judgement: "AI judgement",
+    judgeValue: "Value",
+    judgeReasons: "Reasons",
+    judgeRisks: "Risks & blind spots",
+    judgeNext: "Smallest next step",
+    aiJudge: "AI classify + judge",
+    copyJudgePrompt: "Copy judge prompt",
+    pasteJudgeSummary: "Paste an AI judgement back",
+    pasteJudgePlaceholder: "Paste the JSON or text your AI returned…",
+    importJudge: "Import judgement",
+    notes: "Reflections",
+    addNotePlaceholder: "Add a reflection…",
+    addNote: "Add",
+    saveChanges: "Save changes",
+    changesSaved: "Saved",
+    settingsTitle: "Settings",
+    aiSettings: "AI settings (optional)",
+    aiSettingsHelp: "Use any OpenAI-compatible API. No key? Copy a prompt into any AI chat and paste the result back.",
+    apiBase: "Base URL",
+    apiModel: "Model",
+    apiKey: "API key",
+    apiKeyWarning: "⚠ Your key is stored only in this browser's localStorage, is never included in exports, and is sent nowhere except the endpoint you configured. Browser-direct calls keep the key on this device: use a low-quota, revocable key, never share it with anyone, and don't save it on shared computers.",
+    saveAi: "Save AI settings",
+    clearKey: "Clear key",
+    aiSaved: "AI settings saved",
+    keyCleared: "Key cleared",
+    dataSettings: "Data",
+    dataHelp: "Everything lives in this browser only — no account, no cloud sync. Clearing site data deletes all ideas and sparks, so export backups regularly; use export/import to move between devices.",
+    exportData: "Export JSON",
+    importData: "Import JSON",
+    resetDemo: "Reset demo data",
+    clearAll: "Clear all data",
+    confirmImport: "Importing replaces all current ideas and sparks. Only import a backup you exported yourself and trust. Continue?",
+    confirmReset: "Resetting demo data replaces all current ideas and sparks. Continue?",
+    confirmClear: "Clear all ideas and sparks? This cannot be undone. (Your API key is unaffected; clear it separately above.)",
+    importedOk: "Import successful",
+    importFailed: "Import failed: invalid file format.",
+    resetOk: "Demo data restored",
+    clearedOk: "Cleared",
+    helpTitle: "How it works",
+    help1: "1. Capture ideas on the Ideas tab. Categories are auto-detected by default; anything you set by hand is never overwritten.",
+    help2: "2. Resurface one old idea a day, or draw a random one, and let it meet who you are today.",
+    help3: "3. On the Sparks tab, collide 2–5 ideas, check novelty / feasibility / excitement, and save the sparks that glow as new ideas.",
+    help4: "4. Optional: add your own AI API key in Settings for AI classification, judgement, and collisions — or use copy-prompt mode without a key.",
+    installTitle: "Install on phone / computer",
+    installIntro: "Install Lingguang to your home screen to open it with one tap and capture ideas offline:",
+    installAndroid: "Android (Chrome): tap the browser menu ⋮ and choose \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.",
+    installIos: "iPhone / iPad (Safari): tap Share, then \u201cAdd to Home Screen\u201d.",
+    installDesktop: "Computer (Chrome / Edge): click the install icon in the address bar, or \u201cInstall Lingguang\u201d in the menu.",
+    installBtn: "Install Lingguang",
+    installAlready: "You are already using the installed app ✦",
+    installDone: "Installed — find Lingguang on your home screen ✦",
+    firstRunInstall: "Tip: install Lingguang to your home screen for one-tap access and offline capture. Steps are in Settings (⚙) under \u201cInstall on phone / computer\u201d.",
+    importWarning: "Only import backup files you exported yourself and trust; never import a file from an unknown source.",
+    promptCopied: "Prompt copied — paste it into any AI",
+    copyFailed: "Copy failed. Please copy manually.",
+    aiWorking: "AI is thinking…",
+    aiErrorNetwork: "Request failed: network error, or this API doesn't allow browser-direct calls (CORS). Try a browser-friendly provider, or use copy-prompt mode.",
+    aiErrorAuth: "Request failed: invalid key or no permission (401/403). Check your key and model name.",
+    aiErrorGeneric: "Request failed: {msg}",
+    aiBadJson: "Couldn't parse the AI response. Try again, or copy the prompt into an AI chat and handle it manually.",
+    needAiConfig: "Fill in base URL, model, and API key in Settings first.",
+    importedSparkOk: "Spark imported ✦",
+    importedJudgeOk: "Judgement imported",
+    pasteEmpty: "Paste something first.",
+    close: "Close",
+    tabIdeas: "Ideas",
+    tabSparks: "Sparks",
+    localTypeCross: "Cross-pollination",
+    localTypeDeepen: "Deepen the field",
+    localTypeTension: "Productive tension",
+    localThreadOverlap: "They share the keyword “{kw}” yet point to different moves — what happens if you stack them?",
+    localThreadCategories: "One is about “{a}”, the other about “{b}”. Moving the {a} approach into the {b} setting might grow something new.",
+    localThreadSame: "Both live in “{a}” but from different angles — one is the idea, the other the action. Together they might form a complete loop.",
+    localReasoning: "“{a}” gives a starting point and “{b}” gives another foothold. What's missing isn't more ideas, but one small experiment that satisfies both.",
+    localQuestion1: "If you had one weekend to test what these ideas point to together, what would you do?",
+    localQuestion2: "Apply the method of “{a}” to the problem in “{b}” — what's the first step?",
+    localQuestion3: "Which of these ideas is the missing condition the other one has been waiting for?",
+    promptWithIdea1: "“{s}” — which old idea should it meet today?",
+    promptWithIdea2: "If “{s}” is right, what happens next?",
+    promptWithIdea3: "Push “{s}” one step further — what does it become?",
+    promptGeneric1: "That thought that just flashed by — don't let it escape…",
+    promptGeneric2: "What keeps making you think “someone should build this”?",
+    promptGeneric3: "Which small annoyance today deserves a redesign?",
+    promptGeneric4: "If embarrassment weren't a factor, what would you try?",
+    promptGeneric5: "Which old idea deserves another look today?",
+    promptGeneric6: "What happens when you put two unrelated things side by side?"
+  }
+};
+
+const CATEGORIES = ["product", "life", "learning", "work", "creative", "uncategorized"];
+const STATUSES = ["fresh", "exploring", "progress", "landed", "dropped"];
+const STORE_KEY = "lingguang.v1";
+const API_KEY_STORE = "lingguang.apiKey";
+
+function seedData() {
+  const now = Date.now();
+  const day = 86400000;
+  const mk = (id, zh, en, category, tagsZh, tagsEn, status, daysAgo) => ({
+    id, text: "", textZh: zh, textEn: en, category, categoryManual: false,
+    tags: [], tagsZh, tagsEn, status, isSeed: true, parents: [], notes: [],
+    judgement: null, createdAt: now - daysAgo * day, updatedAt: now - daysAgo * day
+  });
+  const ideas = [
+    mk("seed-tool-library",
+      "小区工具图书馆：电钻、梯子这些一年用两次的东西，邻居之间共享借用，扫码登记就行。",
+      "A neighborhood tool library: drills and ladders get used twice a year — neighbors could share them with a simple QR-code checkout.",
+      "life", ["社区", "共享"], ["community", "sharing"], "exploring", 6),
+    mk("seed-walking-meetings",
+      "把一对一会议改成散步会议：边走边聊，想法好像流动得更快，也不用盯着屏幕。",
+      "Turn one-on-one meetings into walking meetings: ideas seem to flow faster on foot, and nobody stares at a screen.",
+      "work", ["会议", "习惯"], ["meetings", "habits"], "fresh", 5),
+    mk("seed-leftover-recipes",
+      "剩菜盲盒食谱：输入冰箱里剩的三种食材，生成一道没做过的新菜，专治“不知道吃什么”。",
+      "Leftover mystery-box recipes: enter three things left in the fridge and get a dish you've never cooked — a cure for “what's for dinner?”",
+      "creative", ["做饭", "随机"], ["cooking", "random"], "fresh", 4),
+    mk("seed-plant-swap",
+      "出差浇花互助：邻居之间轮流照看植物，附带一张“植物性格卡”，写清它喜欢什么。",
+      "Plant-watering swap for trips: neighbors take turns caring for each other's plants, with a little “plant personality card” for each one.",
+      "life", ["社区", "植物"], ["community", "plants"], "exploring", 3),
+    mk("seed-teach-to-learn",
+      "学任何东西都先准备教给别人：用“下周要讲给朋友听”倒逼自己把概念真正弄懂。",
+      "Learn anything by preparing to teach it: “I have to explain this to a friend next week” forces real understanding.",
+      "learning", ["学习方法"], ["learning"], "progress", 2),
+    mk("seed-quiet-hours",
+      "通知静默时段：晚上九点后所有非紧急通知自动攒到明早，像给手机也设一个下班时间。",
+      "Quiet hours for notifications: after 9pm, everything non-urgent waits until morning — like giving your phone an end to its workday.",
+      "product", ["专注", "手机"], ["focus", "phone"], "fresh", 1)
+  ];
+  const sparks = [{
+    id: "seed-spark-1",
+    parentIds: ["seed-tool-library", "seed-plant-swap"],
+    isSeed: true,
+    typeZh: "同域深化", typeEn: "Deepen the field",
+    threadZh: "两个想法都在说同一件事：社区里闲置的资源和闲置的善意，只差一个轻量的登记方式就能流动起来。",
+    threadEn: "Both ideas say the same thing: idle resources and idle goodwill in a neighborhood just need a lightweight way to be registered before they can flow.",
+    reasoningZh: "工具图书馆解决“物”的共享，浇花互助解决“时间”的共享。把两者合成一个社区互助板，借东西的人顺手就能接一个浇花任务，信任在小事里累积。",
+    reasoningEn: "The tool library shares things; the plant swap shares time. Merge them into one neighborhood help board and borrowing a drill naturally leads to watering a plant — trust accumulates through small favors.",
+    questionZh: "如果社区互助板只能先上线一个功能，你会选借物还是互助任务？为什么？",
+    questionEn: "If a neighborhood help board could launch with only one feature, would you pick borrowing things or help tasks — and why?",
+    ratings: { novelty: "med", feasibility: "high", excitement: "med" },
+    feedback: null, source: "seed", savedIdeaId: null,
+    createdAt: now - 12 * 3600000
+  }];
+  return { ideas, sparks };
+}
+
+function defaultState() {
+  const browserLang = (typeof navigator !== "undefined" && navigator.language || "zh").toLowerCase();
+  const seed = seedData();
+  return {
+    lang: browserLang.startsWith("zh") ? "zh" : "en",
+    tab: "ideas",
+    ideas: seed.ideas,
+    sparks: seed.sparks,
+    settings: { base: "", model: "" },
+    firstRunDismissed: false
+  };
+}
+
+let state = defaultState();
+let selectMode = false;
+let selectedIdeaIds = new Set();
+let collidePicked = new Set();
+let resurfaceId = null;
+let resurfaceIsRandom = false;
+let detailIdeaId = null;
+let deferredInstallPrompt = null;
+
+function isStandalone() {
+  try {
+    return window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+  } catch (e) { return false; }
+}
+function renderInstallGuide() {
+  const standalone = isStandalone();
+  $("installTitle").textContent = t("installTitle");
+  const lines = standalone
+    ? [t("installAlready")]
+    : [t("installIntro"), t("installAndroid"), t("installIos"), t("installDesktop")];
+  $("installBody").innerHTML = lines.map(s => `<p>${escapeHtml(s)}</p>`).join("");
+  const showBtn = Boolean(deferredInstallPrompt) && !standalone;
+  $("installBtn").hidden = !showBtn;
+  $("installBtn").textContent = t("installBtn");
+  $("installBtnSettings").hidden = !showBtn;
+  $("installBtnSettings").textContent = t("installBtn");
+  $("firstRunInstall").textContent = standalone ? "" : t("firstRunInstall");
+  $("firstRunInstall").hidden = standalone;
+}
+async function promptInstall() {
+  if (!deferredInstallPrompt) return;
+  const promptEvent = deferredInstallPrompt;
+  deferredInstallPrompt = null;
+  renderInstallGuide();
+  try {
+    promptEvent.prompt();
+    const choice = await promptEvent.userChoice;
+    if (choice && choice.outcome === "accepted") toast(t("installDone"));
+  } catch (e) { /* user dismissed or browser declined */ }
+}
+const sessionPrompt = {};
+
+function t(key, vars) {
+  let s = (I18N[state.lang] && I18N[state.lang][key]) || I18N.zh[key] || key;
+  if (vars) for (const k of Object.keys(vars)) s = s.replace("{" + k + "}", String(vars[k]));
+  return s;
+}
+function uid() { return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); }
+function escapeHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function ideaText(idea) {
+  if (idea.isSeed) return state.lang === "zh" ? (idea.textZh || idea.text) : (idea.textEn || idea.text);
+  return idea.text || "";
+}
+function ideaTags(idea) {
+  if (idea.isSeed && (!idea.tags || idea.tags.length === 0)) {
+    return state.lang === "zh" ? (idea.tagsZh || []) : (idea.tagsEn || []);
+  }
+  return idea.tags || [];
+}
+function sparkField(spark, field) {
+  if (spark.isSeed) {
+    const v = state.lang === "zh" ? spark[field + "Zh"] : spark[field + "En"];
+    if (v) return v;
+  }
+  return spark[field] || "";
+}
+function shortText(s, n) {
+  s = String(s || "").trim();
+  return s.length > n ? s.slice(0, n) + "…" : s;
+}
+function formatDate(ts) {
+  try {
+    return new Date(ts).toLocaleDateString(state.lang === "zh" ? "zh-CN" : "en-US",
+      { month: "short", day: "numeric" });
+  } catch (e) { return ""; }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && Array.isArray(parsed.ideas) && Array.isArray(parsed.sparks)) {
+      state = Object.assign(defaultState(), parsed);
+      state.settings = Object.assign({ base: "", model: "" }, parsed.settings || {});
+    }
+  } catch (e) { /* corrupted storage: keep defaults */ }
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage full/blocked */ }
+}
+function getApiKey() {
+  try { return localStorage.getItem(API_KEY_STORE) || ""; } catch (e) { return ""; }
+}
+function setApiKey(k) {
+  try {
+    if (k) localStorage.setItem(API_KEY_STORE, k);
+    else localStorage.removeItem(API_KEY_STORE);
+  } catch (e) { /* ignore */ }
+}
+function aiConfigured() {
+  return Boolean(state.settings.base && state.settings.model && getApiKey());
+}
+
+/* Local keyword heuristic for auto-classification (manual choice is never overwritten). */
+const CATEGORY_KEYWORDS = {
+  product: ["app", "工具", "软件", "产品", "网站", "功能", "通知", "手机", "tool", "software", "product", "website", "feature", "notification", "phone", "platform"],
+  life: ["社区", "邻居", "家里", "做饭", "健康", "运动", "旅行", "植物", "neighborhood", "community", "home", "cooking", "health", "travel", "plant", "family"],
+  learning: ["学习", "读书", "课程", "练习", "教", "learn", "study", "book", "course", "practice", "teach", "reading"],
+  work: ["工作", "会议", "团队", "客户", "项目", "meeting", "team", "client", "project", "work", "business", "startup"],
+  creative: ["写", "画", "音乐", "故事", "设计", "视频", "write", "draw", "music", "story", "design", "video", "poem", "recipe"]
+};
+function classifyLocally(text) {
+  const lower = String(text || "").toLowerCase();
+  let best = "uncategorized", bestScore = 0;
+  for (const cat of Object.keys(CATEGORY_KEYWORDS)) {
+    let score = 0;
+    for (const kw of CATEGORY_KEYWORDS[cat]) if (lower.includes(kw)) score++;
+    if (score > bestScore) { bestScore = score; best = cat; }
+  }
+  return best;
+}
+
+/* ---------- Prompt line: generated fresh per session, frozen, hides while typing (placeholder) ---------- */
+function generatePromptLine() {
+  if (sessionPrompt[state.lang]) return sessionPrompt[state.lang];
+  const pool = [];
+  const userIdeas = state.ideas.filter(i => ideaText(i).trim());
+  if (userIdeas.length) {
+    const pick = userIdeas[Math.floor(Math.random() * userIdeas.length)];
+    const snippet = shortText(ideaText(pick).replace(/\s+/g, " "), state.lang === "zh" ? 16 : 42);
+    pool.push(t("promptWithIdea1", { s: snippet }));
+    pool.push(t("promptWithIdea2", { s: snippet }));
+    pool.push(t("promptWithIdea3", { s: snippet }));
+  }
+  for (let i = 1; i <= 6; i++) pool.push(t("promptGeneric" + i));
+  sessionPrompt[state.lang] = pool[Math.floor(Math.random() * pool.length)];
+  return sessionPrompt[state.lang];
+}
+
+/* ---------- Rendering ---------- */
+const $ = id => document.getElementById(id);
+
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => { el.hidden = true; }, 2600);
+}
+
+function categoryOptions(includeAuto, includeAll) {
+  let html = "";
+  if (includeAll) html += `<option value="">${escapeHtml(t("allCategories"))}</option>`;
+  if (includeAuto) html += `<option value="auto">${escapeHtml(t("cat_auto"))}</option>`;
+  for (const c of CATEGORIES) html += `<option value="${c}">${escapeHtml(t("cat_" + c))}</option>`;
+  return html;
+}
+function statusOptions(includeAll) {
+  let html = "";
+  if (includeAll) html += `<option value="">${escapeHtml(t("allStatuses"))}</option>`;
+  for (const s of STATUSES) html += `<option value="${s}">${escapeHtml(t("status_" + s))}</option>`;
+  return html;
+}
+
+function applyStaticI18n() {
+  document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+  $("tagline").textContent = t("tagline");
+  $("openSettings").setAttribute("aria-label", t("settings"));
+  $("langZh").classList.toggle("active", state.lang === "zh");
+  $("langEn").classList.toggle("active", state.lang === "en");
+  $("firstRunText").textContent = t("firstRun");
+  $("dismissFirstRun").textContent = t("gotIt");
+  $("firstRun").hidden = Boolean(state.firstRunDismissed);
+  $("captureLabel").textContent = t("captureLabel");
+  $("captureText").placeholder = generatePromptLine();
+  $("captureCategoryLabel").textContent = t("category");
+  $("captureTagsLabel").textContent = t("tags");
+  $("captureTags").placeholder = t("tagsPlaceholder");
+  $("captureSave").textContent = t("saveIdea");
+  const prevCat = $("captureCategory").value || "auto";
+  $("captureCategory").innerHTML = categoryOptions(true, false);
+  $("captureCategory").value = prevCat;
+  $("resurfaceTitle").textContent = resurfaceIsRandom ? t("randomOne") : t("resurfaceTitle");
+  $("randomResurface").textContent = resurfaceIsRandom ? t("backToToday") : t("randomOne");
+  $("ideasTitle").textContent = t("ideasTitle");
+  $("toggleSelectMode").textContent = selectMode ? t("exitSelectMode") : t("selectMode");
+  $("searchInput").placeholder = t("searchPlaceholder");
+  const fc = $("filterCategory").value, fs = $("filterStatus").value;
+  $("filterCategory").innerHTML = categoryOptions(false, true);
+  $("filterCategory").value = fc;
+  $("filterStatus").innerHTML = statusOptions(true);
+  $("filterStatus").value = fs;
+  $("batchDelete").textContent = t("batchDelete");
+  $("batchCancel").textContent = t("cancel");
+  $("collideTitle").textContent = t("collideTitle");
+  $("collideHint").textContent = t("collideHint");
+  $("collideBtn").textContent = t("collide");
+  $("surpriseBtn").textContent = t("surprise");
+  $("copyCollidePrompt").textContent = t("copyPrompt");
+  $("aiModeNote").textContent = aiConfigured() ? t("aiModeOn") : t("aiModeOff");
+  $("pasteSparkSummary").textContent = t("pasteSparkSummary");
+  $("pasteSparkText").placeholder = t("pasteSparkPlaceholder");
+  $("importSparkBtn").textContent = t("importSpark");
+  $("sparkHistoryTitle").textContent = t("sparkHistory");
+  $("tabIdeasLabel").textContent = t("tabIdeas");
+  $("tabSparksLabel").textContent = t("tabSparks");
+  $("settingsTitle").textContent = t("settingsTitle");
+  $("aiSettingsTitle").textContent = t("aiSettings");
+  $("aiSettingsHelp").textContent = t("aiSettingsHelp");
+  $("apiBaseLabel").textContent = t("apiBase");
+  $("apiModelLabel").textContent = t("apiModel");
+  $("apiKeyLabel").textContent = t("apiKey");
+  $("apiKeyWarning").textContent = t("apiKeyWarning");
+  $("saveAiSettings").textContent = t("saveAi");
+  $("clearApiKey").textContent = t("clearKey");
+  $("dataSettingsTitle").textContent = t("dataSettings");
+  $("dataSettingsHelp").textContent = t("dataHelp");
+  $("exportBtn").textContent = t("exportData");
+  $("importLabel").textContent = t("importData");
+  $("resetDemoBtn").textContent = t("resetDemo");
+  $("clearAllBtn").textContent = t("clearAll");
+  $("importWarning").textContent = t("importWarning");
+  renderInstallGuide();
+  $("helpTitle").textContent = t("helpTitle");
+  $("helpBody").innerHTML = [1, 2, 3, 4].map(i => `<p>${escapeHtml(t("help" + i))}</p>`).join("");
+  $("closeDetail").setAttribute("aria-label", t("close"));
+  $("closeSettings").setAttribute("aria-label", t("close"));
+}
+
+function ideaMetaHtml(idea) {
+  const chips = [`<span class="chip status">${escapeHtml(t("status_" + idea.status))}</span>`,
+    `<span class="chip">${escapeHtml(t("cat_" + idea.category))}</span>`];
+  for (const tag of ideaTags(idea)) chips.push(`<span class="chip">#${escapeHtml(tag)}</span>`);
+  if (idea.isSeed) chips.push(`<span class="chip demo">${escapeHtml(t("demoBadge"))}</span>`);
+  if (idea.parents && idea.parents.length) chips.push(`<span class="chip">✺ ${escapeHtml(t("fromSpark"))}</span>`);
+  chips.push(`<span class="date">${escapeHtml(formatDate(idea.createdAt))}</span>`);
+  return `<div class="meta">${chips.join("")}</div>`;
+}
+
+function todayResurfaceId() {
+  if (!state.ideas.length) return null;
+  const d = new Date();
+  const seedNum = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
+  return state.ideas[seedNum % state.ideas.length].id;
+}
+
+function renderResurface() {
+  const body = $("resurfaceBody");
+  if (!state.ideas.length) {
+    body.innerHTML = `<p class="empty">${escapeHtml(t("emptyIdeas"))}</p>`;
+    return;
+  }
+  if (!resurfaceId || !state.ideas.some(i => i.id === resurfaceId)) {
+    resurfaceId = todayResurfaceId();
+    resurfaceIsRandom = false;
+  }
+  const idea = state.ideas.find(i => i.id === resurfaceId);
+  body.innerHTML = `<div class="resurface-card" role="button" tabindex="0" aria-label="${escapeHtml(t("openDetail"))}">
+      <p class="idea-text">${escapeHtml(ideaText(idea))}</p>${ideaMetaHtml(idea)}</div>`;
+  const card = body.querySelector(".resurface-card");
+  card.addEventListener("click", () => openDetail(idea.id));
+  card.addEventListener("keydown", e => { if (e.key === "Enter") openDetail(idea.id); });
+}
+
+function filteredIdeas() {
+  const q = $("searchInput").value.trim().toLowerCase();
+  const cat = $("filterCategory").value;
+  const status = $("filterStatus").value;
+  return state.ideas.filter(idea => {
+    if (cat && idea.category !== cat) return false;
+    if (status && idea.status !== status) return false;
+    if (q) {
+      const hay = (ideaText(idea) + " " + ideaTags(idea).join(" ")).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderIdeas() {
+  renderResurface();
+  const list = $("ideaList");
+  const ideas = filteredIdeas();
+  $("batchBar").hidden = !selectMode;
+  $("batchCount").textContent = t("selectedCount", { n: selectedIdeaIds.size });
+  if (!ideas.length) {
+    list.innerHTML = `<p class="empty">${escapeHtml(state.ideas.length ? t("emptyFiltered") : t("emptyIdeas"))}</p>`;
+    return;
+  }
+  list.innerHTML = ideas.map(idea => `
+    <article class="idea-card${selectedIdeaIds.has(idea.id) ? " selected" : ""}" data-id="${idea.id}">
+      <div class="idea-top">
+        ${selectMode ? `<input type="checkbox" class="select-check" data-select="${idea.id}" ${selectedIdeaIds.has(idea.id) ? "checked" : ""} aria-label="${escapeHtml(shortText(ideaText(idea), 30))}">` : ""}
+        <p class="idea-text">${escapeHtml(ideaText(idea))}</p>
+      </div>
+      ${ideaMetaHtml(idea)}
+      ${selectMode ? "" : `<div class="card-actions">
+        <button type="button" class="btn btn-small" data-open="${idea.id}">${escapeHtml(t("openDetail"))}</button>
+        <button type="button" class="btn btn-small btn-danger" data-delete="${idea.id}">${escapeHtml(t("delete"))}</button>
+      </div>`}
+    </article>`).join("");
+  list.querySelectorAll("[data-open]").forEach(b =>
+    b.addEventListener("click", e => { e.stopPropagation(); openDetail(b.dataset.open); }));
+  list.querySelectorAll("[data-delete]").forEach(b =>
+    b.addEventListener("click", e => { e.stopPropagation(); deleteIdea(b.dataset.delete); }));
+  list.querySelectorAll("[data-select]").forEach(cb =>
+    cb.addEventListener("change", () => {
+      if (cb.checked) selectedIdeaIds.add(cb.dataset.select);
+      else selectedIdeaIds.delete(cb.dataset.select);
+      renderIdeas();
+    }));
+  list.querySelectorAll(".idea-card").forEach(card =>
+    card.addEventListener("click", () => { if (!selectMode) openDetail(card.dataset.id); }));
+}
+
+function deleteIdea(id) {
+  if (!confirm(t("confirmDeleteIdea"))) return;
+  state.ideas = state.ideas.filter(i => i.id !== id);
+  collidePicked.delete(id);
+  if (resurfaceId === id) resurfaceId = null;
+  saveState(); renderAll(); toast(t("ideaDeleted"));
+}
+
+/* ---------- Sparks rendering ---------- */
+function ratingsHtml(spark) {
+  const r = spark.ratings || {};
+  const cell = (labelKey, v) => `<div class="rating-cell">
+    <span class="r-label">${escapeHtml(t(labelKey))}</span>
+    <span class="r-value">${escapeHtml(t("level_" + (v || "med")))}</span></div>`;
+  return `<div class="ratings">${cell("ratingNovelty", r.novelty)}${cell("ratingFeasibility", r.feasibility)}${cell("ratingExcitement", r.excitement)}</div>`;
+}
+
+function sparkCardHtml(spark, isResult) {
+  const parents = (spark.parentIds || [])
+    .map(id => state.ideas.find(i => i.id === id))
+    .filter(Boolean)
+    .map(i => shortText(ideaText(i), state.lang === "zh" ? 18 : 40));
+  const sourceLabel = spark.source === "ai" ? t("aiGenerated")
+    : spark.source === "import" ? t("imported")
+    : spark.source === "seed" ? t("demoBadge") : t("localDraft");
+  const noSpark = spark.noSpark;
+  return `<article class="spark-card" data-spark="${spark.id}">
+    <div class="spark-type">✺ ${escapeHtml(noSpark ? t("noSparkTitle") : sparkField(spark, "type"))} · ${escapeHtml(sourceLabel)}</div>
+    ${noSpark ? "" : `<p class="spark-question">${escapeHtml(sparkField(spark, "question"))}</p>
+    <div class="spark-field"><b>${escapeHtml(t("commonThread"))}</b>${escapeHtml(sparkField(spark, "thread"))}</div>
+    <div class="spark-field"><b>${escapeHtml(t("reasoning"))}</b>${escapeHtml(sparkField(spark, "reasoning"))}</div>
+    ${ratingsHtml(spark)}`}
+    ${noSpark && sparkField(spark, "thread") ? `<div class="spark-field">${escapeHtml(sparkField(spark, "thread"))}</div>` : ""}
+    ${parents.length ? `<p class="parents">${escapeHtml(t("fromIdeas"))}：${parents.map(escapeHtml).join(" × ")}</p>` : ""}
+    <div class="card-actions">
+      ${noSpark ? "" : `<button type="button" class="btn btn-small${spark.feedback === "lit" ? " feedback-on" : ""}" data-light="${spark.id}">🔥 ${escapeHtml(t("lightUp"))}</button>
+      <button type="button" class="btn btn-small${spark.feedback === "out" ? " feedback-on" : ""}" data-out="${spark.id}">${escapeHtml(t("letGoOut"))}</button>
+      <button type="button" class="btn btn-small" data-save-idea="${spark.id}" ${spark.savedIdeaId ? "disabled" : ""}>${escapeHtml(spark.savedIdeaId ? t("savedAsIdea") : t("saveAsIdea"))}</button>`}
+      <button type="button" class="btn btn-small btn-danger" data-delete-spark="${spark.id}">${escapeHtml(t("delete"))}</button>
+    </div>
+  </article>`;
+}
+
+function bindSparkActions(root) {
+  root.querySelectorAll("[data-light]").forEach(b => b.addEventListener("click", () => setSparkFeedback(b.dataset.light, "lit")));
+  root.querySelectorAll("[data-out]").forEach(b => b.addEventListener("click", () => setSparkFeedback(b.dataset.out, "out")));
+  root.querySelectorAll("[data-save-idea]").forEach(b => b.addEventListener("click", () => saveSparkAsIdea(b.dataset.saveIdea)));
+  root.querySelectorAll("[data-delete-spark]").forEach(b => b.addEventListener("click", () => deleteSpark(b.dataset.deleteSpark)));
+}
+
+function renderSparks() {
+  const list = $("collideList");
+  if (state.ideas.length < 2) {
+    list.innerHTML = `<p class="empty">${escapeHtml(t("needTwoIdeas"))}</p>`;
+  } else {
+    list.innerHTML = state.ideas.map(idea => `
+      <label class="collide-item${collidePicked.has(idea.id) ? " picked" : ""}">
+        <input type="checkbox" class="select-check" data-pick="${idea.id}" ${collidePicked.has(idea.id) ? "checked" : ""}>
+        <span class="idea-text">${escapeHtml(shortText(ideaText(idea), state.lang === "zh" ? 60 : 110))}</span>
+      </label>`).join("");
+    list.querySelectorAll("[data-pick]").forEach(cb => cb.addEventListener("change", () => {
+      if (cb.checked) {
+        if (collidePicked.size >= 5) { cb.checked = false; toast(t("maxPick")); return; }
+        collidePicked.add(cb.dataset.pick);
+      } else collidePicked.delete(cb.dataset.pick);
+      renderSparks();
+    }));
+  }
+  const history = $("sparkList");
+  history.innerHTML = state.sparks.length
+    ? state.sparks.map(s => sparkCardHtml(s, false)).join("")
+    : `<p class="empty">${escapeHtml(t("emptySparks"))}</p>`;
+  bindSparkActions(history);
+}
+
+function setSparkFeedback(id, value) {
+  const spark = state.sparks.find(s => s.id === id);
+  if (!spark) return;
+  spark.feedback = spark.feedback === value ? null : value;
+  saveState(); renderSparks(); renderCollideResult();
+}
+function deleteSpark(id) {
+  if (!confirm(t("confirmDeleteSpark"))) return;
+  state.sparks = state.sparks.filter(s => s.id !== id);
+  saveState(); renderSparks(); renderCollideResult(); toast(t("sparkDeleted"));
+}
+function saveSparkAsIdea(id) {
+  const spark = state.sparks.find(s => s.id === id);
+  if (!spark || spark.savedIdeaId) return;
+  const text = sparkField(spark, "question") + "\n" + sparkField(spark, "thread");
+  const idea = {
+    id: uid(), text, category: "uncategorized", categoryManual: false,
+    tags: [], status: "fresh", isSeed: false, parents: [...(spark.parentIds || [])],
+    notes: [], judgement: null, createdAt: Date.now(), updatedAt: Date.now()
+  };
+  idea.category = classifyLocally(text);
+  state.ideas.unshift(idea);
+  spark.savedIdeaId = idea.id;
+  saveState(); renderAll(); toast(t("sparkSavedIdea"));
+}
+
+let lastSparkId = null;
+function renderCollideResult() {
+  const box = $("collideResult");
+  const spark = state.sparks.find(s => s.id === lastSparkId);
+  box.innerHTML = spark ? sparkCardHtml(spark, true) : "";
+  if (spark) bindSparkActions(box);
+}
+
+function renderAll() {
+  applyStaticI18n();
+  renderIdeas();
+  renderSparks();
+  renderCollideResult();
+  switchTab(state.tab, false);
+}
+
+function switchTab(tab, persist = true) {
+  state.tab = tab === "sparks" ? "sparks" : "ideas";
+  $("viewIdeas").hidden = state.tab !== "ideas";
+  $("viewSparks").hidden = state.tab !== "sparks";
+  $("tabIdeas").classList.toggle("active", state.tab === "ideas");
+  $("tabSparks").classList.toggle("active", state.tab === "sparks");
+  $("tabIdeas").setAttribute("aria-pressed", String(state.tab === "ideas"));
+  $("tabSparks").setAttribute("aria-pressed", String(state.tab === "sparks"));
+  if (persist) saveState();
+}
+
+/* ---------- Collision: local heuristic draft ---------- */
+function hashCode(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+  return Math.abs(h);
+}
+function localCollide(ideas) {
+  const [a, b] = ideas;
+  const tagsA = ideaTags(a), tagsB = ideaTags(b);
+  const overlap = tagsA.filter(x => tagsB.map(y => y.toLowerCase()).includes(x.toLowerCase()));
+  const sameCat = a.category === b.category;
+  const type = overlap.length ? t("localTypeTension") : sameCat ? t("localTypeDeepen") : t("localTypeCross");
+  const thread = overlap.length
+    ? t("localThreadOverlap", { kw: overlap[0] })
+    : sameCat
+      ? t("localThreadSame", { a: t("cat_" + a.category) })
+      : t("localThreadCategories", { a: t("cat_" + a.category), b: t("cat_" + b.category) });
+  const short = i => shortText(ideaText(i).replace(/\s+/g, " "), state.lang === "zh" ? 22 : 50);
+  const reasoning = t("localReasoning", { a: short(a), b: short(b) });
+  const qTemplates = [t("localQuestion1"), t("localQuestion2", { a: short(a), b: short(b) }), t("localQuestion3")];
+  const question = qTemplates[hashCode(ideas.map(i => i.id).join()) % qTemplates.length];
+  const levels = ["low", "med", "high"];
+  const novelty = sameCat ? (overlap.length ? "low" : "med") : "high";
+  const active = ideas.some(i => i.status === "progress" || i.status === "exploring");
+  const feasibility = active ? "high" : "med";
+  const excitement = levels[hashCode(question + ideas.length) % 3];
+  return {
+    id: uid(), parentIds: ideas.map(i => i.id), type, thread, reasoning, question,
+    ratings: { novelty, feasibility, excitement },
+    feedback: null, source: "local", savedIdeaId: null, createdAt: Date.now()
+  };
+}
+
+/* ---------- AI prompts & calls ---------- */
+function langName() { return state.lang === "zh" ? "简体中文" : "English"; }
+function collidePrompt(ideas) {
+  const list = ideas.map((idea, i) =>
+    `${i + 1}. [${t("cat_" + idea.category)}] ${ideaText(idea)}`).join("\n");
+  return state.lang === "zh"
+    ? `你是「灵光」的火花碰撞助手。下面是几条想法，请让它们真正碰撞，而不是简单总结或找相似点：\n\n${list}\n\n要求：\n- 找出它们之间的共同线或真实矛盾，写清每条想法贡献了什么（推理链）。\n- 产出一个新问题或新想法方向。\n- 给新颖、可行、兴奋三项评级（low/med/high），克制打分，中等就写中等。\n- 如果这组想法确实撞不出火花，诚实地把 noSpark 设为 true 并在 thread 里说明原因，不要硬凑。\n- 只输出一个 JSON 对象，不要输出任何其他文字，格式：\n{"noSpark":false,"type":"碰撞类型","thread":"共同线或矛盾","reasoning":"推理链","question":"新问题","ratings":{"novelty":"low|med|high","feasibility":"low|med|high","excitement":"low|med|high"}}`
+    : `You are the spark-collision assistant of Lingguang. Collide these ideas for real — do not merely summarize or list similarities:\n\n${list}\n\nRequirements:\n- Find the common thread or a real tension, and show what each idea contributes (reasoning chain).\n- Produce one new question or direction.\n- Rate novelty, feasibility, and excitement (low/med/high). Be restrained: middling means middling.\n- If this combination honestly produces no spark, set noSpark to true and explain why in thread. Do not force a connection.\n- Output ONLY one JSON object, no other text, in this shape:\n{"noSpark":false,"type":"collision type","thread":"common thread or tension","reasoning":"reasoning chain","question":"new question","ratings":{"novelty":"low|med|high","feasibility":"low|med|high","excitement":"low|med|high"}}`;
+}
+function judgePrompt(idea) {
+  const cats = CATEGORIES.join(", ");
+  return state.lang === "zh"
+    ? `你是「灵光」的想法评判助手。请评判这条想法：\n\n「${ideaText(idea)}」\n\n要求：给出价值判断、理由、风险与盲点、下一步最小行动，并从这些分类中选一个最合适的 category：${cats}（product=产品工具, life=生活, learning=学习成长, work=工作事业, creative=创作, uncategorized=待分类），再给 1–3 个简短标签。只输出一个 JSON 对象，不要输出任何其他文字，格式：\n{"category":"life","tags":["标签1"],"value":"价值判断","reasons":"理由","risks":"风险与盲点","next":"下一步最小行动"}`
+    : `You are the idea-judgement assistant of Lingguang. Judge this idea:\n\n"${ideaText(idea)}"\n\nGive a value judgement, reasons, risks and blind spots, and the smallest next step. Pick the best category from: ${cats}, and suggest 1–3 short tags. Output ONLY one JSON object, no other text, in this shape:\n{"category":"life","tags":["tag1"],"value":"value judgement","reasons":"reasons","risks":"risks and blind spots","next":"smallest next step"}`;
+}
+
+function extractJson(text) {
+  if (!text) return null;
+  const cleaned = String(text).replace(/```(?:json)?/gi, "").trim();
+  try { return JSON.parse(cleaned); } catch (e) { /* fall through */ }
+  const start = cleaned.indexOf("{"), end = cleaned.lastIndexOf("}");
+  if (start >= 0 && end > start) {
+    try { return JSON.parse(cleaned.slice(start, end + 1)); } catch (e) { return null; }
+  }
+  return null;
+}
+function normalizeLevel(v) {
+  const s = String(v || "").toLowerCase();
+  if (["high", "高"].includes(s)) return "high";
+  if (["low", "低"].includes(s)) return "low";
+  return "med";
+}
+function sparkFromParsed(parsed, parentIds, source) {
+  if (!parsed || typeof parsed !== "object") return null;
+  const r = parsed.ratings || {};
+  return {
+    id: uid(), parentIds,
+    type: String(parsed.type || t("localTypeCross")),
+    thread: String(parsed.thread || ""),
+    reasoning: String(parsed.reasoning || ""),
+    question: String(parsed.question || ""),
+    noSpark: Boolean(parsed.noSpark),
+    ratings: {
+      novelty: normalizeLevel(r.novelty),
+      feasibility: normalizeLevel(r.feasibility),
+      excitement: normalizeLevel(r.excitement)
+    },
+    feedback: null, source, savedIdeaId: null, createdAt: Date.now()
+  };
+}
+function judgementFromParsed(parsed) {
+  if (!parsed || typeof parsed !== "object") return null;
+  return {
+    category: CATEGORIES.includes(parsed.category) ? parsed.category : null,
+    tags: Array.isArray(parsed.tags) ? parsed.tags.map(String).slice(0, 3) : [],
+    value: String(parsed.value || ""), reasons: String(parsed.reasons || ""),
+    risks: String(parsed.risks || ""), next: String(parsed.next || "")
+  };
+}
+
+async function callAi(prompt) {
+  const base = state.settings.base.replace(/\/+$/, "");
+  let res;
+  try {
+    res = await fetch(base + "/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + getApiKey()
+      },
+      body: JSON.stringify({
+        model: state.settings.model,
+        messages: [
+          { role: "system", content: "Respond in " + langName() + ". Output only the requested JSON." },
+          { role: "user", content: prompt }
+        ],
+        temperature: 0.8
+      })
+    });
+  } catch (e) {
+    throw new Error(t("aiErrorNetwork"));
+  }
+  if (res.status === 401 || res.status === 403) throw new Error(t("aiErrorAuth"));
+  if (!res.ok) {
+    let detail = "HTTP " + res.status;
+    try { const j = await res.json(); detail = (j.error && j.error.message) || detail; } catch (e) { /* keep */ }
+    throw new Error(t("aiErrorGeneric", { msg: detail }));
+  }
+  const data = await res.json();
+  const content = data && data.choices && data.choices[0] && data.choices[0].message
+    ? data.choices[0].message.content : "";
+  const parsed = extractJson(content);
+  if (!parsed) throw new Error(t("aiBadJson"));
+  return parsed;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(t("promptCopied"));
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast(t("promptCopied")); }
+    catch (err) { toast(t("copyFailed")); }
+    ta.remove();
+  }
+}
+
+function pickedIdeas() {
+  return state.ideas.filter(i => collidePicked.has(i.id));
+}
+
+async function doCollide(ideas) {
+  if (ideas.length < 2 || ideas.length > 5) { toast(t("pickRange")); return; }
+  const btn = $("collideBtn");
+  if (aiConfigured()) {
+    btn.disabled = true; btn.textContent = t("aiWorking");
+    try {
+      const parsed = await callAi(collidePrompt(ideas));
+      const spark = sparkFromParsed(parsed, ideas.map(i => i.id), "ai");
+      if (!spark) throw new Error(t("aiBadJson"));
+      state.sparks.unshift(spark); lastSparkId = spark.id;
+    } catch (e) {
+      toast(e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = t("collide");
+    }
+  } else {
+    const spark = localCollide(ideas);
+    state.sparks.unshift(spark); lastSparkId = spark.id;
+  }
+  saveState(); renderSparks(); renderCollideResult();
+}
+
+/* ---------- Detail view ---------- */
+function openDetail(id) {
+  const idea = state.ideas.find(i => i.id === id);
+  if (!idea) return;
+  detailIdeaId = id;
+  $("detailTitle").textContent = t("detailTitle");
+  const parents = (idea.parents || []).map(pid => state.ideas.find(i => i.id === pid)).filter(Boolean);
+  const j = idea.judgement;
+  $("detailBody").innerHTML = `
+    <label class="field-label" for="detailText">${escapeHtml(t("ideaText"))}</label>
+    <textarea id="detailText" rows="4">${escapeHtml(ideaText(idea))}</textarea>
+    <div class="detail-grid">
+      <div><label class="field-label" for="detailCategory">${escapeHtml(t("category"))}</label>
+      <select id="detailCategory">${categoryOptions(false, false)}</select></div>
+      <div><label class="field-label" for="detailStatus">${escapeHtml(t("status"))}</label>
+      <select id="detailStatus">${statusOptions(false)}</select></div>
+    </div>
+    <label class="field-label" for="detailTags">${escapeHtml(t("tags"))}</label>
+    <input id="detailTags" type="text" value="${escapeHtml(ideaTags(idea).join(", "))}">
+    ${parents.length ? `<h3>${escapeHtml(t("lineage"))}</h3>
+      <p class="muted small">${escapeHtml(t("lineageParents"))}</p>
+      ${parents.map(p => `<p class="note-item">${escapeHtml(shortText(ideaText(p), 90))}</p>`).join("")}` : ""}
+    ${j ? `<div class="judgement"><h3 style="margin-top:0">${escapeHtml(t("judgement"))}</h3>
+      ${j.value ? `<p><b>${escapeHtml(t("judgeValue"))}：</b>${escapeHtml(j.value)}</p>` : ""}
+      ${j.reasons ? `<p><b>${escapeHtml(t("judgeReasons"))}：</b>${escapeHtml(j.reasons)}</p>` : ""}
+      ${j.risks ? `<p><b>${escapeHtml(t("judgeRisks"))}：</b>${escapeHtml(j.risks)}</p>` : ""}
+      ${j.next ? `<p><b>${escapeHtml(t("judgeNext"))}：</b>${escapeHtml(j.next)}</p>` : ""}
+    </div>` : ""}
+    <div class="button-row wrap">
+      <button type="button" id="detailAiJudge" class="btn btn-small">${escapeHtml(t("aiJudge"))}</button>
+      <button type="button" id="detailCopyJudge" class="btn btn-small">${escapeHtml(t("copyJudgePrompt"))}</button>
+    </div>
+    <details class="paste-box">
+      <summary>${escapeHtml(t("pasteJudgeSummary"))}</summary>
+      <textarea id="detailPasteJudge" rows="4" placeholder="${escapeHtml(t("pasteJudgePlaceholder"))}"></textarea>
+      <button type="button" id="detailImportJudge" class="btn btn-small">${escapeHtml(t("importJudge"))}</button>
+    </details>
+    <div class="notes">
+      <h3>${escapeHtml(t("notes"))}</h3>
+      <div id="detailNotes">${(idea.notes || []).map(n =>
+        `<div class="note-item">${escapeHtml(n.text)}<div class="date">${escapeHtml(formatDate(n.at))}</div></div>`).join("")}</div>
+      <div class="capture-row">
+        <input id="detailNoteInput" type="text" placeholder="${escapeHtml(t("addNotePlaceholder"))}" style="flex:1">
+        <button type="button" id="detailAddNote" class="btn btn-small">${escapeHtml(t("addNote"))}</button>
+      </div>
+    </div>
+    <div class="button-row">
+      <button type="button" id="detailSave" class="btn btn-primary btn-small">${escapeHtml(t("saveChanges"))}</button>
+      <button type="button" id="detailDelete" class="btn btn-danger btn-small">${escapeHtml(t("delete"))}</button>
+    </div>`;
+  $("detailCategory").value = idea.category;
+  $("detailStatus").value = idea.status;
+  $("detailOverlay").hidden = false;
+
+  $("detailSave").addEventListener("click", () => {
+    const text = $("detailText").value.trim();
+    if (text) {
+      idea.text = text;
+      if (idea.isSeed) { idea.isSeed = false; delete idea.textZh; delete idea.textEn; }
+    }
+    const cat = $("detailCategory").value;
+    if (cat !== idea.category) { idea.category = cat; idea.categoryManual = true; }
+    idea.status = $("detailStatus").value;
+    idea.tags = $("detailTags").value.split(/[,，]/).map(s => s.trim()).filter(Boolean).slice(0, 6);
+    if (idea.isSeed) { /* tags now user-owned */ }
+    idea.updatedAt = Date.now();
+    saveState(); renderAll(); toast(t("changesSaved"));
+  });
+  $("detailDelete").addEventListener("click", () => {
+    $("detailOverlay").hidden = true;
+    deleteIdea(idea.id);
+  });
+  $("detailAddNote").addEventListener("click", () => {
+    const v = $("detailNoteInput").value.trim();
+    if (!v) return;
+    idea.notes = idea.notes || [];
+    idea.notes.push({ text: v, at: Date.now() });
+    idea.updatedAt = Date.now();
+    saveState(); openDetail(idea.id);
+  });
+  $("detailCopyJudge").addEventListener("click", () => copyText(judgePrompt(idea)));
+  $("detailImportJudge").addEventListener("click", () => {
+    const raw = $("detailPasteJudge").value.trim();
+    if (!raw) { toast(t("pasteEmpty")); return; }
+    const parsed = extractJson(raw);
+    const judgement = judgementFromParsed(parsed) ||
+      { category: null, tags: [], value: raw, reasons: "", risks: "", next: "" };
+    applyJudgement(idea, judgement);
+    toast(t("importedJudgeOk"));
+  });
+  $("detailAiJudge").addEventListener("click", async ev => {
+    if (!aiConfigured()) { toast(t("needAiConfig")); return; }
+    const btn = ev.currentTarget;
+    btn.disabled = true; btn.textContent = t("aiWorking");
+    try {
+      const parsed = await callAi(judgePrompt(idea));
+      const judgement = judgementFromParsed(parsed);
+      if (!judgement) throw new Error(t("aiBadJson"));
+      applyJudgement(idea, judgement);
+    } catch (e) {
+      toast(e.message);
+      btn.disabled = false; btn.textContent = t("aiJudge");
+    }
+  });
+}
+
+function applyJudgement(idea, judgement) {
+  idea.judgement = judgement;
+  if (!idea.categoryManual && judgement.category) idea.category = judgement.category;
+  if (judgement.tags && judgement.tags.length && !(idea.tags && idea.tags.length)) {
+    idea.tags = judgement.tags;
+  }
+  idea.updatedAt = Date.now();
+  saveState(); renderAll(); openDetail(idea.id);
+}
+
+/* ---------- Data export / import ---------- */
+function exportData() {
+  const payload = {
+    app: "lingguang", version: 1, exportedAt: new Date().toISOString(),
+    lang: state.lang, ideas: state.ideas, sparks: state.sparks
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "lingguang-export.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function importData(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      if (!parsed || !Array.isArray(parsed.ideas) || !Array.isArray(parsed.sparks)) {
+        throw new Error("bad shape");
+      }
+      if (!confirm(t("confirmImport"))) return;
+      state.ideas = parsed.ideas;
+      state.sparks = parsed.sparks;
+      collidePicked.clear(); selectedIdeaIds.clear(); resurfaceId = null; lastSparkId = null;
+      saveState(); renderAll(); toast(t("importedOk"));
+    } catch (e) {
+      toast(t("importFailed"));
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- Init & events ---------- */
+function setLang(lang) {
+  state.lang = lang === "en" ? "en" : "zh";
+  saveState();
+  renderAll();
+  if (detailIdeaId && !$("detailOverlay").hidden) openDetail(detailIdeaId);
+}
+
+function init() {
+  loadState();
+  renderAll();
+
+  $("langZh").addEventListener("click", () => setLang("zh"));
+  $("langEn").addEventListener("click", () => setLang("en"));
+  $("tabIdeas").addEventListener("click", () => switchTab("ideas"));
+  $("tabSparks").addEventListener("click", () => switchTab("sparks"));
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    renderInstallGuide();
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    renderInstallGuide();
+    toast(t("installDone"));
+  });
+  $("installBtn").addEventListener("click", promptInstall);
+  $("installBtnSettings").addEventListener("click", promptInstall);
+  $("dismissFirstRun").addEventListener("click", () => {
+    state.firstRunDismissed = true; saveState(); applyStaticI18n();
+  });
+
+  $("captureForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const text = $("captureText").value.trim();
+    if (!text) return;
+    const catChoice = $("captureCategory").value;
+    const tags = $("captureTags").value.split(/[,，]/).map(s => s.trim()).filter(Boolean).slice(0, 6);
+    const idea = {
+      id: uid(), text,
+      category: catChoice === "auto" ? classifyLocally(text) : catChoice,
+      categoryManual: catChoice !== "auto",
+      tags, status: "fresh", isSeed: false, parents: [], notes: [], judgement: null,
+      createdAt: Date.now(), updatedAt: Date.now()
+    };
+    state.ideas.unshift(idea);
+    $("captureText").value = "";
+    $("captureTags").value = "";
+    $("captureCategory").value = "auto";
+    saveState(); renderAll(); toast(t("ideaSaved"));
+  });
+
+  $("randomResurface").addEventListener("click", () => {
+    if (!state.ideas.length) return;
+    if (resurfaceIsRandom) {
+      resurfaceId = todayResurfaceId();
+      resurfaceIsRandom = false;
+    } else {
+      let next = resurfaceId;
+      if (state.ideas.length > 1) {
+        while (next === resurfaceId) {
+          next = state.ideas[Math.floor(Math.random() * state.ideas.length)].id;
+        }
+      }
+      resurfaceId = next;
+      resurfaceIsRandom = true;
+    }
+    applyStaticI18n(); renderResurface();
+  });
+
+  const onFilterChange = () => { selectedIdeaIds.clear(); renderIdeas(); };
+  $("searchInput").addEventListener("input", onFilterChange);
+  $("filterCategory").addEventListener("change", onFilterChange);
+  $("filterStatus").addEventListener("change", onFilterChange);
+
+  $("toggleSelectMode").addEventListener("click", () => {
+    selectMode = !selectMode;
+    if (!selectMode) selectedIdeaIds.clear();
+    applyStaticI18n(); renderIdeas();
+  });
+  $("batchCancel").addEventListener("click", () => {
+    selectMode = false; selectedIdeaIds.clear();
+    applyStaticI18n(); renderIdeas();
+  });
+  $("batchDelete").addEventListener("click", () => {
+    if (!selectedIdeaIds.size) return;
+    if (!confirm(t("confirmBatchDelete", { n: selectedIdeaIds.size }))) return;
+    const n = selectedIdeaIds.size;
+    state.ideas = state.ideas.filter(i => !selectedIdeaIds.has(i.id));
+    selectedIdeaIds.forEach(id => collidePicked.delete(id));
+    selectedIdeaIds.clear(); selectMode = false; resurfaceId = null;
+    saveState(); renderAll(); toast(t("batchDeleted", { n }));
+  });
+
+  $("collideBtn").addEventListener("click", () => doCollide(pickedIdeas()));
+  $("surpriseBtn").addEventListener("click", () => {
+    if (state.ideas.length < 2) { toast(t("needTwoIdeas")); return; }
+    const shuffled = [...state.ideas].sort(() => Math.random() - 0.5);
+    const count = Math.min(state.ideas.length, Math.random() < 0.5 ? 2 : 3);
+    const picked = shuffled.slice(0, count);
+    collidePicked = new Set(picked.map(i => i.id));
+    renderSparks();
+    doCollide(picked);
+  });
+  $("copyCollidePrompt").addEventListener("click", () => {
+    const ideas = pickedIdeas();
+    if (ideas.length < 2 || ideas.length > 5) { toast(t("pickRange")); return; }
+    copyText(collidePrompt(ideas));
+  });
+  $("importSparkBtn").addEventListener("click", () => {
+    const raw = $("pasteSparkText").value.trim();
+    if (!raw) { toast(t("pasteEmpty")); return; }
+    const ideas = pickedIdeas();
+    if (ideas.length < 2 || ideas.length > 5) { toast(t("pickRange")); return; }
+    const parsed = extractJson(raw);
+    const spark = sparkFromParsed(parsed, ideas.map(i => i.id), "import") || {
+      id: uid(), parentIds: ideas.map(i => i.id), type: t("imported"),
+      thread: "", reasoning: "", question: raw,
+      ratings: { novelty: "med", feasibility: "med", excitement: "med" },
+      feedback: null, source: "import", savedIdeaId: null, createdAt: Date.now()
+    };
+    state.sparks.unshift(spark); lastSparkId = spark.id;
+    $("pasteSparkText").value = "";
+    saveState(); renderSparks(); renderCollideResult(); toast(t("importedSparkOk"));
+  });
+
+  $("closeDetail").addEventListener("click", () => { $("detailOverlay").hidden = true; detailIdeaId = null; });
+  $("detailOverlay").addEventListener("click", e => {
+    if (e.target === $("detailOverlay")) { $("detailOverlay").hidden = true; detailIdeaId = null; }
+  });
+
+  $("openSettings").addEventListener("click", () => {
+    $("apiBase").value = state.settings.base || "";
+    $("apiModel").value = state.settings.model || "";
+    $("apiKey").value = getApiKey();
+    $("settingsOverlay").hidden = false;
+  });
+  $("closeSettings").addEventListener("click", () => { $("settingsOverlay").hidden = true; });
+  $("settingsOverlay").addEventListener("click", e => {
+    if (e.target === $("settingsOverlay")) $("settingsOverlay").hidden = true;
+  });
+  $("saveAiSettings").addEventListener("click", () => {
+    state.settings.base = $("apiBase").value.trim();
+    state.settings.model = $("apiModel").value.trim();
+    setApiKey($("apiKey").value.trim());
+    saveState(); applyStaticI18n(); toast(t("aiSaved"));
+  });
+  $("clearApiKey").addEventListener("click", () => {
+    setApiKey(""); $("apiKey").value = "";
+    applyStaticI18n(); toast(t("keyCleared"));
+  });
+  $("exportBtn").addEventListener("click", exportData);
+  $("importFile").addEventListener("change", e => {
+    if (e.target.files && e.target.files[0]) importData(e.target.files[0]);
+    e.target.value = "";
+  });
+  $("resetDemoBtn").addEventListener("click", () => {
+    if (!confirm(t("confirmReset"))) return;
+    const seed = seedData();
+    state.ideas = seed.ideas; state.sparks = seed.sparks;
+    collidePicked.clear(); selectedIdeaIds.clear(); resurfaceId = null; lastSparkId = null;
+    saveState(); renderAll(); toast(t("resetOk"));
+  });
+  $("clearAllBtn").addEventListener("click", () => {
+    if (!confirm(t("confirmClear"))) return;
+    state.ideas = []; state.sparks = [];
+    collidePicked.clear(); selectedIdeaIds.clear(); resurfaceId = null; lastSparkId = null;
+    saveState(); renderAll(); toast(t("clearedOk"));
+  });
+
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => { /* PWA is optional */ });
+  }
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", init);
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { I18N, seedData, classifyLocally, extractJson, CATEGORIES, STATUSES };
+}

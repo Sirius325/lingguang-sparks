@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+preview/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.idea/
+.vscode/
+*.swp
+*~

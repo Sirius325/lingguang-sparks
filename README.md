@@ -1,0 +1,136 @@
+# 灵光 Lingguang
+
+**让想法相遇，碰撞出火花。Where ideas meet, collide, and spark new ones.**
+
+[中文说明](#中文) · [English](#english)
+
+▶ **在线演示 / Live demo: https://sirius325.github.io/lingguang-sparks/**
+
+![灵光 Lingguang 界面预览 / interface preview](docs/screenshot.png)
+
+> 无账号、无服务器：打开链接就能用，数据只存在你自己的浏览器里。
+> No account, no server: open the link and use it — your data stays in your own browser.
+
+---
+
+## 中文
+
+灵光不是又一个记事本。记事本让想法躺着，灵光让想法**重逢、碰撞，再变成可验证的下一步**：
+
+- **记录**：随手记一条想法，分类默认自动判断（你手动改过的不会被覆盖），带标签和状态流转（灵光一闪 → 待探索 → 进行中 → 已落地 / 已放弃）。
+- **重温**：每天浮现一条旧想法，或随机抽一条，让它和今天的你相遇。
+- **碰撞**：选 2–5 条想法撞出「火花」——碰撞类型、共同线或矛盾、推理链、新问题，以及新颖 / 可行 / 兴奋三档评级。撞不出就诚实说撞不出。
+- **血缘**：把火花存为新灵光时，母灵光会被记录下来，想法如何繁衍一目了然。
+- **中英文 UI**：右上角一键切换中文 / English，示例想法也会随之切换语言。
+
+### 普通用户怎么用
+
+1. 打开[演示链接](https://sirius325.github.io/lingguang-sparks/)，点开就能用，**不用注册、不用 GitHub 账号、不用下载**。
+2. **装到手机上**：安卓 Chrome 点右上角菜单 ⋮ →「安装应用」或「添加到主屏幕」；iPhone/iPad 用 Safari 点分享 →「添加到主屏幕」；电脑 Chrome/Edge 点地址栏的安装图标。装好后点图标打开，还能离线记录。应用内设置（⚙）里也有同样的引导。
+3. 直接记录、重温、碰撞。你的数据只存在你自己的浏览器里，不经过任何服务器。
+4. 想用 AI 自动分类、评判和碰撞：在设置（⚙）里填你自己的 API Key（任意 OpenAI 兼容接口）。Key 只存在你的浏览器里，导出数据时不会带走。
+5. **没有 Key 也能用 AI**：点「复制 AI 提示词」，粘到任意 AI 对话（ChatGPT、Claude、Kimi……），再把结果粘贴回灵光即可。
+6. 换设备前在设置里「导出 JSON」备份，新设备上「导入 JSON」即可。
+
+> 注意：API Key 和聊天会员不是一回事，需要去模型平台单独申请、按量付费。Key 只保存在你浏览器的 localStorage 里，不会随导出文件带走，也只会发往你填写的接口。浏览器直连意味着 Key 存在本机：请使用**低额度、可随时吊销**的 Key，**不要分享给任何人**，不要在公用电脑上保存。部分模型接口不允许浏览器直连（CORS），那种情况请用复制提示词的方式。
+
+### 隐私与本地优先
+
+- 无账号、无服务器、无追踪、无云同步。所有想法、火花和设置都存在浏览器的 `localStorage` 里。
+- 唯一的网络请求是你主动触发的 AI 调用，直接发往你填写的接口地址。
+- 清除浏览器站点数据会删掉你的想法——请**定期导出备份**，换设备靠导出/导入。
+- 导入时只使用你自己导出、你信任的备份文件，不要导入来历不明的文件。
+
+### 自己部署（GitHub Pages）
+
+1. Fork 或把本仓库推到你的 GitHub。
+2. 仓库 **Settings → Pages → Source** 选择 `main` 分支、根目录 `/`，保存。
+3. 一分钟后访问 `https://<你的用户名>.github.io/<仓库名>/`。
+4. 把演示链接更新到本 README 顶部。
+
+也可以部署到任意静态托管（Netlify、Vercel、Cloudflare Pages、自己的服务器），或直接双击 `index.html` 离线使用（PWA 离线缓存需要 http/https）。
+
+### 本地开发
+
+无构建步骤、无依赖。克隆后任选一种：
+
+```bash
+python3 -m http.server 8000
+# 打开 http://localhost:8000
+```
+
+或直接用浏览器打开 `index.html`。改完代码后记得把 `sw.js` 里的 `CACHE_VERSION` 加一，避免旧缓存。
+
+### 技术
+
+原生 HTML / CSS / JavaScript，零依赖、零 CDN。数据存 `localStorage`，PWA 可安装、离线可用，深色模式跟随系统。
+
+### 关于这个项目
+
+这是个人项目，与 AI 协作开发，尽力维护但不保证回复时效。欢迎提 issue 和建议；撞不出火花的时候它会老实说撞不出，也希望反馈同样直接。
+
+### 许可证
+
+MIT，见 [LICENSE](LICENSE)。
+
+---
+
+## English
+
+Lingguang is not another notebook. Notebooks let ideas lie still; Lingguang makes them **meet again, collide, and turn into a testable next step**:
+
+- **Capture** ideas in one line. Categories are auto-detected by default (anything you set by hand is never overwritten), with tags and a status flow (fresh spark → exploring → in progress → landed / dropped).
+- **Resurface** one old idea a day, or draw a random one, and let it meet who you are today.
+- **Collide** 2–5 ideas into a "spark": collision type, common thread or tension, reasoning chain, a new question, and novelty / feasibility / excitement ratings. If a combination honestly produces no spark, it says so.
+- **Lineage**: save a spark as a new idea and its parent ideas are recorded, so you can see how your thinking reproduces.
+- **Bilingual UI**: switch between 中文 and English in the header; the example ideas switch language too.
+
+### How to use it
+
+1. Open the [live demo](https://sirius325.github.io/lingguang-sparks/). **No account, no GitHub login, no download.**
+2. **Install it**: Android Chrome — menu ⋮ → "Install app" / "Add to Home screen"; iPhone/iPad Safari — Share → "Add to Home Screen"; desktop Chrome/Edge — the install icon in the address bar. Then open it from the icon, offline included. The same steps live in Settings (⚙) inside the app.
+3. Capture, resurface, and collide right away. Your data lives only in your own browser — there is no server.
+4. Want AI classification, judgement, and collisions? Add your own API key (any OpenAI-compatible API) in Settings (⚙). The key stays in your browser and is never included in exports.
+5. **No key? You can still use AI**: tap "Copy AI prompt", paste it into any AI chat (ChatGPT, Claude, Kimi…), then paste the result back into Lingguang.
+6. Before switching devices, use "Export JSON" in Settings; "Import JSON" on the new device restores everything.
+
+> Note: an API key is not the same as a chat subscription — you apply for one on the model provider's platform and pay per use. The key lives only in your browser's localStorage, is never included in exports, and is sent only to the endpoint you configured. Browser-direct calls keep the key on your device: use a **low-quota, revocable** key, **never share it with anyone**, and don't save it on shared computers. Some providers block browser-direct calls (CORS); in that case, use copy-prompt mode.
+
+### Privacy & local-first
+
+- No accounts, no server, no tracking, no cloud sync. Ideas, sparks, and settings live in your browser's `localStorage`.
+- The only network request is an AI call you trigger, sent directly to the endpoint you configured.
+- Clearing site data deletes your ideas — **export backups regularly**; export/import is how you move between devices.
+- Only import backup files you exported yourself and trust; never import a file from an unknown source.
+
+### Deploy your own (GitHub Pages)
+
+1. Fork this repo or push it to your GitHub account.
+2. In the repo, go to **Settings → Pages → Source**, choose the `main` branch and root `/`, and save.
+3. After a minute, open `https://<your-username>.github.io/<repo-name>/`.
+4. Update the demo link at the top of this README.
+
+Any static host works too (Netlify, Vercel, Cloudflare Pages, your own server), or just open `index.html` directly (PWA offline caching needs http/https).
+
+### Local development
+
+No build step, no dependencies. Clone and either:
+
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+or open `index.html` in a browser. After changing code, bump `CACHE_VERSION` in `sw.js` to avoid stale caches.
+
+### Tech
+
+Vanilla HTML / CSS / JavaScript, zero dependencies, zero CDNs. Data in `localStorage`, installable PWA with offline support, dark mode follows your system.
+
+### About
+
+A personal project, built in collaboration with AI and maintained on a best-effort basis. Issues and suggestions are welcome; when no real spark is there, the app says so — direct feedback is appreciated in the same spirit.
+
+### License
+
+MIT — see [LICENSE](LICENSE).
