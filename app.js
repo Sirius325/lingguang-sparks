@@ -711,7 +711,7 @@ function applyStaticI18n() {
   document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
   $("pageTitle").textContent = t(state.tab === "sparks" ? "titleSparks" : "titleIdeas");
   $("openSettings").setAttribute("aria-label", t("settings"));
-  $("langToggle").textContent = state.lang === "zh" ? "EN" : "中文";
+  const lt=$("langToggle"); if(lt) lt.textContent = state.lang === "zh" ? "EN" : "中文";
   $("firstRunText").textContent = t("firstRun");
   $("dismissFirstRun").textContent = t("gotIt");
   $("setupAiBtn").textContent = t("setupAi");
@@ -1814,7 +1814,7 @@ function init() {
   ensureBgLine();
   $("dailyChange").addEventListener("click", () => ensureDaily(true));
 
-  $("langToggle").addEventListener("click", () => setLang(state.lang === "zh" ? "en" : "zh"));
+  const lt2=$("langToggle"); if(lt2) lt2.addEventListener("click", () => setLang(state.lang === "zh" ? "en" : "zh"));
   $("tabIdeas").addEventListener("click", () => switchTab("ideas"));
   $("tabSparks").addEventListener("click", () => switchTab("sparks"));
   window.addEventListener("beforeinstallprompt", e => {
